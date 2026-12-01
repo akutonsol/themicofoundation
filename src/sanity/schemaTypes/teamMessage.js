@@ -74,6 +74,13 @@ export default defineType({
       description: 'Show this message in the carousel?',
       initialValue: true
     },
+    {
+      name: 'archived',
+      title: 'Archived',
+      type: 'boolean',
+      description: 'Turn on to archive this message. Archived messages are removed from the main Messages page and only appear on the "Archived" messages page. Click Publish after changing.',
+      initialValue: false
+    },
     approvedField,
   ],
   preview: {
@@ -82,12 +89,13 @@ export default defineType({
       subtitle: 'role',
       media: 'photo',
       order: 'order',
-      approved: 'approved'
+      approved: 'approved',
+      archived: 'archived'
     },
     prepare(selection) {
-      const { title, subtitle, media, order, approved } = selection
+      const { title, subtitle, media, order, approved, archived } = selection
       return {
-        title: `${approvalStatusPrefix(approved)}${title}`,
+        title: `${approvalStatusPrefix(approved)}${archived ? '📦 ' : ''}${title}`,
         subtitle: `${subtitle} • Order: ${order}`,
         media: media
       }

@@ -53,13 +53,15 @@ export default function MessageDetail({ slug }) {
   useEffect(() => {
     async function fetchMessage() {
       try {
-        const [messageData, allData] = await Promise.all([
-          client.fetch(queries.messageBySlug(slug)),
-          client.fetch(queries.allMessages),
-        ]);
+        const messageData = await client.fetch(queries.messageBySlug(slug));
+        // Prev/next navigation stays within the same list (current or archived)
+        const allData = await client.fetch(
+          messageData?.archived ? queries.allArchivedMessages : queries.allMessages
+        );
         if (messageData) {
           setMessage({
             slug:  messageData.slug,
+            archived: !!messageData.archived,
             role:  messageData.role,
             name:  messageData.name,
             image: urlFor(messageData.photo).width(900).url(),
@@ -151,9 +153,9 @@ export default function MessageDetail({ slug }) {
       <div className="md-section">
 
         {/* Back link */}
-        <Link href="/messages" style={{ ...inter, display:"inline-flex", alignItems:"center", gap:"8px", fontSize:"14px", color:"rgba(255,255,255,0.5)", textDecoration:"none", marginBottom:"40px" }}>
+        <Link href={message.archived ? "/messages/archived" : "/messages"} style={{ ...inter, display:"inline-flex", alignItems:"center", gap:"8px", fontSize:"14px", color:"rgba(255,255,255,0.5)", textDecoration:"none", marginBottom:"40px" }}>
           <ArrowLeft size={16} />
-          All Messages
+          {message.archived ? "Archived Messages" : "All Messages"}
         </Link>
 
         {/* Main message section — dark navy, matching the slide-up panel */}

@@ -135,7 +135,7 @@ export const queries = {
   }`,
 
   
-messages: `*[_type == "teamMessage" && isActive == true && approved == true] | order(order asc){
+messages: `*[_type == "teamMessage" && isActive == true && approved == true && archived != true] | order(order asc){
     _id,
     name,
     role,
@@ -145,9 +145,18 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true] | o
     "slug": slug.current,
     order
   }`,
- 
 
- 
+  archivedMessages: `*[_type == "teamMessage" && isActive == true && approved == true && archived == true] | order(order asc){
+    _id,
+    name,
+    role,
+    photo,
+    quote,
+    fullMessage,
+    "slug": slug.current,
+    order
+  }`,
+
   messageBySlug: (slug) => `*[_type == "teamMessage" && slug.current == "${slug}" && approved == true][0] {
     _id,
     name,
@@ -156,18 +165,24 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true] | o
     fullMessagePhoto,
     quote,
     fullMessage,
+    archived,
     "slug": slug.current,
     order
   }`,
  
-  allMessages: `*[_type == "teamMessage" && isActive == true && approved == true] | order(order asc) {
+  allMessages: `*[_type == "teamMessage" && isActive == true && approved == true && archived != true] | order(order asc) {
     _id,
     name,
     "slug": slug.current,
     order
   }`,
- 
 
+  allArchivedMessages: `*[_type == "teamMessage" && isActive == true && approved == true && archived == true] | order(order asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    order
+  }`,
 
   peopleImpact: `*[_type == "peopleImpact" && isActive == true] | order(order asc) {
     _id,

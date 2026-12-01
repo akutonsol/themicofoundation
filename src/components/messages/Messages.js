@@ -20,7 +20,30 @@ function ArrowIcon({ size = 24, color = "#040617" }) {
   )
 }
 
-export default function Messages() {
+// Toggle link shown at the top of the page: "Archived" on the main page,
+// "Current Messages" on the archived page.
+function ArchiveToggle({ archived }) {
+  return (
+    <a
+      href={archived ? '/messages' : '/messages/archived'}
+      style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', fontSize:'16px', fontWeight:600, color:'#040617', textDecoration:'none', border:'2px solid #040617', borderRadius:'12px', padding:'10px 18px', backgroundColor: archived ? '#FFD900' : 'transparent', borderColor: archived ? '#FFD900' : '#040617', whiteSpace:'nowrap' }}
+    >
+      {archived ? (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="#040617" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          Current Messages
+        </>
+      ) : (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="5" rx="1" stroke="#040617" strokeWidth="2" /><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4" stroke="#040617" strokeWidth="2" strokeLinecap="round" /></svg>
+          Archived
+        </>
+      )}
+    </a>
+  )
+}
+
+export default function Messages({ archived = false }) {
   const router = useRouter()
   const [messagesData, setMessagesData] = useState(null)
   const [sectionData,  setSectionData]  = useState(null)
@@ -32,7 +55,7 @@ export default function Messages() {
     async function fetchMessages() {
       try {
         const [messages, section] = await Promise.all([
-          client.fetch(queries.messages),
+          client.fetch(archived ? queries.archivedMessages : queries.messages),
           client.fetch(queries.messagesSection),
         ])
         setMessagesData(messages)
@@ -53,8 +76,14 @@ export default function Messages() {
   )
 
   if (!messagesData || messagesData.length === 0 || !sectionData) return (
-    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
-      <p style={{ ...inter, color:'#040617', fontSize:'24px' }}>No messages available. Please add Team Messages and Messages Section Settings in Sanity Studio.</p>
+    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 24px', minHeight:'600px', display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', justifyContent:'center', textAlign:'center' }}>
+      {archived ? (
+        <>
+          <h2 style={{ ...inter, fontSize:'48px', fontWeight:600, color:'#040617', margin:0 }}>Archived Messages</h2>
+          <p style={{ ...inter, color:'#6F7181', fontSize:'20px', margin:0 }}>There are no archived messages yet.</p>
+          <ArchiveToggle archived />
+        </>
+      ) : <p style={{ ...inter, color:'#040617', fontSize:'24px' }}>No messages available. Please add Team Messages and Messages Section Settings in Sanity Studio.</p>}
     </section>
   )
 
@@ -106,9 +135,12 @@ export default function Messages() {
       <div className="msg-desktop" style={{ position:'relative', zIndex:1, flexDirection:'column', gap:'48px' }}>
 
         {/* Header */}
+        <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:'-24px' }}>
+          <ArchiveToggle archived={archived} />
+        </div>
         <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
           <h2 style={{ ...inter, fontSize:'75px', fontWeight:600, color:'#040617', letterSpacing:'-0.75px', lineHeight:'90px', margin:0, whiteSpace:'nowrap' }}>
-            {sectionData.heading}
+            {archived ? 'Archived Messages' : sectionData.heading}
           </h2>
           <div style={{ borderRight:'1px solid #E5E6EB', paddingRight:'16px', maxWidth:'463px' }}>
             <p style={{ ...inter, fontSize:'20px', fontWeight:400, color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>
@@ -218,7 +250,8 @@ export default function Messages() {
       <div className="msg-mobile" style={{ flexDirection:'column', gap:'32px', alignItems:'center', padding:'60px 24px', position:'relative', zIndex:1 }}>
 
         <div style={{ display:'flex', flexDirection:'column', gap:'16px', alignItems:'center', textAlign:'center', width:'100%' }}>
-          <h2 style={{ ...inter, fontSize:'64px', fontWeight:600, color:'#040617', letterSpacing:'-0.64px', lineHeight:'69px', margin:0 }}>{sectionData.heading}</h2>
+          <ArchiveToggle archived={archived} />
+          <h2 style={{ ...inter, fontSize: archived ? '48px' : '64px', fontWeight:600, color:'#040617', letterSpacing:'-0.64px', lineHeight: archived ? '56px' : '69px', margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h2>
           <p style={{ ...inter, fontSize:'20px', fontWeight:400, color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>{sectionData.description}</p>
         </div>
 

@@ -19,7 +19,14 @@ export const structure = (S) =>
               S.listItem().title('Projects').child(S.documentTypeList('project').title('Projects')),
               S.listItem().title('Community Impact').child(S.documentTypeList('communityImpact').title('Community Impact')),
               S.listItem().title('Messages Section Settings').child(S.documentTypeList('messagesSection').title('Messages Section Settings')),
-              S.listItem().title('Team Messages').child(S.documentTypeList('teamMessage').title('Team Messages')),
+              S.listItem().title('Team Messages').child(
+                S.documentTypeList('teamMessage').title('Team Messages')
+                  .filter('_type == "teamMessage" && archived != true')
+              ),
+              S.listItem().title('📦 Archived Messages').child(
+                S.documentTypeList('teamMessage').title('Archived Messages')
+                  .filter('_type == "teamMessage" && archived == true')
+              ),
               S.listItem().title('People Impact').child(S.documentTypeList('peopleImpact').title('People Impact')),
               S.listItem().title('News & Events (Featured)').child(
                 S.documentList().title('Featured News & Events')
