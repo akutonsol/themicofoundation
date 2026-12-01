@@ -236,6 +236,24 @@ export const structure = (S) =>
 
       S.divider(),
 
+      // ── COMMUNITY ─────────────────────────────────
+      S.listItem()
+        .title('🤗 Community')
+        .child(
+          S.list()
+            .title('Community')
+            .items([
+              S.listItem().title('Join the Community Page').child(
+                S.document().schemaType('communityPage').documentId('communityPage').title('Join the Community Page')
+              ),
+              S.listItem().title('Community Sign-ups').child(
+                S.documentTypeList('communitySignup').title('Community Sign-ups').defaultOrdering([{ field: 'submittedAt', direction: 'desc' }])
+              ),
+            ])
+        ),
+
+      S.divider(),
+
       // ── CONTACT ───────────────────────────────────
       S.listItem()
         .title('📬 Contact')

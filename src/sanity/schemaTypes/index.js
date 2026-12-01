@@ -42,6 +42,8 @@ import year1981Page from './year1981Page'
 import leadershipNarratives from './leadershipNarratives'
 import donateHero from './donateHero'
 import trusteeGallery from './trusteeGallery'
+import communityPage from './communityPage'
+import communitySignup from './communitySignup'
 
 export const schema = {
   types: [
@@ -88,6 +90,8 @@ export const schema = {
      year1981Page,
      leadershipNarratives,
      donateHero,
-     trusteeGallery
+     trusteeGallery,
+     communityPage,
+     communitySignup
   ],
 }

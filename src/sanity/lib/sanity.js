@@ -416,6 +416,10 @@ trusteeGallery: `*[_id == "trusteeGallery"][0]{
   heading, intro, images[]{ _key, title, description, image }
 }`,
 
+communityPage: `*[_id == "communityPage"][0]{
+  title, tagline, introPoints, memberTypes, buttonText, successMessage, backgroundImage
+}`,
+
 contactSettings: `*[_type == "contactSettings"][0]{
   heading, address, email, phones, mapEmbedUrl
 }`,
