@@ -1,5 +1,5 @@
 "use client";
-import EngravedBlock from "./EngravedBlock";
+import EngravedBlock, { engraveFont } from "./EngravedBlock";
 
 const inter = { fontFamily: "'Inter', sans-serif" };
 const QUICK_PICKS = [1, 3, 5, 10];
@@ -22,6 +22,33 @@ function StepButton({ onClick, disabled, label, children }) {
  * The left-hand "product" panel in block mode: block image, quantity stepper,
  * running total, anonymous option and a live preview of the engraved name.
  */
+// Default product image: a real clay brick (transparent PNG) with the donor's
+// name carved into its front face. Face bounds were measured on
+// /images/campaign/brick.png (958×620): x 15%–97%, y 12%–92%, tilted ~-2°.
+function BrickWithName({ name, mobile }) {
+  const len = (name || "").length;
+  const scale = len <= 12 ? 1 : len <= 18 ? 0.82 : len <= 26 ? 0.68 : 0.56;
+  return (
+    <div style={{ position: "relative", width: "100%", aspectRatio: "958 / 620" }}>
+      <img src="/images/campaign/brick.webp" alt="A Buxton Building brick" width={958} height={620}
+        style={{ width: "100%", height: "100%", display: "block", filter: "drop-shadow(0 18px 22px rgba(60,30,15,0.28))" }} />
+      <div aria-hidden="true" style={{
+        position: "absolute", left: "17%", width: "78%", top: "14%", height: "76%",
+        display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center",
+        transform: "rotate(-2deg)", padding: "0 6%", boxSizing: "border-box",
+      }}>
+        <span className={engraveFont.className} style={{
+          fontSize: `${(mobile ? 26 : 40) * scale}px`, fontWeight: 700, letterSpacing: "0.06em",
+          textTransform: "uppercase", lineHeight: 1.15, wordBreak: "break-word",
+          color: "rgba(58,22,12,0.82)",
+          textShadow: "0 1px 0 rgba(255,215,190,0.35), 0 -1px 1px rgba(0,0,0,0.45)",
+          mixBlendMode: "multiply",
+        }}>{name}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, anonymous, setAnonymous, engravingName, locked, mobile }) {
   const set = n => { if (!locked) setBlocks(Math.max(1, Math.min(max, Math.floor(n) || 1))); };
   const total = blocks * campaign.price;
@@ -50,13 +77,13 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
       <div style={{
         borderRadius: "14px", overflow: "hidden", position: "relative",
         background: "linear-gradient(180deg,#F5F1E8 0%,#EDE5D3 100%)",
-        padding: campaign.blockImageUrl ? 0 : (mobile ? "28px 20px" : "44px 40px"),
+        padding: campaign.blockImageUrl ? 0 : (mobile ? "24px 16px" : "36px 40px"),
         aspectRatio: campaign.blockImageUrl ? "16/10" : undefined,
       }}>
         {campaign.blockImageUrl ? (
           <img src={campaign.blockImageUrl} alt="A Buxton Building block" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         ) : (
-          <EngravedBlock name={engravingName} fontSize={mobile ? 26 : 38} caption={campaign.title} style={{ boxShadow: "var(--shadow-4)" }} />
+          <BrickWithName name={engravingName} mobile={mobile} />
         )}
         {campaign.blockImageUrl && (
           <div style={{ position: "absolute", left: "50%", bottom: "16px", transform: "translateX(-50%)", width: mobile ? "70%" : "56%" }}>
