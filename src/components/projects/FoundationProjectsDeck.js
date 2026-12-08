@@ -90,7 +90,7 @@ function campaignLabel(c) {
   const end = Date.parse(`${c.endDate}T23:59:59-05:00`);
   if (now < start || now > end) return null;
   const days = Math.max(1, Math.ceil((end - now) / 86400000));
-  return `Block Campaign · ${days} day${days === 1 ? '' : 's'} left`;
+  return `${c.campaignName?.trim() || 'Block Campaign'} · ${days} day${days === 1 ? '' : 's'} left`;
 }
 
 export default function FoundationProjectsDeck() {
@@ -106,7 +106,7 @@ export default function FoundationProjectsDeck() {
           *[_type == "project" && status == "active" && approved == true] | order(order asc) {
             _id, title, "slug": slug.current, label, status,
             location, description, image, homeSliderImage, projectsPageImage, projectDetailImage, order,
-            "campaign": blockCampaign{ enabled, startDate, endDate }
+            "campaign": blockCampaign{ enabled, campaignName, startDate, endDate }
           }
         `);
         if (data?.length > 0) {

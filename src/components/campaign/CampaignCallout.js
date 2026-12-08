@@ -16,7 +16,7 @@ export default function CampaignCallout({ data }) {
       }}>
         <div>
           <p style={{ fontFamily: "'Manrope',sans-serif", display: "inline-block", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "5px 14px", margin: "0 0 16px" }}>
-            {open ? (daysLeft != null ? `Block Campaign · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : "Block Campaign") : "Block Campaign · Closed"}
+            {data.content.campaignName || "Block Campaign"}{open ? (daysLeft != null ? ` · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : "") : " · Closed"}
           </p>
           <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.05, color: "white", margin: "0 0 14px" }}>
             {content.headline}

@@ -36,7 +36,7 @@ export default async function WallPage({ params }) {
 
       <section style={{ background: "#040617", color: "white", padding: "88px clamp(24px, 8vw, 165px) 72px", textAlign: "center" }}>
         <p style={{ ...inter, display: "inline-block", fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "6px 16px", margin: "0 0 22px" }}>
-          {project.title}
+          {content.campaignName || project.title}
         </p>
         <h1 style={{ ...inter, fontSize: "clamp(40px, 5vw, 72px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1, margin: "0 auto 20px", maxWidth: "980px" }}>
           {content.wallTitle}

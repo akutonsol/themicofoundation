@@ -1,6 +1,42 @@
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 
-export const structure = (S) =>
+// Donations made through a block campaign carry a brick count.
+const IS_BRICK = 'coalesce(blockCount, 0) > 0'
+
+const brickList = (S, projectId, title, filter) =>
+  S.listItem().title(title).child(
+    S.documentList().title(title).apiVersion('2024-01-01')
+      .filter(`_type == "donation" && ${IS_BRICK} && project._ref == $projectId && ${filter}`)
+      .params({ projectId })
+      .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
+  )
+
+// One folder per campaign, named by the project's "Campaign Name". Includes
+// switched-off campaigns that still have brick donations.
+async function campaignFolders(S, context) {
+  const projects = await context.getClient({ apiVersion: '2024-01-01' }).fetch(
+    `*[_type == "project" && !(_id in path("drafts.**"))
+        && (blockCampaign.enabled == true || count(*[_type == "donation" && ${IS_BRICK} && project._ref == ^._id]) > 0)]
+      | order(title asc){ _id, title, "name": blockCampaign.campaignName }`
+  )
+  return S.list().title('Brick Campaigns').items(
+    projects.map((p) => {
+      const name = p.name?.trim() || `${p.title} Campaign`
+      return S.listItem().id(p._id).title(name).child(
+        S.list().title(name).items([
+          brickList(S, p._id, 'All Paid Brick Donations', 'status == "completed"'),
+          S.divider(),
+          brickList(S, p._id, 'On the Wall of Honour', 'status == "completed" && wallApproved == true'),
+          brickList(S, p._id, 'Not on the Wall (hidden or waiting)', 'status == "completed" && wallApproved != true'),
+          S.divider(),
+          brickList(S, p._id, 'Unfinished & Declined Payments', 'status != "completed"'),
+        ])
+      )
+    })
+  )
+}
+
+export const structure = (S, context) =>
   S.list()
     .title('MICO Foundation')
     .items([
@@ -285,9 +321,21 @@ export const structure = (S) =>
               S.listItem().title('Donate Page Hero').child(
                 S.document().schemaType('donateHero').documentId('donateHero').title('Donate Page Hero')
               ),
-              S.listItem().title('Donation Records').child(S.documentTypeList('donation').title('Donation Records')),
+              // Brick-campaign gifts are listed under Brick Campaigns instead.
+              S.listItem().title('Donation Records').child(
+                S.documentList().title('Donation Records').apiVersion('2024-01-01')
+                  .filter(`_type == "donation" && !(${IS_BRICK})`)
+                  .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
+              ),
             ])
         ),
+
+      S.divider(),
+
+      // ── BRICK CAMPAIGNS ───────────────────────────
+      S.listItem()
+        .title('🧱 Brick Campaigns')
+        .child(() => campaignFolders(S, context)),
 
       S.divider(),
 

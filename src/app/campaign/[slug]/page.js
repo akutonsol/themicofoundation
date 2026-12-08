@@ -45,6 +45,7 @@ export default async function CampaignPage({ params }) {
     photo: heroImageUrl,
     blockImageUrl: content.blockImage ? urlFor(content.blockImage).width(1400).url() : null,
     autoApprove: settings.autoApprove,
+    campaignName: content.campaignName,
     price: settings.price,
     maxPerGift: settings.maxPerGift,
     remaining,

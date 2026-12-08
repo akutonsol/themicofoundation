@@ -1,15 +1,5 @@
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 
-// Donations made through the Buxton block campaign (Project Buxton Restore).
-const BUXTON_BRICKS = 'coalesce(blockCount, 0) > 0 && coalesce(project._ref, "") == "THl7mfItZYUmELpcZMgi51"'
-
-const brickList = (S, title, filter) =>
-  S.listItem().title(title).child(
-    S.documentList().title(title).apiVersion('2024-01-01')
-      .filter(`_type == "donation" && ${BUXTON_BRICKS} && ${filter}`)
-      .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
-  )
-
 export const structure = (S) =>
   S.list()
     .title('MICO Foundation')
@@ -202,28 +192,11 @@ export const structure = (S) =>
       S.divider(),
 
       // ── DONATIONS ─────────────────────────────────
-      // Brick-campaign gifts are kept out of here; they have their own section below.
       S.listItem()
         .title('💰 Donations')
         .child(
-          S.documentList().title('Donation Records').apiVersion('2024-01-01')
-            .filter(`_type == "donation" && !(${BUXTON_BRICKS})`)
-            .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
-        ),
-
-      S.divider(),
-
-      // ── BUXTON BRICK CAMPAIGN ─────────────────────
-      S.listItem()
-        .title('🧱 Buxton Brick Campaign')
-        .child(
-          S.list().title('Buxton Brick Campaign').items([
-            brickList(S, 'All Paid Brick Donations', 'status == "completed"'),
-            S.divider(),
-            brickList(S, 'On the Wall of Honour', 'status == "completed" && wallApproved == true'),
-            brickList(S, 'Not on the Wall (hidden or waiting)', 'status == "completed" && wallApproved != true'),
-            S.divider(),
-            brickList(S, 'Unfinished & Declined Payments', 'status != "completed"'),
+          S.list().title('Donations').items([
+            S.listItem().title('Donation Records').child(S.documentTypeList('donation').title('Donation Records')),
           ])
         ),
 

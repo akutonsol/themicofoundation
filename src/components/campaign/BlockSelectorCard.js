@@ -63,7 +63,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
         <div>
-          <p style={{ ...inter, fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#8A6D1F", margin: "0 0 4px" }}>Block Campaign</p>
+          <p style={{ ...inter, fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#8A6D1F", margin: "0 0 4px" }}>{campaign.campaignName || "Block Campaign"}</p>
           <p style={{ ...inter, fontSize: mobile ? "24px" : "30px", fontWeight: 600, color: "#040617", letterSpacing: "-0.32px", lineHeight: 1.2, margin: 0 }}>{campaign.title}</p>
         </div>
         {campaign.remaining != null && (

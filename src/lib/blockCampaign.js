@@ -33,7 +33,7 @@ const CAMPAIGN_PROJECTION = `{
   image,
   projectDetailImage,
   "campaign": blockCampaign{
-    enabled, startDate, endDate, pricePerBlock, maxBlocksPerDonation,
+    enabled, campaignName, startDate, endDate, pricePerBlock, maxBlocksPerDonation,
     wallMode, totalBlocks, autoApproveNames, blockImage, headline, intro, buildingStory,
     wallTitle, wallIntro
   }
@@ -102,6 +102,7 @@ export async function getCampaignPageData(slug) {
       image: project.projectDetailImage || project.image || null,
     },
     content: {
+      campaignName:  project.campaign.campaignName?.trim() || '',
       headline:      project.campaign.headline || `Build ${project.title}, Block by Block`,
       intro:         project.campaign.intro || '',
       buildingStory: project.campaign.buildingStory || '',

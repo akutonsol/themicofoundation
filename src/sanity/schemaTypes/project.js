@@ -262,6 +262,14 @@ export default defineType({
           description: 'ON = the campaign page and Wall of Honour go live at /campaign/<project-slug> and /campaign/<project-slug>/wall.',
         },
         {
+          name: 'campaignName',
+          title: 'Campaign Name',
+          type: 'string',
+          description: 'e.g. "Buxton Brick Campaign". Shown on the website and used for this campaign\'s donation records in the CMS.',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.max(60),
+        },
+        {
           name: 'startDate',
           title: 'Campaign Start Date',
           type: 'date',
