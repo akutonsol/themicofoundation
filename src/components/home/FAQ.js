@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { client, queries } from '@/sanity/lib/sanity'
 
 const imgStar = "/images/home-static/yspot.svg"
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const staticFaqs = [
   { id: 0, q: 'What is the Mico Foundation?', a: 'The Mico Foundation is a non-profit organization dedicated to managing and growing assets and infrastructure to support Mico University College, benefit students and staff, and preserve the legacy of the Lady Mico Trust.' },
@@ -43,7 +43,7 @@ export default function FAQ() {
   return (
     <section className="relative overflow-hidden bg-[#FFFDF9] px-4 py-10 md:px-[clamp(24px, 8vw, 165px)] md:pt-[40px] md:pb-[80px]">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
         .faq-row { cursor: pointer; transition: background 0.2s var(--ease-standard), padding-left 0.25s var(--ease-standard); border-radius: 12px; }
         .faq-row:hover { background: rgba(243,175,25,0.06); padding-left: 14px; }
         .faq-card { box-shadow: var(--shadow-3); border-color: rgba(4,6,23,0.07) !important; }

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticTeam = [
   { name: "Mr. Charles Benson", role: "Trustee", email: "", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=80", bio: "Charles brings decades of governance and stewardship experience to the Board of Trustees." },
@@ -138,7 +138,7 @@ export default function TeamProfileFeature() {
   return (
     <section className="ct-section">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
         .ct-section { position: relative; overflow: hidden; background: #05121F; padding: clamp(64px,8vw,110px) clamp(24px,5vw,80px); }
         .ct-section::before { content:''; position:absolute; top:-180px; right:-140px; width:520px; height:520px; border-radius:50%; background: radial-gradient(circle, rgba(255,217,0,0.10) 0%, rgba(255,217,0,0) 70%); pointer-events:none; }
@@ -149,15 +149,15 @@ export default function TeamProfileFeature() {
         .ct-head { max-width: 720px; }
         .ct-chair { border-left: 1px solid rgba(255,255,255,0.12); padding-left: clamp(24px,3vw,40px); }
         @media (max-width: 900px) { .ct-chair { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 28px; } }
-        .ct-chair-link { display:inline-flex; align-items:center; gap:8px; background:transparent; color:#FFD900; font-family:'Inter',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; padding:4px 0; margin:0 0 14px; border:none; border-bottom:1px solid rgba(255,217,0,0.4); text-decoration:none; cursor:pointer; transition: color 0.2s, border-color 0.2s; }
+        .ct-chair-link { display:inline-flex; align-items:center; gap:8px; background:transparent; color:#FFD900; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; padding:4px 0; margin:0 0 14px; border:none; border-bottom:1px solid rgba(255,217,0,0.4); text-decoration:none; cursor:pointer; transition: color 0.2s, border-color 0.2s; }
         .ct-chair-link:hover { color:#fff; border-color:#fff; }
-        .ct-chair-name { font-family:'Inter',sans-serif; font-size: clamp(24px,2.4vw,32px); font-weight:800; letter-spacing:-0.02em; color:#fff; margin:0 0 16px; line-height:1.05; }
-        .ct-chair-body p { font-family:'Inter',sans-serif; font-size:15px; line-height:1.75; color:rgba(255,255,255,0.6); margin:0 0 12px; text-align: justify; }
+        .ct-chair-name { font-family:'Manrope',sans-serif; font-size: clamp(24px,2.4vw,32px); font-weight:800; letter-spacing:-0.02em; color:#fff; margin:0 0 16px; line-height:1.05; }
+        .ct-chair-body p { font-family:'Manrope',sans-serif; font-size:15px; line-height:1.75; color:rgba(255,255,255,0.6); margin:0 0 12px; text-align: justify; }
         .ct-chair-body p:last-child { margin-bottom:0; }
-        .ct-eyebrow { display:inline-flex; align-items:center; gap:12px; font-family:'Inter',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#FFD900; margin:0 0 18px; }
+        .ct-eyebrow { display:inline-flex; align-items:center; gap:12px; font-family:'Manrope',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#FFD900; margin:0 0 18px; }
         .ct-eyebrow .bar { width:32px; height:2px; background:#FFD900; }
-        .ct-title { font-family:'Inter',sans-serif; font-size: clamp(38px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1; color:#fff; margin:0; }
-        .ct-sub { font-family:'Inter',sans-serif; font-size: clamp(15px,1.3vw,18px); line-height:1.65; color:rgba(255,255,255,0.55); margin: 18px 0 0; text-align: justify; }
+        .ct-title { font-family:'Manrope',sans-serif; font-size: clamp(38px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1; color:#fff; margin:0; }
+        .ct-sub { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.3vw,18px); line-height:1.65; color:rgba(255,255,255,0.55); margin: 18px 0 0; text-align: justify; }
 
         .ct-grid { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: clamp(14px,1.4vw,22px); }
         @media (max-width: 1100px) { .ct-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
@@ -170,11 +170,11 @@ export default function TeamProfileFeature() {
         .ct-card:hover .ct-img { transform: scale(1.05); filter: grayscale(0); }
         .ct-img-wrap::after { content:''; position:absolute; inset:0; border-radius:18px; box-shadow: inset 0 0 0 0 rgba(255,217,0,0); transition: box-shadow .3s ease; pointer-events:none; }
         .ct-card:hover .ct-img-wrap::after { box-shadow: inset 0 0 0 2px rgba(255,217,0,0.85); }
-        .ct-view { position:absolute; left:0; right:0; bottom:0; padding:34px 16px 14px; font-family:'Inter',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; color:#FFD900; background:linear-gradient(to top, rgba(4,6,23,0.9), rgba(4,6,23,0)); opacity:0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+        .ct-view { position:absolute; left:0; right:0; bottom:0; padding:34px 16px 14px; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; color:#FFD900; background:linear-gradient(to top, rgba(4,6,23,0.9), rgba(4,6,23,0)); opacity:0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
         .ct-card:hover .ct-view { opacity:1; transform: translateY(0); }
         .ct-meta { padding: 14px 2px 0; }
-        .ct-name { font-family:'Inter',sans-serif; font-size: clamp(15px,1.1vw,18px); font-weight:700; letter-spacing:-0.02em; line-height:1.2; color:#fff; margin:0; }
-        .ct-role { font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:rgba(255,255,255,0.5); margin:4px 0 0; }
+        .ct-name { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.1vw,18px); font-weight:700; letter-spacing:-0.02em; line-height:1.2; color:#fff; margin:0; }
+        .ct-role { font-family:'Manrope',sans-serif; font-size:13px; font-weight:500; color:rgba(255,255,255,0.5); margin:4px 0 0; }
 
         .ct-overlay { position:fixed; inset:0; background:rgba(3,6,15,0.72); backdrop-filter:blur(5px); z-index:4000; }
         .ct-modal-wrap { position:fixed; inset:0; z-index:4001; display:flex; align-items:center; justify-content:center; padding: clamp(16px,4vw,48px); }

@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { client, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 // Fallback static data
 const staticNewsItems = [

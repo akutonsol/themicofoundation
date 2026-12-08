@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { client, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const STATUS = {
   healthy:  { label: "All systems healthy", color: "#22C55E", dot: "#22C55E" },

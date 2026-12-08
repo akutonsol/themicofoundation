@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { client, queries } from '@/sanity/lib/sanity'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const staticTypes = [
   { id: 0, title: 'Student Support', desc: 'Providing financial assistance to deserving students for tuition, housing, meals, and essential living expenses.', icon: '✦' },

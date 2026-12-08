@@ -30,7 +30,7 @@ function buildEndowmentConfirmationEmail({ firstName, fullName, endowmentType, g
   return `
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Thank You for Your Endowment</title></head>
-<body style="margin:0;padding:0;background:#F5F3EE;font-family:'Inter',Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#F5F3EE;font-family:'Manrope',Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EE;padding:40px 0;"><tr><td align="center">
     <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
       <tr><td style="background:#040617;padding:36px 40px;text-align:center;">

@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { client, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticValues = [
   { word: "COMMITMENT", desc: "As organizational and administrative loyalty and seeks always to be true to the ideals, mission and objectives of the Foundation and its services.", num: "01" },

@@ -39,8 +39,8 @@ function StaffCard({ member, onOpen }) {
         </div>
       </div>
       <div className="mt-3">
-        <p className="text-[16px] leading-[1.35] text-[#8A8E9D] sm:text-[18px]" style={{ fontFamily: "'Inter', sans-serif" }}>{member.role}</p>
-        <h3 className="mt-1 text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#040617]" style={{ fontFamily: "'Inter', sans-serif" }}>{member.name}</h3>
+        <p className="text-[16px] leading-[1.35] text-[#8A8E9D] sm:text-[18px]" style={{ fontFamily: "'Manrope', sans-serif" }}>{member.role}</p>
+        <h3 className="mt-1 text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#040617]" style={{ fontFamily: "'Manrope', sans-serif" }}>{member.name}</h3>
       </div>
     </motion.button>
   );
@@ -96,15 +96,15 @@ export default function StaffSection() {
       <section className="mt-24">
         <div className="mb-10 grid gap-8 lg:grid-cols-[1fr_520px] lg:items-start">
           <div>
-            <h1 className="text-[56px] font-semibold leading-[0.95] tracking-[-0.06em] text-[#040617] sm:text-[78px] lg:text-[88px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <h1 className="text-[56px] font-semibold leading-[0.95] tracking-[-0.06em] text-[#040617] sm:text-[78px] lg:text-[88px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               Staff
             </h1>
-            <p className="mt-3 text-[18px] font-normal leading-[1.4] text-[#040617] sm:text-[20px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="mt-3 text-[18px] font-normal leading-[1.4] text-[#040617] sm:text-[20px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               The Mico Foundation
             </p>
           </div>
           <div className="lg:border-l lg:border-[rgba(4,6,23,0.07)] lg:pl-6">
-            <p className="max-w-[520px] text-left text-[22px] leading-[1.45] text-[#7A7D8B] sm:text-[24px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="max-w-[520px] text-left text-[22px] leading-[1.45] text-[#7A7D8B] sm:text-[24px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               A steady, purpose-driven, and dedicated team committed to a shared vision, unwavering commitment to excellence, and high standards of professionalism even in the face of challenges and uncertainty.
             </p>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 const COLORS = ["#FFD900", "#5EDA71", "#040617", "#B5532F", "#FFF0A8", "#8FD3FF"];
 
 // One-shot confetti burst over the viewport. Skipped for reduced-motion users.

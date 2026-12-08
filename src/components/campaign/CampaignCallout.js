@@ -1,6 +1,6 @@
 import EngravedBlock from "./EngravedBlock";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 // Banner on a project's detail page pointing to its block campaign.
 export default function CampaignCallout({ data }) {
@@ -15,7 +15,7 @@ export default function CampaignCallout({ data }) {
         display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: "40px", alignItems: "center", boxShadow: "var(--shadow-4)",
       }}>
         <div>
-          <p style={{ fontFamily: "'Inter',sans-serif", display: "inline-block", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "5px 14px", margin: "0 0 16px" }}>
+          <p style={{ fontFamily: "'Manrope',sans-serif", display: "inline-block", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "5px 14px", margin: "0 0 16px" }}>
             {open ? (daysLeft != null ? `Block Campaign · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : "Block Campaign") : "Block Campaign · Closed"}
           </p>
           <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.05, color: "white", margin: "0 0 14px" }}>

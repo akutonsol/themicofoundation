@@ -103,13 +103,13 @@ export default defineType({
 
     // ── Block Campaign / Wall of Honour ─────────────────────────────────────
     // Only set on donations made through a block campaign page. The engraved
-    // name appears on the public wall only after an Administrator approves it.
+    // name goes on the public wall automatically (see the campaign setting) and an Administrator can hide it.
     {
       name: 'wallApproved',
-      title: 'Approved for the Wall of Honour',
+      title: 'Show name on the Wall of Honour',
       type: 'boolean',
       fieldset: 'wall',
-      description: 'Turn ON (then Publish) to show this donor\'s name on the Wall of Honour. Only Administrators can change this.',
+      description: 'Usually switched on automatically when payment succeeds. Turn OFF (then Publish) to hide this name from the wall, or ON to show it. Only Administrators can change this.',
       hidden: ({ document }) => !(document?.blockCount > 0),
       readOnly: ({ currentUser }) => {
         const roles = currentUser?.roles?.map(r => r.name) || []
@@ -187,7 +187,7 @@ export default defineType({
       return {
         title:    `${name || 'Unknown'} — $${typeof amount === 'number' ? amount.toFixed(2) : '0.00'}`,
         subtitle: `${icon} ${proj || 'General Donation'} · ${d}`
-          + (blocks > 0 ? ` · 🧱 ${blocks} block${blocks === 1 ? '' : 's'} ${wallApproved ? '(on wall)' : '(awaiting approval)'}` : ''),
+          + (blocks > 0 ? ` · 🧱 ${blocks} block${blocks === 1 ? '' : 's'} ${wallApproved ? '(on wall)' : '(not on wall)'}` : ''),
       }
     },
   },

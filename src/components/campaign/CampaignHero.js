@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLiveFeed } from "@/components/live/useLiveFeed";
 import AnimatedNumber from "@/components/live/AnimatedNumber";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 function useCountdown(targetIso) {
   const [now, setNow] = useState(null);

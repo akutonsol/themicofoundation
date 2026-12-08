@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Search, ChevronDown } from 'lucide-react'
 import { client, queries } from '@/sanity/lib/sanity'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const imgDownloadIcon = "/images/home-static/dwn-icon.svg"
 const imgArrow        = "/images/home-static/button-icon.png"
@@ -195,7 +195,7 @@ export default function ResourceCenter() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap');
         .pub-card { transition: transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized); box-shadow: var(--shadow-2); }
         .pub-card:hover { box-shadow: var(--shadow-4); transform: translateY(-5px); }
         .rc-padding { padding: 80px clamp(24px, 8vw, 165px); }
@@ -203,7 +203,7 @@ export default function ResourceCenter() {
         .resource-filter-grid { display: grid; grid-template-columns: 1.05fr 1.05fr 1.05fr 240px; gap: 16px; align-items: end; }
         .rc-dropdown { position: relative; }
         .rc-dropdown-menu { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #FFFDF9; border: 1px solid rgba(4,6,23,0.07); border-radius: 8px; z-index: 50; box-shadow: var(--shadow-3); overflow: hidden; }
-        .rc-dropdown-item { padding: 10px 14px; font-family: 'Inter', sans-serif; font-size: 15px; color: #040617; cursor: pointer; transition: background 0.15s; }
+        .rc-dropdown-item { padding: 10px 14px; font-family: 'Manrope', sans-serif; font-size: 15px; color: #040617; cursor: pointer; transition: background 0.15s; }
         .rc-dropdown-item:hover { background: #FFF7CC; }
         @media (max-width: 1024px) {
           .resource-top-grid { grid-template-columns: 1fr !important; gap: 32px !important; }

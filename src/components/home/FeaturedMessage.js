@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 function ArrowIcon({ size = 18, color = "#040617" }) {
   return (
@@ -52,7 +52,7 @@ export default function FeaturedMessage() {
   return (
     <section style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
         /* Subtle grid background */
         .fm-section::before {
@@ -99,7 +99,7 @@ export default function FeaturedMessage() {
           letter-spacing: 0.04em;
           text-transform: uppercase;
           transition: transform 0.2s, background 0.2s;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
         }
         .fm-read-btn:hover { transform: scale(1.02); background: #e6c200; }
 
@@ -118,7 +118,7 @@ export default function FeaturedMessage() {
           text-transform: uppercase;
           border: 1px solid #E5E6EB;
           transition: border-color 0.2s, background 0.2s;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
         }
         .fm-all-btn:hover { border-color: #040617; background: rgba(4,6,23,0.04); }
 

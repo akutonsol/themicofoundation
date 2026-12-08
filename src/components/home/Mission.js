@@ -27,7 +27,7 @@ const ACCENTS = {
   gold:  { bar: '#F5B700', badgeBg: 'linear-gradient(135deg, #FFE36B 0%, #F5B700 100%)', badgeIcon: '#040617', glow: 'rgba(245,183,0,0.16)' },
 }
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 function ValueIcon({ name, size = 26 }) {
   const c = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }

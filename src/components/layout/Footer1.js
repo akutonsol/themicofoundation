@@ -7,7 +7,7 @@ const imgInstagram = "/images/home-static/ins.svg"
 const imgYoutube = "/images/home-static/youtube.svg"
 const imgArrowUp = "/images/home-static/arrow-up.svg"
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const footerLinks = [
   {
@@ -61,7 +61,7 @@ export default function Footer() {
           text-decoration: none;
           transition: color 0.2s;
           display: block;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
         }
 
         .footer-link:hover {

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { client, urlFor } from '@/sanity/lib/sanity'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 const imgSparkle = "/images/home-static/com-sparkle.png"
 
 function ArrowIcon({ size = 18, color = "#040617" }) {
@@ -61,7 +61,7 @@ export default function LeadershipSpotlight() {
   return (
     <section style={{ backgroundColor: '#040617', position: 'relative', overflow: 'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
         .ls-desktop { display: block; padding: 80px clamp(24px, 8vw, 165px); }
         .ls-mobile  { display: none; }
         .ls-grid    { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 52px; }
@@ -84,7 +84,7 @@ export default function LeadershipSpotlight() {
         .ls-cta-btn {
           display: inline-flex; align-items: center; gap: 10px;
           padding: 14px 28px; border-radius: 16px;
-          font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+          font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 600;
           text-decoration: none; transition: opacity 0.2s;
         }
         .ls-cta-btn:hover { opacity: 0.85; }

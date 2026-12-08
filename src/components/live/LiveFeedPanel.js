@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLiveFeed, describe, timeAgo } from "./useLiveFeed";
 import AnimatedNumber from "./AnimatedNumber";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 /**
  * "Recent supporters" panel with a live indicator. New gifts slide in at the top.

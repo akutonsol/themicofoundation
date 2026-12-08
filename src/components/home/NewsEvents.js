@@ -9,7 +9,7 @@ const imgSparkle  = "/images/home-static/sparkle-impact.png"
 const imgLocation = "/images/home-static/location-pin-black.png"
 const imgStar     = "/images/home-static/marquee-spot.png"
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 function ArrowIcon({ size = 24, color = "#040617" }) {
   return (
@@ -109,7 +109,7 @@ export default function NewsEvents() {
   return (
     <section style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
         .news-desktop { display: block; padding: 60px clamp(24px, 8vw, 165px) 80px; }
         .news-mobile  { display: none; }
         .news-grid    { display: grid; grid-template-columns: 780px 1fr; gap: 30px; align-items: start; }

@@ -1,6 +1,7 @@
 import { after } from 'next/server'
 import { createClient } from '@sanity/client'
 import nodemailer from 'nodemailer'
+import { getCampaignProject, campaignSettings } from './blockCampaign'
 
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
 const SITE_URL    = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofoundationja.org'
@@ -78,7 +79,6 @@ export async function savePendingDonation(donationMeta = {}) {
       doc.blockCount    = donationMeta.blockCount
       doc.engravingName = donationMeta.engravingName || 'Anonymous'
       doc.wallAnonymous = !!donationMeta.wallAnonymous
-      doc.wallApproved  = false
     }
     await sanity.createOrReplace(doc)
     console.log('[savePendingDonation] Pending record saved:', orderId)
@@ -130,12 +130,12 @@ export async function getDonationMeta(orderId) {
 // ── Email senders ─────────────────────────────────────────────────────────────
 
 async function sendDonorEmail(data, receiptUrl) {
-  const { email, name, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType, blockCount, engravingName } = data
+  const { email, name, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType, blockCount, engravingName, wallApproved } = data
   if (!email) return
   const blockLine = blockCount > 0
     ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFFBE6;border:1.5px solid #FFD900;border-radius:12px;margin-bottom:28px;"><tr><td style="padding:18px 24px;">'
       + '<p style="font-size:15px;font-weight:700;color:#040617;margin:0 0 6px;">&#129521; ' + blockCount + ' block' + (blockCount === 1 ? '' : 's') + ' on the Wall of Honour</p>'
-      + '<p style="font-size:14px;color:#6F7181;margin:0;line-height:1.6;">Once our team approves it, <strong style="color:#040617;">' + escapeHtml(engravingName) + '</strong> will be engraved on '
+      + '<p style="font-size:14px;color:#6F7181;margin:0;line-height:1.6;">' + (wallApproved ? '' : 'Once our team approves it, ') + '<strong style="color:#040617;">' + escapeHtml(engravingName) + '</strong> ' + (wallApproved ? 'is now' : 'will be') + ' engraved on '
       + (blockCount === 1 ? 'your block' : 'each of your ' + blockCount + ' blocks') + ' on our Wall of Honour.</p>'
       + '</td></tr></table>'
     : ''
@@ -211,7 +211,7 @@ async function sendDonorEmail(data, receiptUrl) {
 }
 
 async function sendAdminEmail(data) {
-  const { donorEmail, donorName, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType, blockCount, engravingName } = data
+  const { donorEmail, donorName, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType, blockCount, engravingName, wallApproved } = data
   if (!process.env.ADMIN_EMAIL) return
   const displayAmount = typeof amount === 'number' ? '$' + amount.toFixed(2) + ' USD' : String(amount || '0')
   await mailer.sendMail({
@@ -230,7 +230,7 @@ async function sendAdminEmail(data) {
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Email</td><td style="color:#040617;">${donorEmail}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Amount</td><td style="color:#040617;font-weight:700;font-size:18px;">${displayAmount}</td></tr>
     ${projectTitle ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Project</td><td style="color:#040617;">' + projectTitle + '</td></tr>' : ''}
-    ${blockCount > 0 ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Blocks</td><td style="color:#040617;font-weight:600;">' + blockCount + ' — engraving &ldquo;' + escapeHtml(engravingName) + '&rdquo; (approve in Studio: Donations &rarr; Wall of Honour &mdash; Awaiting Approval)</td></tr>' : ''}
+    ${blockCount > 0 ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Blocks</td><td style="color:#040617;font-weight:600;">' + blockCount + ' — engraving &ldquo;' + escapeHtml(engravingName) + '&rdquo; ' + (wallApproved ? '(on the wall now; to hide it, open Studio: Buxton Brick Campaign &rarr; On the Wall of Honour)' : '(approve in Studio: Buxton Brick Campaign &rarr; Not on the Wall)') + '</td></tr>' : ''}
     ${donationType ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Type</td><td style="color:#040617;text-transform:capitalize;">' + donationType + '</td></tr>' : ''}
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Order ID</td><td style="color:#040617;font-family:monospace;">${orderId}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Transaction ID</td><td style="color:#040617;font-family:monospace;font-size:12px;">${transactionId || '-'}</td></tr>
@@ -321,13 +321,26 @@ export async function processAndSave(spiToken, donationMeta = {}) {
   let stored = null
   try {
     stored = await sanity.fetch(
-      '*[_id == $id][0]{ blockCount, engravingName, wallAnonymous, wallApproved, feedName, feedCity }',
+      '*[_id == $id][0]{ status, blockCount, engravingName, wallAnonymous, wallApproved, feedName, feedCity, "projectId": project._ref }',
       { id: donationId(orderId) },
     )
   } catch (e) {
     console.error('[processAndSave] Stored record read error:', e.message)
   }
   const blockCount = stored?.blockCount > 0 ? stored.blockCount : 0
+
+  // Wall approval: automatic on first completion if the campaign allows it. A
+  // duplicate callback keeps whatever is already there, so a name an
+  // Administrator has hidden stays hidden.
+  let wallApproved = stored?.wallApproved === true
+  if (blockCount > 0 && stored.status !== 'completed') {
+    try {
+      const project = await getCampaignProject({ id: stored.projectId })
+      wallApproved = !!project && campaignSettings(project).autoApprove
+    } catch (e) {
+      console.error('[processAndSave] Campaign settings read error:', e.message)
+    }
+  }
 
   try {
     // Deterministic _id keyed on orderId makes the write idempotent and updates
@@ -369,7 +382,7 @@ export async function processAndSave(spiToken, donationMeta = {}) {
       doc.blockCount    = blockCount
       doc.engravingName = stored.engravingName || 'Anonymous'
       doc.wallAnonymous = !!stored.wallAnonymous
-      doc.wallApproved  = stored.wallApproved === true
+      doc.wallApproved  = wallApproved
     }
     await sanity.createOrReplace(doc)
     console.log('[processAndSave] Completed donation saved:', orderId)
@@ -396,6 +409,7 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     projectTitle: donationMeta?.projectTitle || '',
     donationType: donationMeta?.donationType || '',
     blockCount,
+    wallApproved,
     engravingName: blockCount > 0 ? (stored.engravingName || 'Anonymous') : '',
   }
 

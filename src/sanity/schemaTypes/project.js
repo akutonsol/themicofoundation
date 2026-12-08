@@ -300,6 +300,14 @@ export default defineType({
           validation: Rule => Rule.min(1).integer(),
         },
         {
+          name: 'autoApproveNames',
+          title: 'Put names on the wall automatically',
+          type: 'boolean',
+          initialValue: true,
+          description: 'ON: a donor\'s name goes on the Wall of Honour as soon as their payment succeeds. OFF: names wait until an Administrator approves each one. You can hide any single name from its donation record.',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
           name: 'wallMode',
           title: 'Wall of Honour — Layout',
           type: 'string',

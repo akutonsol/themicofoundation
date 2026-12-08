@@ -8,7 +8,7 @@ import { getWallData } from "@/lib/blockCampaign";
 // Newly approved names appear within a minute.
 export const revalidate = 60;
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

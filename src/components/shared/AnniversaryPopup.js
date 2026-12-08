@@ -46,7 +46,7 @@ export default function AnniversaryPopup() {
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [open])
 
-  const inter = { fontFamily: "'Inter', sans-serif" }
+  const inter = { fontFamily: "'Manrope', sans-serif" }
   const logo       = data?.logoUrl || FALLBACK_LOGO
   const eyebrow    = data?.eyebrow || 'Honouring Our Legacy · 1836–2026'
   const description= data?.description || DEFAULT_DESC

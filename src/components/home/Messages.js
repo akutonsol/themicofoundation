@@ -9,7 +9,7 @@ const imgArrowNext = "/images/home-static/next-icon.png"
 const imgArrowBtn = "/images/home-static/button-icon.png"
 const imgBgPattern = "/images/home-static/com-sparkle.png"
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 export default function Messages() {
   const router = useRouter()
@@ -93,7 +93,7 @@ export default function Messages() {
   return (
     <section style={{ backgroundColor: '#FFFDF9', position: 'relative', overflow: 'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
         .msg-desktop { display: flex; padding: 80px clamp(24px, 8vw, 165px); }
         .msg-mobile  { display: none; }
         @media (max-width: 768px) {

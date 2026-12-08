@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 import { ArrowUpRight, X, ArrowRight, ArrowLeft } from "lucide-react";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const projects = [
   {

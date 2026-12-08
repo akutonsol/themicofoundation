@@ -9,7 +9,7 @@ const imgStar    = '/images/home-static/corner-2.svg'
 const imgSparkle = '/images/home-static/nav-sparkle.png'
 
 const GOLD = '#f3af19'
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const dropdownCols = [
   [
@@ -81,7 +81,7 @@ export default function Navbar() {
     <>
       <style>{`
         .nav-link {
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
           font-size: 16px;
           font-weight: 600;
           color: rgba(255,255,255,0.82);
@@ -115,7 +115,7 @@ export default function Navbar() {
         .nav-link.active::after { transform: scaleX(1); }
 
         .donate-btn {
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
           font-size: 15px;
           font-weight: 700;
           color: #040617;

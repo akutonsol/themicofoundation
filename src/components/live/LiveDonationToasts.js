@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLiveFeed, describe, timeAgo } from "./useLiveFeed";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 const FIRST_DELAY = 15000;   // let the page (and the anniversary popup) settle first
 const GAP_MS      = 35000;   // between older "recent" gifts
 const SHOW_MS     = 6500;    // how long each pop-up stays

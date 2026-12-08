@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 function ArrowIcon({ size = 18, color = "#040617" }) {
   return (
@@ -79,7 +79,7 @@ export default function LegacyImpactSection() {
   return (
     <section style={{ position:'relative', overflow:'hidden', backgroundColor:'#FAF9F6', paddingTop:'100px', paddingBottom:'100px', borderTop:'1px solid rgba(4,6,23,0.07)', borderBottom:'1px solid rgba(4,6,23,0.07)' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
         .legacy-wrap  { display: flex; min-height: 640px; }
         .legacy-left  { flex: 0 0 50%; position: relative; overflow: hidden; min-height: 600px; background: #040617; }
@@ -102,7 +102,7 @@ export default function LegacyImpactSection() {
           border: none; cursor: pointer;
           letter-spacing: -0.1px;
           transition: background 0.2s, transform 0.15s;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
         }
         .legacy-read-btn:hover { background: #e6c200; transform: scale(1.02); }
 
@@ -113,7 +113,7 @@ export default function LegacyImpactSection() {
           border: 1px solid rgba(4,6,23,0.07);
           padding: 15px 28px; border-radius: 14px;
           transition: border-color 0.2s, background 0.2s;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
         }
         .legacy-secondary-btn:hover { border-color: #040617; background: rgba(4,6,23,0.04); }
 

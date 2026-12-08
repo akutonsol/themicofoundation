@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { createClient } from "@sanity/client";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 const tabs = ["News", "Events"];
 
 const sanityClient = createClient({

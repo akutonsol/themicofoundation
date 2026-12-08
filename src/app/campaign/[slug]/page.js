@@ -11,7 +11,7 @@ import { urlFor } from "@/sanity/lib/sanity";
 // Live counts (blocks claimed, raised) — refresh at most every 30 seconds.
 export const revalidate = 30;
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -44,6 +44,7 @@ export default async function CampaignPage({ params }) {
     location: project.location,
     photo: heroImageUrl,
     blockImageUrl: content.blockImage ? urlFor(content.blockImage).width(1400).url() : null,
+    autoApprove: settings.autoApprove,
     price: settings.price,
     maxPerGift: settings.maxPerGift,
     remaining,
@@ -78,7 +79,9 @@ export default async function CampaignPage({ params }) {
               {[
                 `Choose how many blocks to give — $${settings.price.toLocaleString()} each.`,
                 "Enter your details and complete your secure card donation.",
-                "Once approved, your full name is engraved on each of your blocks — or show as Anonymous.",
+                settings.autoApprove
+                  ? "Your full name is engraved on each of your blocks — or show as Anonymous."
+                  : "Once approved, your full name is engraved on each of your blocks — or show as Anonymous.",
               ].map((t, i) => (
                 <li key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", fontSize: "17px", color: "#040617", lineHeight: 1.5 }}>
                   <span style={{ flexShrink: 0, width: "30px", height: "30px", borderRadius: "50%", background: "#040617", color: "#FFD900", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 700 }}>{i + 1}</span>

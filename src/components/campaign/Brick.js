@@ -67,7 +67,7 @@ export default function Brick({ variant = "engraved", name, caption, seed = 0, f
         boxShadow: "inset 0 0 0 1.5px rgba(140,58,34,0.35)",
         ...style,
       }}>
-        {caption && <span style={{ position: "relative", fontFamily: "'Inter',sans-serif", fontSize: Math.max(10, fontSize * 0.68), fontWeight: 700, color: "rgba(110,40,20,0.85)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{caption}</span>}
+        {caption && <span style={{ position: "relative", fontFamily: "'Manrope',sans-serif", fontSize: Math.max(10, fontSize * 0.68), fontWeight: 700, color: "rgba(110,40,20,0.85)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{caption}</span>}
       </div>
     );
   }
@@ -96,14 +96,14 @@ export default function Brick({ variant = "engraved", name, caption, seed = 0, f
       {caption && (
         <span style={{
           position: "relative", marginTop: text ? "3%" : 0,
-          fontFamily: "'Inter',sans-serif", fontSize: Math.max(10, fontSize * 0.66), fontWeight: 600,
+          fontFamily: "'Manrope',sans-serif", fontSize: Math.max(10, fontSize * 0.66), fontWeight: 600,
           letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,236,214,0.9)",
           textShadow: "0 1px 1px rgba(40,10,2,0.6)",
         }}>{caption}</span>
       )}
       {isNew && (
         <span style={{
-          position: "absolute", top: "6px", right: "6px", fontFamily: "'Inter',sans-serif", fontSize: "10px", fontWeight: 800,
+          position: "absolute", top: "6px", right: "6px", fontFamily: "'Manrope',sans-serif", fontSize: "10px", fontWeight: 800,
           letterSpacing: "0.08em", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "2px 7px",
         }}>NEW</span>
       )}

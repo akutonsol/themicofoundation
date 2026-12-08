@@ -7,7 +7,7 @@ import { ArrowRight, X } from "lucide-react";
 import { client, queries } from "@/sanity/lib/sanity";
 import { LEADERSHIP_NARRATIVE_DEFAULTS } from "./leadershipNarrativeDefaults";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 // List items are detected by their "a)" / "1)" markers rather than line breaks,
 // because Studio's paste handler joins single line breaks into one paragraph.

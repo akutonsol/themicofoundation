@@ -38,8 +38,8 @@ function BoardCard({ member, onOpen }) {
         </div>
       </div>
       <div className="mt-3">
-        <p className="text-[16px] leading-[1.35] text-[#8A8E9D] sm:text-[18px]" style={{ fontFamily: "'Inter', sans-serif" }}>{member.role}</p>
-        <h3 className="mt-1 text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#040617]" style={{ fontFamily: "'Inter', sans-serif" }}>{member.name}</h3>
+        <p className="text-[16px] leading-[1.35] text-[#8A8E9D] sm:text-[18px]" style={{ fontFamily: "'Manrope', sans-serif" }}>{member.role}</p>
+        <h3 className="mt-1 text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#040617]" style={{ fontFamily: "'Manrope', sans-serif" }}>{member.name}</h3>
       </div>
     </motion.button>
   );
@@ -97,13 +97,13 @@ export default function BoardOfDirectorsSection() {
       <section>
         <div className="mb-10 grid gap-8 lg:grid-cols-[1fr_280px_460px] lg:items-stretch">
           <div className="flex items-center justify-center text-center">
-            <h1 className="whitespace-nowrap text-[44px] font-semibold leading-[0.95] tracking-[-0.05em] text-[#040617] sm:text-[56px] lg:text-[70px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <h1 className="whitespace-nowrap text-[44px] font-semibold leading-[0.95] tracking-[-0.05em] text-[#040617] sm:text-[56px] lg:text-[70px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               Board of Directors
             </h1>
           </div>
           {loading ? <CardSkeleton /> : chairman && <BoardCard member={chairman} onOpen={setSelectedMember} />}
           <div className="lg:border-l lg:border-[rgba(4,6,23,0.07)] lg:pl-6">
-            <p className="max-w-[520px] text-left text-[22px] leading-[1.45] text-[#7A7D8B] sm:text-[24px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="max-w-[520px] text-left text-[22px] leading-[1.45] text-[#7A7D8B] sm:text-[24px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               The Mico Foundation is led by a 12-member Board of Directors with equal representatives from the Trustees, University College, and Alumni Association (MOSA). Key roles like the President and Trustee serve as ex-officio members during their tenure.
             </p>
           </div>

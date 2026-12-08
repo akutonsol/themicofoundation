@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, ArrowRight, ArrowLeft } from "lucide-react";
 import { client, urlFor, pickProjectImage } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 // Foundation-blended palette: gold + green kept; off-brand orange/purple/pink
 // replaced with warm golds and muted greens/teal that sit on the navy theme.
 const ACCENTS = ["#FFD900", "#5EDA71", "#F5C542", "#7FC8A9", "#E0A93B", "#C9A227"];

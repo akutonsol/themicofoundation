@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { client, queries } from '@/sanity/lib/sanity'
 
 const FALLBACK_LOGO = '/images/mico-190-years.png'
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const DEFAULT = {
   pageEyebrow: '190 Years · 1836–2026',
@@ -35,7 +35,7 @@ export default function AnniversaryPage() {
     <main style={{ background: '#000000', color: '#fff', minHeight: '70vh' }}>
       <style>{`
         .anniv-wrap { max-width: 1100px; margin: 0 auto; padding: clamp(56px,8vw,110px) clamp(24px,6vw,64px); }
-        .anniv-body p { font-family: 'Inter', sans-serif; font-size: clamp(17px,1.5vw,20px); line-height: 1.85; color: rgba(255,255,255,0.78); margin: 0 0 26px; }
+        .anniv-body p { font-family: 'Manrope', sans-serif; font-size: clamp(17px,1.5vw,20px); line-height: 1.85; color: rgba(255,255,255,0.78); margin: 0 0 26px; }
       `}</style>
 
       <div className="anniv-wrap">

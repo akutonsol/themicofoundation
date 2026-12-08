@@ -34,7 +34,7 @@ const imgMobileArrowPrev = "https://www.figma.com/api/mcp/asset/a13698dd-2c98-4b
 const imgMobileArrowNext = "https://www.figma.com/api/mcp/asset/927d1160-6cfa-466d-91e6-ca2b76f3c3f0"
 const imgMobileLoc       = "https://www.figma.com/api/mcp/asset/bb78c92d-6f38-44c9-87b5-59bcf718e8b4"
  
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 const TOTAL_BARS = 40
 const MOBILE_BARS = 24
 

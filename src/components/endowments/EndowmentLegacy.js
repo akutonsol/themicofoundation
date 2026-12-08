@@ -97,7 +97,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
   return (
     <section className="el">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
 
         .el { background: #F6F0E2; }
 
@@ -110,11 +110,11 @@ export default function EndowmentLegacy({ variant = 'both' }) {
           linear-gradient(90deg, rgba(4,6,23,0.92) 0%, rgba(4,6,23,0.78) 40%, rgba(4,6,23,0.38) 68%, rgba(4,6,23,0.10) 100%); }
         .el-hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto; padding: clamp(48px,6vw,88px) clamp(28px,5vw,80px); }
         .el-hero-text { max-width: 620px; }
-        .el-eyebrow { font-family:'Inter',sans-serif; font-size:13px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:${GOLD}; margin:0 0 8px; }
+        .el-eyebrow { font-family:'Manrope',sans-serif; font-size:13px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:${GOLD}; margin:0 0 8px; }
         .el-eyebrow-rule { width:56px; height:3px; background:${GOLD}; border-radius:3px; margin:0 0 26px; }
         .el-title { font-family:'Cormorant Garamond', serif; font-size: clamp(42px,5.4vw,76px); font-weight:600; line-height:1.02; letter-spacing:-0.01em; color:#fff; margin:0 0 22px; }
-        .el-sub { font-family:'Inter',sans-serif; font-size: clamp(16px,1.4vw,18px); line-height:1.65; color:rgba(255,255,255,0.74); margin:0 0 clamp(28px,4vw,40px); max-width:500px; }
-        .el-cta { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; background:${GOLD}; color:#141210; font-family:'Inter',sans-serif; font-size:16px; font-weight:700; padding:18px 40px; border-radius:6px; text-decoration:none; transition: background .2s, transform .2s; box-shadow:0 14px 34px rgba(243,175,25,0.28); }
+        .el-sub { font-family:'Manrope',sans-serif; font-size: clamp(16px,1.4vw,18px); line-height:1.65; color:rgba(255,255,255,0.74); margin:0 0 clamp(28px,4vw,40px); max-width:500px; }
+        .el-cta { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; background:${GOLD}; color:#141210; font-family:'Manrope',sans-serif; font-size:16px; font-weight:700; padding:18px 40px; border-radius:6px; text-decoration:none; transition: background .2s, transform .2s; box-shadow:0 14px 34px rgba(243,175,25,0.28); }
         .el-cta:hover { background:#FFD900; transform: translateY(-2px); }
 
         @media (max-width: 760px) {
@@ -129,7 +129,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .el-ornament::before, .el-ornament::after { content:''; width:clamp(50px,10vw,120px); height:1px; background: linear-gradient(90deg, transparent, rgba(199,154,42,0.6)); }
         .el-ornament::after { background: linear-gradient(90deg, rgba(199,154,42,0.6), transparent); }
         .el-ornament span { font-size:14px; transform: rotate(45deg); display:inline-block; width:12px; height:12px; border:1.5px solid ${GOLD}; }
-        .el-cards-heading { font-family:'Inter', sans-serif; font-size: clamp(22px,2.4vw,34px); font-weight:700; letter-spacing:-0.02em; color:#12130F; max-width:1100px; margin:0 auto clamp(30px,3.5vw,46px); line-height:1.2; }
+        .el-cards-heading { font-family:'Manrope', sans-serif; font-size: clamp(22px,2.4vw,34px); font-weight:700; letter-spacing:-0.02em; color:#12130F; max-width:1100px; margin:0 auto clamp(30px,3.5vw,46px); line-height:1.2; }
 
         .el-cards { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(18px,1.8vw,26px); }
         @media (max-width: 900px) { .el-cards { grid-template-columns: repeat(2, minmax(0,1fr)); } }
@@ -139,9 +139,9 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .el-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-4); }
         .el-card-icon { width: clamp(52px,4.6vw,66px); height: clamp(52px,4.6vw,66px); margin-bottom:20px; }
         .el-card-icon svg { width:100%; height:100%; }
-        .el-card-label { font-family:'Inter', sans-serif; font-size: clamp(18px,1.55vw,23px); font-weight:800; letter-spacing:-0.02em; margin:0; line-height:1.2; }
+        .el-card-label { font-family:'Manrope', sans-serif; font-size: clamp(18px,1.55vw,23px); font-weight:800; letter-spacing:-0.02em; margin:0; line-height:1.2; }
         .el-card-rule { width:40px; height:3px; border-radius:3px; margin-top:16px; }
-        .el-card-more { font-family:'Inter', sans-serif; font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; margin:16px 0 0; opacity:0.85; }
+        .el-card-more { font-family:'Manrope', sans-serif; font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; margin:16px 0 0; opacity:0.85; }
 
         /* ── POPOVER ── */
         .elm-overlay { position:fixed; inset:0; background:rgba(4,6,23,0.6); backdrop-filter:blur(4px); z-index:5000; }
@@ -150,13 +150,13 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .elm-head { padding: clamp(30px,4vw,44px) clamp(26px,3vw,40px); display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
         .elm-head-icon { width:56px; height:56px; }
         .elm-head-icon svg { width:100%; height:100%; }
-        .elm-head h3 { font-family:'Inter',sans-serif; font-size: clamp(24px,3vw,32px); font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin:0; }
+        .elm-head h3 { font-family:'Manrope',sans-serif; font-size: clamp(24px,3vw,32px); font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin:0; }
         .elm-body { padding: clamp(26px,3vw,36px) clamp(26px,3vw,40px) clamp(30px,3.5vw,40px); }
-        .elm-desc { font-family:'Inter',sans-serif; font-size: clamp(15px,1.3vw,17px); line-height:1.75; color:#3A3D4A; margin:0 0 22px; text-align: justify; }
+        .elm-desc { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.3vw,17px); line-height:1.75; color:#3A3D4A; margin:0 0 22px; text-align: justify; }
         .elm-tax { border-top:1px solid rgba(4,6,23,0.09); padding-top:16px; margin:0 0 26px; }
-        .elm-tax-title { font-family:'Inter',sans-serif; font-size:15px; font-weight:800; letter-spacing:0.01em; color:#040617; margin:0 0 5px; }
-        .elm-tax-body { font-family:'Inter',sans-serif; font-size:14px; line-height:1.6; color:#3A3D4A; margin:0; text-align: justify; }
-        .elm-cta { display:inline-flex; align-items:center; gap:10px; background:#040617; color:#FFD900; font-family:'Inter',sans-serif; font-size:14px; font-weight:700; padding:14px 26px; border-radius:100px; text-decoration:none; transition: background .2s, transform .2s; }
+        .elm-tax-title { font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; letter-spacing:0.01em; color:#040617; margin:0 0 5px; }
+        .elm-tax-body { font-family:'Manrope',sans-serif; font-size:14px; line-height:1.6; color:#3A3D4A; margin:0; text-align: justify; }
+        .elm-cta { display:inline-flex; align-items:center; gap:10px; background:#040617; color:#FFD900; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; padding:14px 26px; border-radius:100px; text-decoration:none; transition: background .2s, transform .2s; }
         .elm-cta:hover { background:#12162b; transform: translateY(-2px); }
         .elm-close { position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; border:none; background:rgba(255,255,255,0.85); color:#141210; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:22px; line-height:1; }
         .elm-close:hover { background:#fff; }

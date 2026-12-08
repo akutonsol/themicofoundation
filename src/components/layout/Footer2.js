@@ -20,7 +20,7 @@ const socials = [
   { img: "/images/home-static/in.svg", href: "https://linkedin.com" },
 ];
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const exploreLinks = [
   "Donate",

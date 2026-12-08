@@ -5,7 +5,7 @@ import { ClipboardList, BadgeCheck, Globe, CalendarCheck, Heart, Handshake, Book
 import { useEffect, useState } from "react";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticHeroImages = [
   "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2200&q=80",

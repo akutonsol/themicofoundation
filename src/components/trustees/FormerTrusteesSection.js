@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 // Decode HTML entities (e.g. &#39; → ') that can come from the CMS
 function decode(str = "") {
@@ -107,15 +107,15 @@ export default function FormerTrusteesSection() {
         .ft-inner { position: relative; z-index: 1; max-width: 2000px; margin: 0 auto; }
 
         .ft-chair-link-wrap { display:flex; justify-content:center; margin: 0 0 20px; }
-        .ft-chair-link { display:inline-flex; align-items:center; gap:8px; background:transparent; color:#B8860B; font-family:'Inter',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; padding:4px 0; border:none; border-bottom:1px solid rgba(184,134,11,0.4); text-decoration:none; cursor:pointer; transition: color 0.2s, border-color 0.2s; }
+        .ft-chair-link { display:inline-flex; align-items:center; gap:8px; background:transparent; color:#B8860B; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; padding:4px 0; border:none; border-bottom:1px solid rgba(184,134,11,0.4); text-decoration:none; cursor:pointer; transition: color 0.2s, border-color 0.2s; }
         .ft-chair-link:hover { color:#040617; border-color:#040617; }
         .ft-eyebrow { display:flex; align-items:center; justify-content:center; gap:12px; margin: 0 0 14px; }
-        .ft-eyebrow span { font-family:'Inter',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#B8860B; }
+        .ft-eyebrow span { font-family:'Manrope',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#B8860B; }
         .ft-eyebrow .bar { width:32px; height:2px; background:#f3af19; }
-        .ft-title { text-align:center; font-family:'Inter',sans-serif; font-size: clamp(42px,6vw,72px); font-weight:800; letter-spacing:-0.04em; color:#040617; line-height:1; margin:0 0 clamp(24px,3.5vw,36px); }
+        .ft-title { text-align:center; font-family:'Manrope',sans-serif; font-size: clamp(42px,6vw,72px); font-weight:800; letter-spacing:-0.04em; color:#040617; line-height:1; margin:0 0 clamp(24px,3.5vw,36px); }
         .ft-reading-block { margin-top: clamp(28px,3.5vw,44px); padding-top: 0; }
         .ft-reading { max-width: 860px; margin: 0 auto; }
-        .ft-reading p { font-family:'Inter',sans-serif; font-size: clamp(16px,1.35vw,19px); line-height:1.85; color:#4A4C5A; margin:0 0 20px; text-align: justify; }
+        .ft-reading p { font-family:'Manrope',sans-serif; font-size: clamp(16px,1.35vw,19px); line-height:1.85; color:#4A4C5A; margin:0 0 20px; text-align: justify; }
         .ft-reading p:last-child { margin-bottom:0; }
         .ft-reading p:first-child::first-letter { font-size: 3.4em; line-height:0.8; font-weight:800; float:left; margin:6px 12px 0 0; color:#B8860B; }
         .ft-reading-cols { clear:both; max-width:820px; margin: clamp(32px,5vw,52px) auto 0; display:grid; grid-template-columns:1fr 1fr; gap: clamp(20px,3vw,36px); align-items:stretch; }
@@ -126,7 +126,7 @@ export default function FormerTrusteesSection() {
         .ft-reading-cols > .ft-rc-col:first-child .ft-rc-imgwrap { flex:1; }
         .ft-reading-cols > .ft-rc-col:first-child .ft-rc-imgwrap img { height:100%; object-fit:cover; }
         .ft-rc-narrative { margin-top:18px; }
-        .ft-rc-narrative p { font-family:'Inter',sans-serif; font-size:15px; line-height:1.7; color:#4A4C5A; margin:0 0 14px; text-align: justify; }
+        .ft-rc-narrative p { font-family:'Manrope',sans-serif; font-size:15px; line-height:1.7; color:#4A4C5A; margin:0 0 14px; text-align: justify; }
         .ft-rc-narrative p:last-child { margin-bottom:0; }
         @media (max-width:640px) { .ft-reading-cols { grid-template-columns:1fr; max-width:420px; } }
 
@@ -140,11 +140,11 @@ export default function FormerTrusteesSection() {
         .ft-img { width:100%; height:100%; object-fit:contain; object-position: center; transition: transform .4s ease; }
         .ft-card:hover .ft-img { transform: scale(1.03); }
         .ft-body { padding: clamp(24px,2vw,30px); display:flex; flex-direction:column; gap:14px; }
-        .ft-years { width:fit-content; background:#FFF7CC; color:#8A6D00; font-family:'Inter',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:6px 14px; border-radius:100px; }
-        .ft-name { font-family:'Inter',sans-serif; font-size:clamp(18px,1.5vw,22px); font-weight:700; line-height:1.2; letter-spacing:-0.02em; color:#040617; margin:0; }
+        .ft-years { width:fit-content; background:#FFF7CC; color:#8A6D00; font-family:'Manrope',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:6px 14px; border-radius:100px; }
+        .ft-name { font-family:'Manrope',sans-serif; font-size:clamp(18px,1.5vw,22px); font-weight:700; line-height:1.2; letter-spacing:-0.02em; color:#040617; margin:0; }
         .ft-tenure { font-size:13px; font-weight:500; letter-spacing:0.02em; color:#8A8C99; margin:-6px 0 0; }
         .ft-divider { height:1px; width:100%; background:rgba(4,6,23,0.07); }
-        .ft-bio { font-family:'Inter',sans-serif; font-size:15px; line-height:1.72; color:#5A5C6B; margin:0; text-align: justify; }
+        .ft-bio { font-family:'Manrope',sans-serif; font-size:15px; line-height:1.72; color:#5A5C6B; margin:0; text-align: justify; }
       `}</style>
 
       <div className="ft-glow-a" />

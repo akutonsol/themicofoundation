@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
 
 const imgBgPattern = "/images/home-static/com-sparkle.png"
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 function ArrowIcon({ size = 24, color = "#040617" }) {
   return (
@@ -89,7 +89,7 @@ export default function CommunityImpact() {
   return (
     <section ref={ref} style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
         .comm-desktop { display: flex; padding: 80px 0; min-height: 760px; }
         .comm-mobile  { display: none; }
         .comm-photo   { display: flex; }

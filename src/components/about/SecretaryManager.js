@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 import LeadershipNarrative from "./LeadershipNarrative";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticManagers = [
   { id: 1, years: "1987 - 2000", name: "Mr. Irvin Montague", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },

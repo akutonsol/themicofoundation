@@ -7,7 +7,7 @@ import BlockSelectorCard from "@/components/campaign/BlockSelectorCard";
 
 const imgLocation = "/images/home-static/location-pin.svg";
 const imgSparkle  = "/images/home-static/sparkle-large.png";
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 
 function ArrowIcon({ size = 24, color = "#040617" }) {
@@ -121,7 +121,7 @@ function detectCardType(number) {
 }
 
 function CardTypeIcon({ type }) {
-  const base = { display:"inline-flex", alignItems:"center", justifyContent:"center", borderRadius:"4px", padding:"2px 6px", fontSize:"11px", fontWeight:700, letterSpacing:"0.05em", fontFamily:"'Inter',sans-serif" };
+  const base = { display:"inline-flex", alignItems:"center", justifyContent:"center", borderRadius:"4px", padding:"2px 6px", fontSize:"11px", fontWeight:700, letterSpacing:"0.05em", fontFamily:"'Manrope',sans-serif" };
   if (type === "visa") return <span style={{...base, backgroundColor:"#1A1F71", color:"white"}}>VISA</span>;
   if (type === "mastercard") return (
     <span style={{display:"inline-flex", alignItems:"center"}}>
@@ -239,7 +239,7 @@ const SELECT_STYLE = {
   cursor:"pointer",
   outline:"none",
   boxShadow:"0px 1px 2px rgba(10,13,18,0.05)",
-  fontFamily:"'Inter',sans-serif",
+  fontFamily:"'Manrope',sans-serif",
   lineHeight:"24px",
 };
 
@@ -569,7 +569,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
             {block.count} block{block.count === 1 ? "" : "s"} for the Wall of Honour
           </p>
           <p style={{...inter,fontSize:"15px",color:"#6F7181",lineHeight:1.55,margin:"0 0 12px"}}>
-            Once our team approves it, <strong style={{color:"#040617"}}>{block.engravingName}</strong> will be engraved on {block.count === 1 ? "your block" : `each of your ${block.count} blocks`}.
+            {block.autoApprove ? "" : "Once our team approves it, "}<strong style={{color:"#040617"}}>{block.engravingName}</strong> {block.autoApprove ? "is being added to the wall, engraved on" : "will be engraved on"} {block.count === 1 ? "your block" : `each of your ${block.count} blocks`}.
           </p>
           <a href={block.wallHref} style={{...inter,fontSize:"15px",fontWeight:600,color:"#040617",textDecoration:"underline"}}>View the Wall of Honour →</a>
         </div>
@@ -1051,7 +1051,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
       text: p?.title ? `I just donated to ${p.title} with The Mico Foundation. Join me in supporting education in Jamaica:` : "I just donated to The Mico Foundation. Join me in supporting education in Jamaica:",
     };
   })();
-  const blockInfo = blockCampaign ? { count: blocks, price: blockCampaign.price, engravingName, wallHref: blockCampaign.wallHref } : null;
+  const blockInfo = blockCampaign ? { count: blocks, price: blockCampaign.price, engravingName, wallHref: blockCampaign.wallHref, autoApprove: blockCampaign.autoApprove } : null;
   const blocksLocked = step === 3 || paymentSuccess || loading || isProcessing;
 
   const contributionPct = (() => {
@@ -1162,14 +1162,14 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
   return (
     <section style={{backgroundColor:"#FFFDF9",position:"relative",overflow:"hidden"}}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
         .don-desktop { display: block; padding: 80px clamp(24px, 8vw, 165px); }
         .don-mobile  { display: none; }
         .don-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1590px; margin: 0 auto; }
-        .amt-btn     { cursor:pointer; border:1px solid #E5E6EB; background:#FFFDF9; border-radius:20px; padding:10px 32px; font-family:'Inter',sans-serif; font-size:24px; line-height:38px; letter-spacing:0.24px; color:#040617; text-align:center; transition:all 0.2s; width:100%; }
+        .amt-btn     { cursor:pointer; border:1px solid #E5E6EB; background:#FFFDF9; border-radius:20px; padding:10px 32px; font-family:'Manrope',sans-serif; font-size:24px; line-height:38px; letter-spacing:0.24px; color:#040617; text-align:center; transition:all 0.2s; width:100%; }
         .amt-btn:hover { border-color:#FFD900; }
         .amt-btn.active { background:#FFD900; border-color:#FFD900; }
-        .tab-btn     { flex:1; padding:16px 10px; background:none; border:none; font-family:'Inter',sans-serif; font-size:24px; line-height:38px; letter-spacing:0.24px; color:#040617; cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent; opacity:0.8; }
+        .tab-btn     { flex:1; padding:16px 10px; background:none; border:none; font-family:'Manrope',sans-serif; font-size:24px; line-height:38px; letter-spacing:0.24px; color:#040617; cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent; opacity:0.8; }
         .tab-btn.active { border-bottom:2px solid #FFD900; opacity:1; }
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.8)} }
         @keyframes spin  { to { transform: rotate(360deg); } }

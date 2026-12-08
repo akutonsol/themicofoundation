@@ -46,7 +46,7 @@ const staticQuotes = [
   },
 ]
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 export default function PeopleImpact() {
   const [quotes, setQuotes] = useState(staticQuotes)
@@ -103,7 +103,7 @@ export default function PeopleImpact() {
   return (
     <section style={{ backgroundColor: '#FFFDF9', overflow: 'hidden', position: 'relative' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
 
         .impact-desktop { display: grid; grid-template-columns: 780px 1fr; gap: clamp(24px, 8vw, 165px); align-items: center; padding: 16px clamp(24px, 8vw, 165px) 80px; }
         .impact-mobile  { display: none; }

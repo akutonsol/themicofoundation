@@ -12,7 +12,7 @@ const imgArrowPrev =
 const imgArrowNext =
   'https://www.figma.com/api/mcp/asset/9ea114fa-dc39-42ad-95ba-92beed07b471'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const partners = [
   {

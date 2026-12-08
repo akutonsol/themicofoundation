@@ -3,8 +3,8 @@
 // A block campaign is a project with `blockCampaign.enabled == true`. Donors pick
 // a number of blocks; the price is always computed here on the server (never
 // trusted from the browser). Completed donations carry `blockCount` and
-// `engravingName`; an Administrator flips `wallApproved` in the Studio before a
-// name appears on the public Wall of Honour.
+// `engravingName`. `wallApproved` is set automatically on payment (unless the
+// campaign turns that off), and an Administrator can switch it per donation.
 //
 // Donation documents contain donor PII, so every query here projects ONLY the
 // fields the public pages need (names + counts) — never email/address/phone.
@@ -34,7 +34,7 @@ const CAMPAIGN_PROJECTION = `{
   projectDetailImage,
   "campaign": blockCampaign{
     enabled, startDate, endDate, pricePerBlock, maxBlocksPerDonation,
-    wallMode, totalBlocks, blockImage, headline, intro, buildingStory,
+    wallMode, totalBlocks, autoApproveNames, blockImage, headline, intro, buildingStory,
     wallTitle, wallIntro
   }
 }`
@@ -59,6 +59,7 @@ export function campaignSettings(project) {
     maxPerGift:  Number.isInteger(c.maxBlocksPerDonation) && c.maxBlocksPerDonation > 0 ? c.maxBlocksPerDonation : DEFAULT_MAX_PER_DONATION,
     wallMode:    fixed ? 'fixed' : 'auto',
     totalBlocks: fixed ? c.totalBlocks : null,
+    autoApprove: c.autoApproveNames !== false, // on unless an Administrator turns it off
     startsAt:    c.startDate ? new Date(`${c.startDate}T00:00:00${JAMAICA_OFFSET}`).toISOString() : null,
     endsAt:      c.endDate   ? new Date(`${c.endDate}T23:59:59${JAMAICA_OFFSET}`).toISOString()   : null,
   }

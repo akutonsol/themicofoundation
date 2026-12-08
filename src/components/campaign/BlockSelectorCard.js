@@ -1,7 +1,7 @@
 "use client";
 import EngravedBlock, { engraveFont } from "./EngravedBlock";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 const QUICK_PICKS = [1, 3, 5, 10];
 
 function StepButton({ onClick, disabled, label, children }) {

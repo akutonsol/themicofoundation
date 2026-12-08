@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, ChevronDown } from 'lucide-react'
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 const imgDownloadIcon = "/images/home-static/dwn-icon.svg"
 const imgArrow        = "/images/home-static/button-icon.png"
@@ -169,7 +169,7 @@ export default function ResourceCenter() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap');
         .pub-card { transition: transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized); box-shadow: var(--shadow-2); }
         .pub-card:hover { box-shadow: var(--shadow-4); transform: translateY(-5px); }
         .rc-padding { padding: 80px clamp(24px, 8vw, 165px); }

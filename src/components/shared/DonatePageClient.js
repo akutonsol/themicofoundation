@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 import DonateHero from "./DonateHero";
 import DonationForm from "./DonationForm";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 export default function DonatePageClient() {
   const [open, setOpen] = useState(false);

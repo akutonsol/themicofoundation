@@ -8,7 +8,7 @@ const imgArrowPrev = "/images/home-static/prev-icon.png"
 const imgArrowNext = "/images/home-static/next-icon.png"
 const imgBgPattern = "/images/home-static/com-sparkle.png"
 
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 // SVG arrow replacing the missing button-icon.png
 function ArrowIcon({ size = 24, color = "#040617" }) {
@@ -120,7 +120,7 @@ export default function Messages({ archived = false }) {
   return (
     <section style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
         .msg-desktop { display: flex; padding: 80px clamp(24px, 8vw, 165px); }
         .msg-mobile  { display: none; }
         @media (max-width: 768px) {

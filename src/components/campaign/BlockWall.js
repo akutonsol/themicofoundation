@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Brick, { BrickStyles } from "./Brick";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 const GAP = 6;            // mortar joint, px
 const BRICK_RATIO = 2.6;  // width : height
 

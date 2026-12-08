@@ -10,7 +10,7 @@ const imgGridBg       = "/images/home-static/grid-background.png"
 const imgSparkleLarge = "/images/home-static/sparkle-large.png"
 const imgSparkleSmall = "/images/home-static/sparkle-small.png"
 
-const inter     = { fontFamily: "'Inter', sans-serif" }
+const inter     = { fontFamily: "'Manrope', sans-serif" }
 const TOTAL_BARS  = 40
 const MOBILE_BARS = 24
 
@@ -105,7 +105,7 @@ export default function Projects() {
   return (
     <section style={{ backgroundColor:p.bg, position:'relative', overflow:'hidden', transition:'background-color 0.5s ease' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
         .proj-desktop { display: block; padding: clamp(48px,6vw,80px) clamp(24px,6vw,85px); min-height: 780px; }
         .proj-mobile  { display: none; }
         .proj-inner   { display: flex; align-items: center; gap: clamp(32px,4vw,60px); }

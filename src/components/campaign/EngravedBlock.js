@@ -49,7 +49,7 @@ export default function EngravedBlock({ name, variant = "engraved", fontSize = 1
         border: "1.5px dashed rgba(122,100,60,0.35)",
         ...style,
       }}>
-        {caption && <span style={{ fontFamily: "'Inter',sans-serif", fontSize: Math.max(10, fontSize * 0.7), color: "rgba(122,100,60,0.65)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{caption}</span>}
+        {caption && <span style={{ fontFamily: "'Manrope',sans-serif", fontSize: Math.max(10, fontSize * 0.7), color: "rgba(122,100,60,0.65)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{caption}</span>}
       </div>
     );
   }
@@ -87,7 +87,7 @@ export default function EngravedBlock({ name, variant = "engraved", fontSize = 1
       {caption && (
         <span style={{
           position: "relative", marginTop: text ? "4%" : 0,
-          fontFamily: "'Inter',sans-serif", fontSize: Math.max(9, fontSize * 0.58),
+          fontFamily: "'Manrope',sans-serif", fontSize: Math.max(9, fontSize * 0.58),
           letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(74,54,26,0.6)",
         }}>{caption}</span>
       )}

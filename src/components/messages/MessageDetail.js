@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticMessages = [
   {
@@ -112,7 +112,7 @@ export default function MessageDetail({ slug }) {
   return (
     <main style={{ backgroundColor:"#040617", position:"relative", overflow:"hidden" }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap');
 
         .md-section { padding: 48px clamp(24px, 8vw, 165px) 80px; max-width: 1760px; margin: 0 auto; }
 
@@ -138,7 +138,7 @@ export default function MessageDetail({ slug }) {
           font-size: 15px; font-weight: 700;
           padding: 16px 32px; border-radius: 12px;
           border: none; cursor: pointer;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
           transition: background 0.2s, transform 0.15s;
         }
         .md-read-btn:hover { background: #ffe24d; transform: scale(1.02); }
@@ -146,7 +146,7 @@ export default function MessageDetail({ slug }) {
           font-size: clamp(1.1rem, 1.6vw, 1.35rem);
           font-weight: 400; color: rgba(255,255,255,0.7);
           line-height: 1.85; margin: 0 0 22px;
-          font-family: 'Inter', sans-serif;
+          font-family: 'Manrope', sans-serif;
         }
       `}</style>
 

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 
 const imgSparkle = "/images/home-static/sparkle-pub.png"
-const inter = { fontFamily: "'Inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 export default function Newsletter() {
   const [firstName, setFirstName] = useState('')
@@ -46,7 +46,7 @@ export default function Newsletter() {
   return (
     <section style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }} className="nl-section">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
         .nl-section { padding: 80px 24px; }
         .nl-title   { font-size: 48px; line-height: 54px; text-align: center; }
         .nl-form    { display: flex; flex-direction: column; gap: 20px; }
@@ -64,7 +64,7 @@ export default function Newsletter() {
         .nl-input {
           background: #FFFDF9; border: 1px solid #E5E6EB; border-radius: 12px;
           height: 50px; padding: 0 16px;
-          font-family: 'Inter', sans-serif; font-size: 16px; color: #040617;
+          font-family: 'Manrope', sans-serif; font-size: 16px; color: #040617;
           width: 100%; outline: none; box-sizing: border-box; transition: border-color 0.2s;
         }
         .nl-input::placeholder { color: #6F7181; }

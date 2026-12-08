@@ -244,7 +244,7 @@ export default function Hero() {
   return (
     <section style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
         @keyframes rotateSlow  { from{transform:rotate(0deg)}  to{transform:rotate(360deg)}  }
         @keyframes rotateSlowR { from{transform:rotate(0deg)}  to{transform:rotate(-360deg)} }
         .hero-desktop { display: block; }
@@ -352,7 +352,7 @@ export default function Hero() {
             style={{ textAlign:'center', padding:'clamp(18px,2.6vh,36px) clamp(24px, 8vw, 165px) 0', position:'relative', zIndex:3 }}
           >
             <h1 style={{
-              fontFamily:    "'Inter', sans-serif",
+              fontFamily:    "'Manrope', sans-serif",
               fontSize:      'clamp(2.4rem, 6.8vw, 8rem)',
               fontWeight:    800,
               color:         '#040617',
@@ -366,7 +366,7 @@ export default function Hero() {
               {headline}
             </h1>
             <p style={{
-              fontFamily:    "'Inter', sans-serif",
+              fontFamily:    "'Manrope', sans-serif",
               fontSize:      'clamp(1.5rem, 2.7vw, 2.9rem)',
               fontWeight:    600,
               color:         '#6F7181',
@@ -395,12 +395,12 @@ export default function Hero() {
                 <div style={{ position:'absolute', inset:0, backgroundImage:'linear-gradient(-0.95deg,rgba(0,0,0,0.6) 0.68%,rgba(0,0,0,0) 23.88%),linear-gradient(180deg,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0) 35.42%)', zIndex:1 }} />
                 <div style={{ position:'absolute', top:'24px', left:'24px', display:'flex', alignItems:'center', gap:'8px', zIndex:2 }}>
                   <Image src={staticAssets.icons.location} alt="" width={24} height={24} />
-                  <span style={{ fontFamily:"'Inter',sans-serif", fontSize:'16px', color:'#fff' }}>{locationText}</span>
+                  <span style={{ fontFamily:"'Manrope',sans-serif", fontSize:'16px', color:'#fff' }}>{locationText}</span>
                 </div>
                 {(totalMoneyDonated || totalMoneyDonatedText) && (
                   <div style={{ position:'absolute', bottom:'24px', right:'24px', backgroundColor:'#D6F5DA', borderRadius:'10px', padding:'8px 12px', zIndex:2 }}>
-                    {totalMoneyDonated && <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'18px', fontWeight:700, color:'#13531D', lineHeight:1.15, margin:0 }}>{totalMoneyDonated}</p>}
-                    {totalMoneyDonatedText && <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'13px', color:'#1D7C2B', margin:0, whiteSpace:'nowrap' }}>{totalMoneyDonatedText}</p>}
+                    {totalMoneyDonated && <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'18px', fontWeight:700, color:'#13531D', lineHeight:1.15, margin:0 }}>{totalMoneyDonated}</p>}
+                    {totalMoneyDonatedText && <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'13px', color:'#1D7C2B', margin:0, whiteSpace:'nowrap' }}>{totalMoneyDonatedText}</p>}
                   </div>
                 )}
               </div>
@@ -416,7 +416,7 @@ export default function Hero() {
                   <div style={{ position:'absolute', inset:0, backgroundColor:'rgba(0,0,0,0.3)', zIndex:1 }} />
                   <div style={{ position:'absolute', top:'24px', left:'24px', display:'flex', alignItems:'center', gap:'8px', zIndex:3 }}>
                     <Image src={staticAssets.icons.location} alt="" width={24} height={24} />
-                    <span style={{ fontFamily:"'Inter',sans-serif", fontSize:'16px', color:'#fff' }}>{locationText}</span>
+                    <span style={{ fontFamily:"'Manrope',sans-serif", fontSize:'16px', color:'#fff' }}>{locationText}</span>
                   </div>
                   <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'167px', height:'167px', display:'flex', alignItems:'center', justifyContent:'center', zIndex:3 }}>
                     <svg viewBox="0 0 167 167" style={{ position:'absolute', width:'100%', height:'100%', animation:'rotateSlow 10s linear infinite' }}>
@@ -438,7 +438,7 @@ export default function Hero() {
                   </AnimatePresence>
                   <div style={{ position:'absolute', inset:0, backgroundColor:'rgba(0,0,0,0.45)', zIndex:1 }} />
                   <div style={{ position:'absolute', top:'24px', left:'24px', zIndex:2 }}>
-                    {currentTargetName && <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'32px', fontWeight:600, color:'#fff', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{currentTargetName}</p>}
+                    {currentTargetName && <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'32px', fontWeight:600, color:'#fff', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{currentTargetName}</p>}
                   </div>
                 </div>
               </div>
@@ -453,12 +453,12 @@ export default function Hero() {
                 <div style={{ position:'absolute', inset:0, background:'linear-gradient(180deg,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0) 29.7%)', zIndex:1 }} />
                 <div style={{ position:'absolute', top:'24px', left:'24px', display:'flex', alignItems:'center', gap:'8px', zIndex:2 }}>
                   <Image src={staticAssets.icons.location} alt="" width={24} height={24} />
-                  <span style={{ fontFamily:"'Inter',sans-serif", fontSize:'16px', color:'#fff' }}>{locationText}</span>
+                  <span style={{ fontFamily:"'Manrope',sans-serif", fontSize:'16px', color:'#fff' }}>{locationText}</span>
                 </div>
                 {completedProjects && (
                   <div style={{ position:'absolute', bottom:'24px', right:'24px', backgroundColor:'#FFF7CC', borderRadius:'16px', padding:'16px', zIndex:2 }}>
-                    <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'42px', fontWeight:600, color:'#665700', lineHeight:1, margin:0 }}>{completedProjects}</p>
-                    <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'24px', color:'#998200', margin:0, whiteSpace:'nowrap' }}>{completedProjectsText}</p>
+                    <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'42px', fontWeight:600, color:'#665700', lineHeight:1, margin:0 }}>{completedProjects}</p>
+                    <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'24px', color:'#998200', margin:0, whiteSpace:'nowrap' }}>{completedProjectsText}</p>
                   </div>
                 )}
               </div>
@@ -473,10 +473,10 @@ export default function Hero() {
         <motion.div initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6 }}
           style={{ display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', width:'100%' }}>
           <div style={{ display:'flex', flexDirection:'column', gap:'12px', textAlign:'center', width:'100%' }}>
-            <h1 style={{ fontFamily:"'Inter',sans-serif", fontSize:'52px', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:1.05, margin:0, textTransform:'capitalize', textAlign:'center', width:'100%' }}>
+            <h1 style={{ fontFamily:"'Manrope',sans-serif", fontSize:'52px', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:1.05, margin:0, textTransform:'capitalize', textAlign:'center', width:'100%' }}>
               {headline}
             </h1>
-            <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.3px', lineHeight:'1.3', margin:0, textAlign:'center' }}>
+            <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.3px', lineHeight:'1.3', margin:0, textAlign:'center' }}>
               {subheadline}
             </p>
           </div>
@@ -495,7 +495,7 @@ export default function Hero() {
             <div style={{ position:'absolute', inset:0, backgroundColor:'rgba(0,0,0,0.3)', zIndex:1 }} />
             <div style={{ position:'absolute', top:'12px', left:'50%', transform:'translateX(-50%)', display:'flex', alignItems:'center', gap:'4px', whiteSpace:'nowrap', zIndex:3 }}>
               <Image src={staticAssets.icons.location} alt="" width={24} height={24} />
-              <span style={{ fontFamily:"'Inter',sans-serif", fontSize:'16px', color:'white' }}>{locationText}</span>
+              <span style={{ fontFamily:"'Manrope',sans-serif", fontSize:'16px', color:'white' }}>{locationText}</span>
             </div>
             <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'167px', height:'167px', display:'flex', alignItems:'center', justifyContent:'center', zIndex:3 }}>
               <svg viewBox="0 0 167 167" style={{ position:'absolute', width:'100%', height:'100%', animation:'rotateSlowR 10s linear infinite' }}>
@@ -514,7 +514,7 @@ export default function Hero() {
             <div style={{ position:'absolute', inset:0, backgroundColor:'rgba(0,0,0,0.45)' }} />
             {currentTargetName && (
             <div style={{ position:'absolute', top:'12px', left:'50%', transform:'translateX(-50%)', textAlign:'center', width:'262px' }}>
-              <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'32px', fontWeight:600, color:'white', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{currentTargetName}</p>
+              <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'32px', fontWeight:600, color:'white', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{currentTargetName}</p>
             </div>
             )}
           </div>
@@ -523,14 +523,14 @@ export default function Hero() {
           <div style={{ display:'flex', gap:'16px', width:'100%' }}>
             {completedProjects && (
             <div style={{ flex:1, backgroundColor:'#FFF7CC', borderRadius:'12px', padding:'8px', textAlign:'center' }}>
-              <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'32px', fontWeight:600, color:'#665700', lineHeight:'46px', margin:0 }}>{completedProjects}</p>
-              <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'18px', color:'#998200', margin:0 }}>{completedProjectsText}</p>
+              <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'32px', fontWeight:600, color:'#665700', lineHeight:'46px', margin:0 }}>{completedProjects}</p>
+              <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'18px', color:'#998200', margin:0 }}>{completedProjectsText}</p>
             </div>
             )}
             {(totalMoneyDonated || totalMoneyDonatedText) && (
             <div style={{ flex:1, backgroundColor:'#D6F5DA', borderRadius:'12px', padding:'8px', textAlign:'center' }}>
-              {totalMoneyDonated && <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'32px', fontWeight:600, color:'#13531D', lineHeight:'46px', margin:0 }}>{totalMoneyDonated}</p>}
-              {totalMoneyDonatedText && <p style={{ fontFamily:"'Inter',sans-serif", fontSize:'18px', color:'#1D7C2B', margin:0 }}>{totalMoneyDonatedText}</p>}
+              {totalMoneyDonated && <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'32px', fontWeight:600, color:'#13531D', lineHeight:'46px', margin:0 }}>{totalMoneyDonated}</p>}
+              {totalMoneyDonatedText && <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'18px', color:'#1D7C2B', margin:0 }}>{totalMoneyDonatedText}</p>}
             </div>
             )}
           </div>

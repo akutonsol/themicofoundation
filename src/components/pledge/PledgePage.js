@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Banknote, Check, CreditCard, Landmark, Mail, MapPin, Phone, Wallet } from "lucide-react";
 import { client } from "@/sanity/lib/sanity";
 
-const inter = { fontFamily: "'Inter', sans-serif" };
+const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const currencies = ["USD", "JM", "GBP", "CAN"];
 const countries = ["Jamaica", "United States", "Canada", "United Kingdom", "Other"];
