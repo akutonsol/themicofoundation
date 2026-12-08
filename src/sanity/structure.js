@@ -197,6 +197,17 @@ export const structure = (S) =>
         .child(
           S.list().title('Donations').items([
             S.listItem().title('Donation Records').child(S.documentTypeList('donation').title('Donation Records')),
+            S.divider(),
+            S.listItem().title('🧱 Wall of Honour — Awaiting Approval').child(
+              S.documentList().title('Awaiting Approval (turn on "Approved for the Wall", then Publish)').apiVersion('2024-01-01')
+                .filter('_type == "donation" && blockCount > 0 && status == "completed" && wallApproved != true')
+                .defaultOrdering([{ field: 'processedAt', direction: 'asc' }])
+            ),
+            S.listItem().title('🧱 Wall of Honour — Approved').child(
+              S.documentList().title('On the Wall of Honour').apiVersion('2024-01-01')
+                .filter('_type == "donation" && blockCount > 0 && status == "completed" && wallApproved == true')
+                .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
+            ),
           ])
         ),
 

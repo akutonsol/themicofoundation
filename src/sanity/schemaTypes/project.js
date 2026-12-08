@@ -241,6 +241,138 @@ export default defineType({
       description: 'Order in carousel (0, 1, 2, 3...)',
       validation: Rule => Rule.required().min(0)
     },
+
+    // ── Block Campaign ──────────────────────────────────────────────────────
+    // A time-boxed "donate a block" campaign attached to this project. When
+    // enabled, the project gets a campaign page (/campaign/<slug>) where donors
+    // choose how many blocks to give, and a Wall of Honour (/campaign/<slug>/wall)
+    // where each approved donor's name is engraved on the blocks they gave.
+    {
+      name: 'blockCampaign',
+      title: '🧱 Block Campaign',
+      type: 'object',
+      description: 'Turn this project into a "donate a block" campaign with its own donation page and a Wall of Honour.',
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        {
+          name: 'enabled',
+          title: 'Run a block campaign for this project',
+          type: 'boolean',
+          initialValue: false,
+          description: 'ON = the campaign page and Wall of Honour go live at /campaign/<project-slug> and /campaign/<project-slug>/wall.',
+        },
+        {
+          name: 'startDate',
+          title: 'Campaign Start Date',
+          type: 'date',
+          description: 'Donations open at 12:00 AM (Jamaica time) on this date.',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.custom((v, ctx) => (ctx.parent?.enabled && !v ? 'Start date is required' : true)),
+        },
+        {
+          name: 'endDate',
+          title: 'Campaign End Date',
+          type: 'date',
+          description: 'Donations close at 11:59 PM (Jamaica time) on this date. The Wall of Honour stays up permanently.',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.custom((v, ctx) => {
+            if (!ctx.parent?.enabled) return true
+            if (!v) return 'End date is required'
+            if (ctx.parent?.startDate && v < ctx.parent.startDate) return 'End date must be on or after the start date'
+            return true
+          }),
+        },
+        {
+          name: 'pricePerBlock',
+          title: 'Price per Block (USD)',
+          type: 'number',
+          initialValue: 190,
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.custom((v, ctx) => (ctx.parent?.enabled && !(v > 0) ? 'Enter a price greater than 0' : true)),
+        },
+        {
+          name: 'maxBlocksPerDonation',
+          title: 'Most blocks one donor can give at once',
+          type: 'number',
+          initialValue: 50,
+          description: 'Donors wanting more than this can contact the Foundation directly.',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.min(1).integer(),
+        },
+        {
+          name: 'wallMode',
+          title: 'Wall of Honour — Layout',
+          type: 'string',
+          initialValue: 'auto',
+          options: {
+            layout: 'radio',
+            list: [
+              { title: 'Auto-grow — the wall adds a block for every approved donated block (no limit)', value: 'auto' },
+              { title: 'Fixed total — show a set number of blocks; empty ones wait to be claimed', value: 'fixed' },
+            ],
+          },
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: 'totalBlocks',
+          title: 'Total Blocks on the Wall',
+          type: 'number',
+          description: 'e.g. 500. The page shows "312 of 500 blocks claimed" and stops taking donations once every block is claimed.',
+          hidden: ({ parent }) => !parent?.enabled || parent?.wallMode !== 'fixed',
+          validation: Rule => Rule.custom((v, ctx) => {
+            if (!ctx.parent?.enabled || ctx.parent?.wallMode !== 'fixed') return true
+            return Number.isInteger(v) && v > 0 ? true : 'Enter the total number of blocks (a whole number above 0)'
+          }),
+        },
+        {
+          name: 'blockImage',
+          title: 'Block Image',
+          type: 'image',
+          options: { hotspot: true },
+          description: 'The block shown on the donation page. Leave empty to use the built-in engraved stone block design.',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: 'headline',
+          title: 'Campaign Headline',
+          type: 'string',
+          initialValue: 'Build the Buxton Building, Block by Block',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: 'intro',
+          title: 'Campaign Intro',
+          type: 'text',
+          rows: 3,
+          initialValue: 'Every block you give helps restore the historic Buxton Building. Your name will be engraved on each block you donate, on our Wall of Honour.',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: 'buildingStory',
+          title: 'What the Blocks Represent',
+          type: 'text',
+          rows: 6,
+          description: 'Explain how each digital block stands for the real Buxton Building. Separate paragraphs with a blank line.',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: 'wallTitle',
+          title: 'Wall of Honour — Title',
+          type: 'string',
+          initialValue: 'Buxton Building Wall of Honour',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+        {
+          name: 'wallIntro',
+          title: 'Wall of Honour — Intro',
+          type: 'text',
+          rows: 3,
+          initialValue: 'Every name on this wall helped restore the Buxton Building. We honour each donor, block by block.',
+          hidden: ({ parent }) => !parent?.enabled,
+        },
+      ],
+    },
+
     approvedField,
   ],
   preview: {

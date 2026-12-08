@@ -13,6 +13,7 @@ export default defineType({
     { name: 'address', title: 'Address',           options: { columns: 2 } },
     { name: 'payment', title: 'Payment Details',   options: { columns: 2 } },
     { name: 'project', title: 'Project',           options: { columns: 2 } },
+    { name: 'wall',    title: '🧱 Wall of Honour (Block Campaign)', options: { columns: 2 } },
     { name: 'ids',     title: 'Transaction IDs',   options: { columns: 2 } },
   ],
 
@@ -100,6 +101,37 @@ export default defineType({
       readOnly: true, fieldset: 'project',
     },
 
+    // ── Block Campaign / Wall of Honour ─────────────────────────────────────
+    // Only set on donations made through a block campaign page. The engraved
+    // name appears on the public wall only after an Administrator approves it.
+    {
+      name: 'wallApproved',
+      title: 'Approved for the Wall of Honour',
+      type: 'boolean',
+      fieldset: 'wall',
+      description: 'Turn ON (then Publish) to show this donor\'s name on the Wall of Honour. Only Administrators can change this.',
+      hidden: ({ document }) => !(document?.blockCount > 0),
+      readOnly: ({ currentUser }) => {
+        const roles = currentUser?.roles?.map(r => r.name) || []
+        return !roles.includes('administrator')
+      },
+    },
+    {
+      name: 'blockCount', title: 'Blocks Donated', type: 'number',
+      readOnly: true, fieldset: 'wall',
+      hidden: ({ document }) => !(document?.blockCount > 0),
+    },
+    {
+      name: 'engravingName', title: 'Name Engraved on the Wall', type: 'string',
+      readOnly: true, fieldset: 'wall',
+      hidden: ({ document }) => !(document?.blockCount > 0),
+    },
+    {
+      name: 'wallAnonymous', title: 'Donor Chose Anonymous', type: 'boolean',
+      readOnly: true, fieldset: 'wall',
+      hidden: ({ document }) => !(document?.blockCount > 0),
+    },
+
     // ── Message ─────────────────────────────────────────────────────────────
     {
       name: 'message', title: 'Donor Message', type: 'text',
@@ -132,15 +164,18 @@ export default defineType({
       proj:   'projectTitle',
       date:   'processedAt',
       status: 'status',
+      blocks: 'blockCount',
+      wallApproved: 'wallApproved',
     },
-    prepare({ name, amount, proj, date, status }) {
+    prepare({ name, amount, proj, date, status, blocks, wallApproved }) {
       const icon = status === 'completed' ? '✓' : status === 'pending' ? '⏳' : '✗'
       const d = date
         ? new Date(date).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric', timeZone:'America/Jamaica' })
         : '—'
       return {
         title:    `${name || 'Unknown'} — $${typeof amount === 'number' ? amount.toFixed(2) : '0.00'}`,
-        subtitle: `${icon} ${proj || 'General Donation'} · ${d}`,
+        subtitle: `${icon} ${proj || 'General Donation'} · ${d}`
+          + (blocks > 0 ? ` · 🧱 ${blocks} block${blocks === 1 ? '' : 's'} ${wallApproved ? '(on wall)' : '(awaiting approval)'}` : ''),
       }
     },
   },

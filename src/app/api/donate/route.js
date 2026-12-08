@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { v4 as uuidv4 } from 'uuid'
 import { savePendingDonation } from '@/lib/completePayment'
+import { resolveBlockDonation } from '@/lib/blockCampaign'
 
 const PT_ID = process.env.POWERTRANZ_ID
 const PT_PASSWORD = process.env.POWERTRANZ_PASSWORD
@@ -9,7 +10,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofounda
 
 export async function POST(request) {
   try {
-    const {
+    let {
       amount,
       currency = '840',
       cardPan,
@@ -30,7 +31,23 @@ export async function POST(request) {
       message,
       projectId,
       projectTitle,
+      blockCount,
+      wallAnonymous,
     } = await request.json()
+
+    // Block campaign: the amount, block count and engraved name are decided
+    // here on the server from the campaign settings — never from the browser.
+    let block = null
+    if (blockCount !== undefined && blockCount !== null) {
+      try {
+        block = await resolveBlockDonation({ projectId, blockCount, anonymous: wallAnonymous, firstName, lastName })
+      } catch (e) {
+        return NextResponse.json({ error: e.message }, { status: 400 })
+      }
+      amount       = block.amount
+      projectId    = block.projectId
+      projectTitle = block.projectTitle
+    }
 
     if (!amount || !cardPan || !cardCvv || !cardExpiration || !cardholderName) {
       return NextResponse.json({ error: 'Missing required payment fields' }, { status: 400 })
@@ -47,6 +64,7 @@ export async function POST(request) {
       cardholderName, firstName, lastName, phone,
       address, city, state, postalCode, country,
       orderId, projectId, projectTitle,
+      ...(block ? { blockCount: block.blockCount, engravingName: block.engravingName, wallAnonymous: block.wallAnonymous } : {}),
     }
     await savePendingDonation(donationMeta)
 

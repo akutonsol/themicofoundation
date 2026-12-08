@@ -26,6 +26,10 @@ function buildReceiptUrl(data) {
   } catch { return null }
 }
 
+function escapeHtml(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+}
+
 // Deterministic Sanity document _id for a given orderId — makes every write
 // idempotent and lets the callback find the donation by orderId alone.
 export function donationId(orderId) {
@@ -66,6 +70,12 @@ export async function savePendingDonation(donationMeta = {}) {
     if (donationMeta.projectId) {
       doc.project = { _type: 'reference', _ref: donationMeta.projectId }
     }
+    if (donationMeta.blockCount > 0) {
+      doc.blockCount    = donationMeta.blockCount
+      doc.engravingName = donationMeta.engravingName || 'Anonymous'
+      doc.wallAnonymous = !!donationMeta.wallAnonymous
+      doc.wallApproved  = false
+    }
     await sanity.createOrReplace(doc)
     console.log('[savePendingDonation] Pending record saved:', orderId)
   } catch (err) {
@@ -81,7 +91,7 @@ export async function getDonationMeta(orderId) {
       `*[_id == $id][0]{
         donorName, email, phone, amount, currency, donationType, message,
         address, city, state, postalCode, country, orderId, projectTitle,
-        "projectId": project._ref, status
+        "projectId": project._ref, status, blockCount, engravingName, wallAnonymous
       }`,
       { id: donationId(orderId) },
     )
@@ -103,6 +113,9 @@ export async function getDonationMeta(orderId) {
       orderId:       doc.orderId,
       projectTitle:  doc.projectTitle,
       projectId:     doc.projectId,
+      blockCount:    doc.blockCount,
+      engravingName: doc.engravingName,
+      wallAnonymous: doc.wallAnonymous,
     }
   } catch (err) {
     console.error('[getDonationMeta] Sanity error:', err.message)
@@ -113,8 +126,15 @@ export async function getDonationMeta(orderId) {
 // ── Email senders ─────────────────────────────────────────────────────────────
 
 async function sendDonorEmail(data, receiptUrl) {
-  const { email, name, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType } = data
+  const { email, name, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType, blockCount, engravingName } = data
   if (!email) return
+  const blockLine = blockCount > 0
+    ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFFBE6;border:1.5px solid #FFD900;border-radius:12px;margin-bottom:28px;"><tr><td style="padding:18px 24px;">'
+      + '<p style="font-size:15px;font-weight:700;color:#040617;margin:0 0 6px;">&#129521; ' + blockCount + ' block' + (blockCount === 1 ? '' : 's') + ' on the Wall of Honour</p>'
+      + '<p style="font-size:14px;color:#6F7181;margin:0;line-height:1.6;">Once our team approves it, <strong style="color:#040617;">' + escapeHtml(engravingName) + '</strong> will be engraved on '
+      + (blockCount === 1 ? 'your block' : 'each of your ' + blockCount + ' blocks') + ' on our Wall of Honour.</p>'
+      + '</td></tr></table>'
+    : ''
   const displayAmount = typeof amount === 'number' ? '$' + amount.toFixed(2) : String(amount || '0')
   const firstName     = (name || 'Donor').split(' ')[0]
   await mailer.sendMail({
@@ -145,6 +165,7 @@ async function sendDonorEmail(data, receiptUrl) {
       <strong style="color:#040617;">${displayAmount}</strong>${projectTitle ? ' to support <strong style="color:#040617;">' + projectTitle + '</strong>' : ''}.
       Your contribution helps us create lasting change in our community.
     </p>
+    ${blockLine}
     <table width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#2F8A45,#5EDA71);border-radius:12px;margin-bottom:28px;">
       <tr><td style="padding:20px 24px;">
         <p style="font-size:15px;font-weight:700;color:#FFFFFF;margin:0 0 6px;">Your Impact</p>
@@ -186,7 +207,7 @@ async function sendDonorEmail(data, receiptUrl) {
 }
 
 async function sendAdminEmail(data) {
-  const { donorEmail, donorName, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType } = data
+  const { donorEmail, donorName, amount, orderId, transactionId, authCode, cardBrand, projectTitle, donationType, blockCount, engravingName } = data
   if (!process.env.ADMIN_EMAIL) return
   const displayAmount = typeof amount === 'number' ? '$' + amount.toFixed(2) + ' USD' : String(amount || '0')
   await mailer.sendMail({
@@ -205,6 +226,7 @@ async function sendAdminEmail(data) {
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Email</td><td style="color:#040617;">${donorEmail}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Amount</td><td style="color:#040617;font-weight:700;font-size:18px;">${displayAmount}</td></tr>
     ${projectTitle ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Project</td><td style="color:#040617;">' + projectTitle + '</td></tr>' : ''}
+    ${blockCount > 0 ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Blocks</td><td style="color:#040617;font-weight:600;">' + blockCount + ' — engraving &ldquo;' + escapeHtml(engravingName) + '&rdquo; (approve in Studio: Donations &rarr; Wall of Honour &mdash; Awaiting Approval)</td></tr>' : ''}
     ${donationType ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Type</td><td style="color:#040617;text-transform:capitalize;">' + donationType + '</td></tr>' : ''}
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Order ID</td><td style="color:#040617;font-family:monospace;">${orderId}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Transaction ID</td><td style="color:#040617;font-family:monospace;font-size:12px;">${transactionId || '-'}</td></tr>
@@ -288,6 +310,21 @@ export async function processAndSave(spiToken, donationMeta = {}) {
   const transactionId = pt.TransactionIdentifier
   const processedAt   = new Date().toISOString()
 
+  // Block-campaign fields come from the pending record written server-side at
+  // Sale time — never from donationMeta, which /api/complete receives from the
+  // browser. An existing wall approval is preserved if a duplicate callback
+  // re-writes an already-completed record.
+  let stored = null
+  try {
+    stored = await sanity.fetch(
+      '*[_id == $id][0]{ blockCount, engravingName, wallAnonymous, wallApproved }',
+      { id: donationId(orderId) },
+    )
+  } catch (e) {
+    console.error('[processAndSave] Stored record read error:', e.message)
+  }
+  const blockCount = stored?.blockCount > 0 ? stored.blockCount : 0
+
   try {
     // Deterministic _id keyed on orderId makes the write idempotent and updates
     // the pending record (written at Sale time) in place — completed always wins.
@@ -319,6 +356,12 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     if (donationMeta?.projectId) {
       doc.project = { _type: 'reference', _ref: donationMeta.projectId }
     }
+    if (blockCount > 0) {
+      doc.blockCount    = blockCount
+      doc.engravingName = stored.engravingName || 'Anonymous'
+      doc.wallAnonymous = !!stored.wallAnonymous
+      doc.wallApproved  = stored.wallApproved === true
+    }
     await sanity.createOrReplace(doc)
     console.log('[processAndSave] Completed donation saved:', orderId)
   } catch (err) {
@@ -343,6 +386,8 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     amount, orderId, transactionId, authCode, cardBrand,
     projectTitle: donationMeta?.projectTitle || '',
     donationType: donationMeta?.donationType || '',
+    blockCount,
+    engravingName: blockCount > 0 ? (stored.engravingName || 'Anonymous') : '',
   }
 
   return {

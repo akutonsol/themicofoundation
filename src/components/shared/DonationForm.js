@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
+import BlockSelectorCard from "@/components/campaign/BlockSelectorCard";
 
 const imgLocation = "/images/home-static/location-pin.svg";
 const imgSparkle  = "/images/home-static/sparkle-large.png";
@@ -506,7 +507,7 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
   );
 }
 
-function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardNumber, cardExpiry, setCardExpiry, cardCvv, setCardCvv, error, loading, isProcessing, paymentSuccess, paymentResult, donationLabel, projectTitle, contributionPct, receiptUrl, onBack, onSubmit, mobile }) {
+function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardNumber, cardExpiry, setCardExpiry, cardCvv, setCardCvv, error, loading, isProcessing, paymentSuccess, paymentResult, donationLabel, projectTitle, contributionPct, receiptUrl, onBack, onSubmit, mobile, block }) {
   const [tab, setTab] = useState("card");
   const expiryRef = useRef(null);
   const cvvRef = useRef(null);
@@ -550,6 +551,17 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
         <h3 style={{...inter,fontSize:mobile?"28px":"36px",fontWeight:700,color:"#040617",letterSpacing:"-0.04em",margin:"0 0 8px"}}>Payment Successful!</h3>
         <p style={{...inter,fontSize:"18px",color:"#6F7181",margin:0}}>Thank you for your generous donation of <strong style={{color:"#040617"}}>{donationLabel}</strong> to {projectTitle}.</p>
       </div>
+      {block && (
+        <div style={{backgroundColor:"#FFFBE6",border:"1.5px solid #FFD900",borderRadius:"16px",padding:"18px 20px",width:"100%",maxWidth:"420px",textAlign:"left"}}>
+          <p style={{...inter,fontSize:"16px",fontWeight:700,color:"#040617",margin:"0 0 6px"}}>
+            {block.count} block{block.count === 1 ? "" : "s"} for the Wall of Honour
+          </p>
+          <p style={{...inter,fontSize:"15px",color:"#6F7181",lineHeight:1.55,margin:"0 0 12px"}}>
+            Once our team approves it, <strong style={{color:"#040617"}}>{block.engravingName}</strong> will be engraved on {block.count === 1 ? "your block" : `each of your ${block.count} blocks`}.
+          </p>
+          <a href={block.wallHref} style={{...inter,fontSize:"15px",fontWeight:600,color:"#040617",textDecoration:"underline"}}>View the Wall of Honour →</a>
+        </div>
+      )}
       <div style={{backgroundColor:"#F5F3EE",borderRadius:"16px",padding:"20px",textAlign:"left",width:"100%",maxWidth:"360px"}}>
         {paymentResult.authorizationCode && (
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:"10px"}}>
@@ -597,7 +609,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
   return (
     <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
       <div style={{display:"flex",borderBottom:"1px solid #E5E6EB"}}>
-        {[["card","Card"],["paypal","PayPal"],["inperson","In Person"]].map(([m,label]) => (
+        {(block ? [["card","Card"]] : [["card","Card"],["paypal","PayPal"],["inperson","In Person"]]).map(([m,label]) => (
           <button key={m} onClick={() => setTab(m)}
             style={{...inter,flex:1,padding:"16px 10px",background:"none",border:"none",borderBottom:tab===m?"2px solid #FFD900":"2px solid transparent",fontSize:mobile?"18px":"22px",color:"#040617",cursor:"pointer",opacity:tab===m?1:0.6,fontWeight:tab===m?600:400,transition:"all 0.2s"}}>
             {label}
@@ -611,6 +623,18 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
           Go Back
         </button>
 
+        {block ? (
+        <div style={{backgroundColor:"#F5F1E8",borderRadius:"14px",padding:"16px 20px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
+          <div>
+            <p style={{...inter,fontSize:"14px",color:"#6F7181",margin:"0 0 2px",letterSpacing:"0.04em",textTransform:"uppercase",fontWeight:600}}>Your gift</p>
+            <p style={{...inter,fontSize:mobile?"18px":"20px",color:"#040617",margin:0,fontWeight:600}}>
+              {block.count} block{block.count === 1 ? "" : "s"} × ${block.price.toLocaleString()}
+            </p>
+          </div>
+          <p style={{...inter,fontSize:mobile?"26px":"30px",fontWeight:700,color:"#040617",margin:0}}>{donationLabel}</p>
+          <p style={{...inter,fontSize:"14px",color:"#6F7181",margin:0,width:"100%"}}>Change the number of blocks in the panel on the left.</p>
+        </div>
+        ) : (
         <div>
           <label style={{...inter,fontSize:mobile?"18px":"22px",fontWeight:600,color:"#040617",letterSpacing:"0.16px",display:"block",marginBottom:"10px"}}>Enter your donation amount</label>
           <div style={{position:"relative"}}>
@@ -622,6 +646,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
           {amountError && <p style={{...inter,fontSize:"14px",color:"#EF4444",margin:"6px 0 0"}}>{amountError}</p>}
           <p style={{...inter,fontSize:"15px",color:"#6F7181",margin:"8px 0 0"}}>*All donations over $2 are tax deductible</p>
         </div>
+        )}
 
         {tab === "card" && (
           <div style={{display:"flex",flexDirection:"column",gap:"24px"}}>
@@ -651,6 +676,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
               </div>
             </div>
 
+            {!block && <>
             <div style={{display:"flex",alignItems:"center",gap:"16px",margin:"4px 0"}}>
               <div style={{height:"1px",background:"#E5E6EB",flex:1}}/>
               <span style={{...inter,color:"#6F7181",fontSize:"18px"}}>or</span>
@@ -669,6 +695,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
                 <p key={k} style={{...inter,fontSize:"18px",color:"#040617",margin:"0 0 10px"}}><strong>{k}:</strong> {v}</p>
               ))}
             </div>
+            </>}
 
             {error && <p style={{...inter,fontSize:"16px",color:"#EF4444",textAlign:"center",margin:0}}>{error}</p>}
 
@@ -686,7 +713,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
               </div>
               <button onClick={onSubmit} disabled={loading}
                 style={{...inter,background:loading?"#E5E6EB":"#FFF0A8",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:loading?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:"8px",minWidth:"160px",opacity:loading?0.7:1}}>
-                {loading ? "Processing..." : "Donate Now"}
+                {loading ? "Processing..." : block ? `Donate ${block.count} Block${block.count === 1 ? "" : "s"}` : "Donate Now"}
               </button>
             </div>
           </div>
@@ -839,7 +866,10 @@ function AuthStep({ redirectData, onCancel, processing }) {
   );
 }
 
-export default function DonationForm({ defaultProject, hideIntro = false } = {}) {
+// `blockCampaign` (optional) switches the form into "donate a block" mode:
+//   { projectId, title, slug, location, photo, blockImageUrl, price, maxPerGift, remaining, wallHref }
+// The donor picks a number of blocks; the server recomputes the amount.
+export default function DonationForm({ defaultProject, hideIntro = false, blockCampaign = null } = {}) {
   const [projectsData,   setProjectsData]    = useState(null);
   const [loadingProj,    setLoadingProj]      = useState(true);
   const [currentProject, setCurrentProject]  = useState(0);
@@ -862,9 +892,20 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
   const [receiptUrl,      setReceiptUrl]      = useState(null);
   const [auth3dsProcessing, setAuth3dsProcessing] = useState(false); // challenge done, finalizing
   const processingRef = useRef(false); // Guard against duplicate completion events
+  const [blocks,          setBlocks]          = useState(1);
+  const [wallAnonymous,   setWallAnonymous]   = useState(false);
+  const blockMax = blockCampaign
+    ? Math.max(1, Math.min(blockCampaign.maxPerGift || 50, blockCampaign.remaining ?? Infinity))
+    : 0;
 
   useEffect(() => {
     async function load() {
+      if (blockCampaign) {
+        setProjectsData([{ id: blockCampaign.projectId, slug: blockCampaign.slug, title: blockCampaign.title, location: blockCampaign.location, photo: blockCampaign.photo }]);
+        setCurrentProject(0);
+        setLoadingProj(false);
+        return;
+      }
       try {
         const projects = await client.fetch(queries.projects);
         const active = projects.filter(p => p.status === "active").map(p => ({
@@ -884,6 +925,7 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
       finally { setLoadingProj(false); }
     }
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultProject]);
 
   // postMessage from 3DS callback iframe.
@@ -980,8 +1022,11 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
   const prevProject = () => setCurrentProject(p => (p - 1 + (projectsData?.length||1)) % (projectsData?.length||1));
   const nextProject = () => setCurrentProject(p => (p + 1) % (projectsData?.length||1));
 
-  const numericAmount = () => parseFloat(custom) || 0;
-  const donationLabel = "$" + (custom || "0");
+  const numericAmount = () => blockCampaign ? blocks * blockCampaign.price : (parseFloat(custom) || 0);
+  const donationLabel = blockCampaign ? "$" + numericAmount().toLocaleString() : "$" + (custom || "0");
+  const engravingName = wallAnonymous ? "Anonymous" : ((form.firstName + " " + form.lastName).trim() || "Your Name");
+  const blockInfo = blockCampaign ? { count: blocks, price: blockCampaign.price, engravingName, wallHref: blockCampaign.wallHref } : null;
+  const blocksLocked = step === 3 || paymentSuccess || loading || isProcessing;
 
   const contributionPct = (() => {
     const target = projectsData?.[currentProject]?.targetAmount || 0;
@@ -1040,6 +1085,7 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
           message:       "",
           projectId:     projectsData?.[currentProject]?.id,
           projectTitle:  projectsData?.[currentProject]?.title,
+          ...(blockCampaign ? { blockCount: blocks, wallAnonymous } : {}),
         }),
       });
       const data = await res.json();
@@ -1081,7 +1127,7 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
 
   const renderStep = (mobile) => {
     if (step === 1) return <PersonalInfoStep form={form} setForm={setForm} errors={errors} onBack={null} onNext={() => { if (validateStep2()) setStep(2); }} mobile={mobile}/>;
-    if (step === 2) return <DonateMethodStep amount={custom} setAmount={v => { setCustom(v); if (amountErr) setAmountErr(""); }} amountError={amountErr} cardNumber={cardNumber} setCardNumber={setCardNumber} cardExpiry={cardExpiry} setCardExpiry={setCardExpiry} cardCvv={cardCvv} setCardCvv={setCardCvv} error={payError} loading={loading} isProcessing={isProcessing} paymentSuccess={paymentSuccess} paymentResult={paymentResult} donationLabel={donationLabel} projectTitle={selectedProject?.title||"this project"} contributionPct={contributionPct} receiptUrl={receiptUrl} onBack={() => { setStep(1); setPayError(""); processingRef.current = false; }} onSubmit={handlePayment} mobile={mobile}/>;
+    if (step === 2) return <DonateMethodStep amount={custom} setAmount={v => { setCustom(v); if (amountErr) setAmountErr(""); }} amountError={amountErr} cardNumber={cardNumber} setCardNumber={setCardNumber} cardExpiry={cardExpiry} setCardExpiry={setCardExpiry} cardCvv={cardCvv} setCardCvv={setCardCvv} error={payError} loading={loading} isProcessing={isProcessing} paymentSuccess={paymentSuccess} paymentResult={paymentResult} donationLabel={donationLabel} projectTitle={selectedProject?.title||"this project"} contributionPct={contributionPct} receiptUrl={receiptUrl} onBack={() => { setStep(1); setPayError(""); processingRef.current = false; }} onSubmit={handlePayment} mobile={mobile} block={blockInfo}/>;
     if (step === 3 && redirectData) return <AuthStep redirectData={redirectData} processing={auth3dsProcessing} onCancel={() => { setRedirectData(null); setAuth3dsProcessing(false); setStep(2); setPayError(""); processingRef.current = false; }}/>;
     return null;
   };
@@ -1123,7 +1169,9 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
         )}
         <StepIndicator currentStep={step}/>
         <div className="don-grid">
-          <ProjectCard projects={projectsData} currentProject={currentProject} onPrev={prevProject} onNext={nextProject}/>
+          {blockCampaign
+            ? <BlockSelectorCard campaign={blockCampaign} blocks={blocks} setBlocks={setBlocks} max={blockMax} anonymous={wallAnonymous} setAnonymous={setWallAnonymous} engravingName={engravingName} locked={blocksLocked}/>
+            : <ProjectCard projects={projectsData} currentProject={currentProject} onPrev={prevProject} onNext={nextProject}/>}
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-20}} transition={{duration:0.3}}>
               {renderStep(false)}
@@ -1145,7 +1193,9 @@ export default function DonationForm({ defaultProject, hideIntro = false } = {})
         </div>
         )}
         <StepIndicator currentStep={step} mobile={true}/>
-        <ProjectCard projects={projectsData} currentProject={currentProject} onPrev={prevProject} onNext={nextProject} mobile={true}/>
+        {blockCampaign
+          ? <BlockSelectorCard campaign={blockCampaign} blocks={blocks} setBlocks={setBlocks} max={blockMax} anonymous={wallAnonymous} setAnonymous={setWallAnonymous} engravingName={engravingName} locked={blocksLocked} mobile={true}/>
+          : <ProjectCard projects={projectsData} currentProject={currentProject} onPrev={prevProject} onNext={nextProject} mobile={true}/>}
         <AnimatePresence mode="wait">
           <motion.div key={"m"+step} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-20}} transition={{duration:0.3}} style={{width:"100%"}}>
             {renderStep(true)}

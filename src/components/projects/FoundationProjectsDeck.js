@@ -82,6 +82,17 @@ function DetailModal({ project, onClose }) {
   );
 }
 
+// "Block Campaign · 12 days left" while a project's block campaign is running.
+function campaignLabel(c) {
+  if (!c?.enabled || !c.startDate || !c.endDate) return null;
+  const now = Date.now();
+  const start = Date.parse(`${c.startDate}T00:00:00-05:00`);
+  const end = Date.parse(`${c.endDate}T23:59:59-05:00`);
+  if (now < start || now > end) return null;
+  const days = Math.max(1, Math.ceil((end - now) / 86400000));
+  return `Block Campaign · ${days} day${days === 1 ? '' : 's'} left`;
+}
+
 export default function FoundationProjectsDeck() {
   const [active, setActive] = useState(0);
   const [modalProject, setModalProject] = useState(null);
@@ -94,7 +105,8 @@ export default function FoundationProjectsDeck() {
         const data = await client.fetch(`
           *[_type == "project" && status == "active" && approved == true] | order(order asc) {
             _id, title, "slug": slug.current, label, status,
-            location, description, image, homeSliderImage, projectsPageImage, projectDetailImage, order
+            location, description, image, homeSliderImage, projectsPageImage, projectDetailImage, order,
+            "campaign": blockCampaign{ enabled, startDate, endDate }
           }
         `);
         if (data?.length > 0) {
@@ -104,7 +116,7 @@ export default function FoundationProjectsDeck() {
             return {
               id: p._id,
               num: String(i + 1).padStart(2, '0'),
-              category: p.label || 'Active Project',
+              category: campaignLabel(p.campaign) || p.label || 'Active Project',
               title: p.title,
               previewDesc: preview,
               restDesc: continuation,
