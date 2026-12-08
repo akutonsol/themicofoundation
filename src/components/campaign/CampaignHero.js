@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useLiveFeed } from "@/components/live/useLiveFeed";
+import AnimatedNumber from "@/components/live/AnimatedNumber";
 
 const inter = { fontFamily: "'Inter', sans-serif" };
 
@@ -47,8 +49,14 @@ function fmtDate(iso) {
 }
 
 export default function CampaignHero({ data, heroImageUrl }) {
-  const { project, content, settings, totals, status, remaining } = data;
+  const { project, content, settings, status } = data;
   const fixed = settings.wallMode === "fixed";
+  // Live totals: refreshed every 30s so the counters move while people watch.
+  const live = useLiveFeed(project.id, { enabled: status !== "upcoming" });
+  const totals = live?.campaign ? { ...data.totals, ...live.campaign } : data.totals;
+  const remaining = fixed ? Math.max(0, settings.totalBlocks - totals.claimed) : null;
+  const milestone = live?.campaign?.milestone || null;
+  const today = live?.today || 0;
   const pct = fixed ? Math.min(100, Math.round((totals.claimed / settings.totalBlocks) * 100)) : null;
   const wallHref = `/campaign/${project.slug}/wall`;
 
@@ -65,6 +73,14 @@ export default function CampaignHero({ data, heroImageUrl }) {
           <p style={{ ...inter, display: "inline-block", fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "6px 16px", margin: "0 0 22px" }}>
             {status === "upcoming" ? "Coming Soon" : status === "active" ? "Campaign Live" : status === "soldOut" ? "Every Block Claimed" : "Campaign Closed"}
           </p>
+          <AnimatePresence>
+            {milestone && (
+              <motion.div initial={{ opacity: 0, y: -8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }}
+                style={{ ...inter, display: "inline-flex", alignItems: "center", gap: "10px", margin: "0 0 18px 10px", padding: "8px 16px", borderRadius: "100px", background: "rgba(94,218,113,0.15)", border: "1px solid rgba(94,218,113,0.5)", color: "#BDF5C7", fontSize: "14px", fontWeight: 700 }}>
+                🎉 We just passed {milestone.value.toLocaleString()} bricks!
+              </motion.div>
+            )}
+          </AnimatePresence>
           <h1 className="camp-title" style={{ ...inter, fontSize: "clamp(44px, 5.4vw, 80px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 0.95, margin: "0 0 22px" }}>
             {content.headline}
           </h1>
@@ -96,7 +112,7 @@ export default function CampaignHero({ data, heroImageUrl }) {
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "10px" }}>
                 <span style={{ ...inter, fontSize: "30px", fontWeight: 700, color: "white" }}>
-                  {totals.claimed.toLocaleString()} <span style={{ fontSize: "18px", fontWeight: 500, color: "rgba(255,255,255,0.6)" }}>of {settings.totalBlocks.toLocaleString()} blocks claimed</span>
+                  <AnimatedNumber value={totals.claimed} /> <span style={{ fontSize: "18px", fontWeight: 500, color: "rgba(255,255,255,0.6)" }}>of {settings.totalBlocks.toLocaleString()} blocks claimed</span>
                 </span>
                 <span style={{ ...inter, fontSize: "18px", fontWeight: 600, color: "#FFD900" }}>{pct}%</span>
               </div>
@@ -110,16 +126,25 @@ export default function CampaignHero({ data, heroImageUrl }) {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
             {[
-              [totals.claimed.toLocaleString(), "Blocks given"],
-              ["$" + Math.round(totals.raised).toLocaleString(), "Raised"],
-              [totals.donors.toLocaleString(), "Donors"],
-            ].map(([v, l]) => (
+              [totals.claimed, "Bricks given", ""],
+              [Math.round(totals.raised), "Raised", "$"],
+              [totals.donors, "Donors", ""],
+            ].map(([v, l, pre]) => (
               <div key={l}>
-                <div style={{ ...inter, fontSize: "24px", fontWeight: 700, color: "white" }}>{v}</div>
+                <div style={{ ...inter, fontSize: "24px", fontWeight: 700, color: "white" }}><AnimatedNumber value={v} prefix={pre} /></div>
                 <div style={{ ...inter, fontSize: "13px", color: "rgba(255,255,255,0.55)" }}>{l}</div>
               </div>
             ))}
           </div>
+
+          {status === "active" && (
+            <div style={{ ...inter, display: "flex", alignItems: "center", gap: "10px", fontSize: "14px", color: "rgba(255,255,255,0.75)", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "18px" }}>
+              <span className="live-dot" aria-hidden="true" />
+              {today > 0
+                ? <span><strong style={{ color: "white" }}>{today.toLocaleString()} {today === 1 ? "person" : "people"}</strong> gave today</span>
+                : <span>Live — updates as donations come in</span>}
+            </div>
+          )}
         </motion.div>
       </div>
       <style>{`

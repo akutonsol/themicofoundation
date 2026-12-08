@@ -132,6 +132,18 @@ export default defineType({
       hidden: ({ document }) => !(document?.blockCount > 0),
     },
 
+    // ── Live donor feed ─────────────────────────────────────────────────────
+    {
+      name: 'feedName', title: 'Shown in Live Feed As', type: 'string',
+      readOnly: true, fieldset: 'donor',
+      description: '"First L." if the donor opted in to the live donor feed, otherwise "Someone".',
+    },
+    {
+      name: 'feedCity', title: 'Live Feed City', type: 'string',
+      readOnly: true, fieldset: 'donor',
+      hidden: ({ document }) => !document?.feedCity,
+    },
+
     // ── Message ─────────────────────────────────────────────────────────────
     {
       name: 'message', title: 'Donor Message', type: 'text',

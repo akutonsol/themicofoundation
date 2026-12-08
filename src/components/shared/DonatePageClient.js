@@ -1,5 +1,6 @@
 "use client";
 
+import LiveFeedPanel, { LiveTicker } from "@/components/live/LiveFeedPanel";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
@@ -60,6 +61,7 @@ export default function DonatePageClient() {
           Every donation directly supports scholarships, heritage restoration, and community programs across Jamaica and the Caribbean. Choose your amount, tell us about yourself, and complete your gift in minutes.
         </p>
         <button type="button" className="dp-btn" style={inter} onClick={() => setOpen(true)}>Donate Now</button>
+        <div style={{ marginTop: "14px", display: "flex", justifyContent: "center" }}><LiveTicker /></div>
       </div>
 
       <AnimatePresence>
@@ -73,6 +75,7 @@ export default function DonatePageClient() {
               <X size={22} color="#040617" />
             </button>
             <DonationForm hideIntro />
+            <div style={{ maxWidth: "760px", margin: "0 auto", padding: "0 24px 56px" }}><LiveFeedPanel /></div>
           </motion.div>
         )}
       </AnimatePresence>

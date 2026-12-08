@@ -1,5 +1,6 @@
 import './globals.css'
 import AnniversaryPopup from '@/components/shared/AnniversaryPopup'
+import LiveDonationToasts from '@/components/live/LiveDonationToasts'
 
 export const metadata = {
   title: 'Mico Foundation',
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
       <body style={{ fontFamily: "'Inter', -apple-system, sans-serif" }} suppressHydrationWarning>
         {children}
         <AnniversaryPopup />
+        <LiveDonationToasts />
       </body>
     </html>
   )

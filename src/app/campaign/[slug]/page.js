@@ -3,7 +3,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DonationForm from "@/components/shared/DonationForm";
 import CampaignHero from "@/components/campaign/CampaignHero";
-import EngravedBlock from "@/components/campaign/EngravedBlock";
+import Brick, { BrickStyles } from "@/components/campaign/Brick";
+import LiveFeedPanel from "@/components/live/LiveFeedPanel";
 import { getCampaignPageData } from "@/lib/blockCampaign";
 import { urlFor } from "@/sanity/lib/sanity";
 
@@ -57,9 +58,12 @@ export default async function CampaignPage({ params }) {
       {/* What the blocks represent */}
       <section style={{ padding: "88px clamp(24px, 8vw, 165px) 24px" }}>
         <div className="camp-story" style={{ maxWidth: "1590px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: "64px", alignItems: "center" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", padding: "28px", background: "#F5F1E8", borderRadius: "24px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px", padding: "14px", background: "linear-gradient(180deg,#D8CDBC 0%,#C9BCA8 100%)", borderRadius: "20px", boxShadow: "inset 0 2px 10px rgba(60,40,20,0.25)" }}>
+            <BrickStyles />
             {["Your Name", "", "", "", "Your Name", "", "", "", "Your Name"].map((n, i) => (
-              <EngravedBlock key={i} name={n} variant={n ? "engraved" : "empty"} fontSize={15} />
+              <div key={i} style={{ aspectRatio: "2.6" }}>
+                <Brick name={n} seed={i} variant={n ? "engraved" : "filler"} fontSize={16} />
+              </div>
             ))}
           </div>
           <div>
@@ -90,7 +94,14 @@ export default async function CampaignPage({ params }) {
       {/* Donate */}
       <div id="donate-blocks" style={{ scrollMarginTop: "90px" }}>
         {status === "active" ? (
-          <DonationForm blockCampaign={blockCampaign} hideIntro />
+          <>
+            <DonationForm blockCampaign={blockCampaign} hideIntro />
+            <section style={{ padding: "0 clamp(24px, 8vw, 165px) 72px" }}>
+              <div style={{ maxWidth: "760px", margin: "0 auto" }}>
+                <LiveFeedPanel projectId={project.id} title="Latest bricks" emptyText="No bricks given this week yet — yours could be the first." />
+              </div>
+            </section>
+          </>
         ) : (
           <section style={{ padding: "64px clamp(24px, 8vw, 165px) 96px" }}>
             <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center", background: "#F5F1E8", borderRadius: "24px", padding: "48px 32px" }}>

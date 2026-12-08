@@ -70,6 +70,10 @@ export async function savePendingDonation(donationMeta = {}) {
     if (donationMeta.projectId) {
       doc.project = { _type: 'reference', _ref: donationMeta.projectId }
     }
+    if (donationMeta.feedName) {
+      doc.feedName = String(donationMeta.feedName).slice(0, 40)
+      doc.feedCity = String(donationMeta.feedCity || '').slice(0, 40)
+    }
     if (donationMeta.blockCount > 0) {
       doc.blockCount    = donationMeta.blockCount
       doc.engravingName = donationMeta.engravingName || 'Anonymous'
@@ -317,7 +321,7 @@ export async function processAndSave(spiToken, donationMeta = {}) {
   let stored = null
   try {
     stored = await sanity.fetch(
-      '*[_id == $id][0]{ blockCount, engravingName, wallAnonymous, wallApproved }',
+      '*[_id == $id][0]{ blockCount, engravingName, wallAnonymous, wallApproved, feedName, feedCity }',
       { id: donationId(orderId) },
     )
   } catch (e) {
@@ -355,6 +359,11 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     }
     if (donationMeta?.projectId) {
       doc.project = { _type: 'reference', _ref: donationMeta.projectId }
+    }
+    // Live-feed display name is set server-side at Sale time; carry it over.
+    if (stored?.feedName) {
+      doc.feedName = stored.feedName
+      doc.feedCity = stored.feedCity || ''
     }
     if (blockCount > 0) {
       doc.blockCount    = blockCount

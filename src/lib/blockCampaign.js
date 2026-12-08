@@ -124,9 +124,12 @@ export async function getWallData(slug) {
   if (!page) return null
   const donations = await sanity.fetch(
     `*[_type == "donation" && project._ref == $pid && status == "completed" && blockCount > 0]
-      | order(processedAt asc){ "name": engravingName, blockCount, "approved": wallApproved == true }`,
+      | order(processedAt asc){ "name": engravingName, blockCount, "approved": wallApproved == true, _updatedAt }`,
     { pid: page.project.id },
   )
+  // A brick is "new" for 24 hours after its name goes on the wall (approval is
+  // the last edit to a completed donation, so _updatedAt marks that moment).
+  const newSince = Date.now() - 24 * 3600 * 1000
   const engraved = []
   let pendingBlocks = 0
   let honoured = 0
@@ -135,7 +138,8 @@ export async function getWallData(slug) {
     if (d.approved) {
       honoured += 1
       const name = (d.name || 'Anonymous').trim() || 'Anonymous'
-      for (let i = 0; i < n; i++) engraved.push(name)
+      const isNew = Date.parse(d._updatedAt || 0) > newSince
+      for (let i = 0; i < n; i++) engraved.push({ name, isNew })
     } else {
       pendingBlocks += n
     }

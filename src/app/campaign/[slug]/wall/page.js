@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlockWall from "@/components/campaign/BlockWall";
+import LiveFeedPanel from "@/components/live/LiveFeedPanel";
 import { getWallData } from "@/lib/blockCampaign";
 
 // Newly approved names appear within a minute.
@@ -73,9 +74,12 @@ export default async function WallPage({ params }) {
           />
           {wall.pendingBlocks > 0 && (
             <p style={{ ...inter, fontSize: "14px", color: "#6F7181", textAlign: "center", margin: "18px 0 0" }}>
-              Faded blocks have been donated and are waiting for their names to be engraved.
+              Shimmering bricks have been donated and are waiting for their names to be engraved.
             </p>
           )}
+          <div style={{ maxWidth: "760px", margin: "48px auto 0" }}>
+            <LiveFeedPanel projectId={project.id} title="Latest bricks" emptyText="No bricks given this week yet — yours could be the first." />
+          </div>
         </div>
       </section>
 

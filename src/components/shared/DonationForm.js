@@ -1,4 +1,5 @@
 "use client";
+import { Confetti, ShareGift } from "./Celebrate";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
@@ -498,6 +499,16 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
             <InputField label={cfg.stateLabel} value={form.state} onChange={upd("state")} error={errors.state}/>
           )}
         </div>
+        <label style={{display:"flex",gap:"12px",alignItems:"flex-start",cursor:"pointer",background:"#F5F3EE",borderRadius:"14px",padding:"14px 16px"}}>
+          <input type="checkbox" checked={form.showInFeed !== false} onChange={e => setForm({...form, showInFeed:e.target.checked})}
+            style={{width:"20px",height:"20px",marginTop:"2px",accentColor:"#040617",flexShrink:0}}/>
+          <span style={{...inter,fontSize:"15px",lineHeight:1.5,color:"#040617"}}>
+            Show my first name in the live donor feed
+            <span style={{display:"block",fontSize:"13px",color:"#6F7181"}}>
+              {(form.firstName.trim() ? form.firstName.trim().split(/\s+/)[0] : "Your first name") + (form.lastName.trim() ? " " + form.lastName.trim()[0].toUpperCase() + "." : "")}{form.city.trim() ? " from " + form.city.trim() : ""} — never your amount. Untick to appear as “Someone”.
+            </span>
+          </span>
+        </label>
         <div style={{display:"flex",gap:"16px",flexDirection:mobile?"column":"row"}}>
           {onBack && <button onClick={onBack} style={{...inter,background:"none",border:"1px solid rgba(4,6,23,0.07)",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Go Back</button>}
           <button onClick={onNext} style={{...inter,background:"#FFD900",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Continue to Donate Method</button>
@@ -507,7 +518,7 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
   );
 }
 
-function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardNumber, cardExpiry, setCardExpiry, cardCvv, setCardCvv, error, loading, isProcessing, paymentSuccess, paymentResult, donationLabel, projectTitle, contributionPct, receiptUrl, onBack, onSubmit, mobile, block }) {
+function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardNumber, cardExpiry, setCardExpiry, cardCvv, setCardCvv, error, loading, isProcessing, paymentSuccess, paymentResult, donationLabel, projectTitle, contributionPct, receiptUrl, onBack, onSubmit, mobile, block, share }) {
   const [tab, setTab] = useState("card");
   const expiryRef = useRef(null);
   const cvvRef = useRef(null);
@@ -544,6 +555,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
   if (paymentSuccess && paymentResult) return (
     <motion.div initial={{opacity:0,scale:0.95}} animate={{opacity:1,scale:1}}
       style={{backgroundColor:"#FFFDF9",border:"2px solid #5EDA71",borderRadius:"20px",padding:"40px 32px",textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
+      <Confetti />
       <div style={{width:"80px",height:"80px",borderRadius:"50%",backgroundColor:"#5EDA71",display:"flex",alignItems:"center",justifyContent:"center"}}>
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
       </div>
@@ -582,6 +594,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
           </div>
         )}
       </div>
+      {share && <ShareGift url={share.url} text={share.text} />}
       <p style={{...inter,fontSize:"14px",color:"#6F7181",margin:0}}>A confirmation has been sent to your email address.</p>
       <a href="/" style={{...inter,display:"inline-flex",alignItems:"center",padding:"14px 32px",borderRadius:"14px",background:"#FFD900",color:"#040617",fontSize:"16px",fontWeight:600,textDecoration:"none"}}>Return to Home</a>
       {receiptUrl && (
@@ -876,7 +889,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
   const [tab]                                = useState("once");
   const [custom,         setCustom]          = useState("");
   const [amountErr,      setAmountErr]       = useState("");
-  const [form,           setForm]            = useState({ firstName:"", lastName:"", email:"", phone:"", address1:"", address2:"", country:"Jamaica", city:"", zip:"", state:"" });
+  const [form,           setForm]            = useState({ firstName:"", lastName:"", email:"", phone:"", address1:"", address2:"", country:"Jamaica", city:"", zip:"", state:"", showInFeed:true });
   const [errors,         setErrors]          = useState({});
   const [cardNumber,     setCardNumber]      = useState("");
   const [cardExpiry,     setCardExpiry]      = useState("");
@@ -1025,6 +1038,19 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
   const numericAmount = () => blockCampaign ? blocks * blockCampaign.price : (parseFloat(custom) || 0);
   const donationLabel = blockCampaign ? "$" + numericAmount().toLocaleString() : "$" + (custom || "0");
   const engravingName = wallAnonymous ? "Anonymous" : ((form.firstName + " " + form.lastName).trim() || "Your Name");
+  // "Share that you gave" — links back to where others can give too. No amounts.
+  const shareInfo = (() => {
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://mico.themicofoundationja.org";
+    const p = projectsData?.[currentProject];
+    if (blockCampaign) return {
+      url: origin + "/campaign/" + blockCampaign.slug,
+      text: `I just gave ${blocks} brick${blocks === 1 ? "" : "s"} to help rebuild the Buxton Building at The Mico! 🧱 Add your name to the Wall of Honour:`,
+    };
+    return {
+      url: origin + (p?.slug ? "/projectdetail/" + p.slug : "/donate"),
+      text: p?.title ? `I just donated to ${p.title} with The Mico Foundation. Join me in supporting education in Jamaica:` : "I just donated to The Mico Foundation. Join me in supporting education in Jamaica:",
+    };
+  })();
   const blockInfo = blockCampaign ? { count: blocks, price: blockCampaign.price, engravingName, wallHref: blockCampaign.wallHref } : null;
   const blocksLocked = step === 3 || paymentSuccess || loading || isProcessing;
 
@@ -1085,6 +1111,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
           message:       "",
           projectId:     projectsData?.[currentProject]?.id,
           projectTitle:  projectsData?.[currentProject]?.title,
+          showInFeed:    form.showInFeed !== false,
           ...(blockCampaign ? { blockCount: blocks, wallAnonymous } : {}),
         }),
       });
@@ -1127,7 +1154,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
 
   const renderStep = (mobile) => {
     if (step === 1) return <PersonalInfoStep form={form} setForm={setForm} errors={errors} onBack={null} onNext={() => { if (validateStep2()) setStep(2); }} mobile={mobile}/>;
-    if (step === 2) return <DonateMethodStep amount={custom} setAmount={v => { setCustom(v); if (amountErr) setAmountErr(""); }} amountError={amountErr} cardNumber={cardNumber} setCardNumber={setCardNumber} cardExpiry={cardExpiry} setCardExpiry={setCardExpiry} cardCvv={cardCvv} setCardCvv={setCardCvv} error={payError} loading={loading} isProcessing={isProcessing} paymentSuccess={paymentSuccess} paymentResult={paymentResult} donationLabel={donationLabel} projectTitle={selectedProject?.title||"this project"} contributionPct={contributionPct} receiptUrl={receiptUrl} onBack={() => { setStep(1); setPayError(""); processingRef.current = false; }} onSubmit={handlePayment} mobile={mobile} block={blockInfo}/>;
+    if (step === 2) return <DonateMethodStep amount={custom} setAmount={v => { setCustom(v); if (amountErr) setAmountErr(""); }} amountError={amountErr} cardNumber={cardNumber} setCardNumber={setCardNumber} cardExpiry={cardExpiry} setCardExpiry={setCardExpiry} cardCvv={cardCvv} setCardCvv={setCardCvv} error={payError} loading={loading} isProcessing={isProcessing} paymentSuccess={paymentSuccess} paymentResult={paymentResult} donationLabel={donationLabel} projectTitle={selectedProject?.title||"this project"} contributionPct={contributionPct} receiptUrl={receiptUrl} onBack={() => { setStep(1); setPayError(""); processingRef.current = false; }} onSubmit={handlePayment} mobile={mobile} block={blockInfo} share={shareInfo}/>;
     if (step === 3 && redirectData) return <AuthStep redirectData={redirectData} processing={auth3dsProcessing} onCancel={() => { setRedirectData(null); setAuth3dsProcessing(false); setStep(2); setPayError(""); processingRef.current = false; }}/>;
     return null;
   };

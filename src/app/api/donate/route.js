@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { v4 as uuidv4 } from 'uuid'
 import { savePendingDonation } from '@/lib/completePayment'
 import { resolveBlockDonation } from '@/lib/blockCampaign'
+import { feedIdentity } from '@/lib/liveFeed'
 
 const PT_ID = process.env.POWERTRANZ_ID
 const PT_PASSWORD = process.env.POWERTRANZ_PASSWORD
@@ -33,6 +34,7 @@ export async function POST(request) {
       projectTitle,
       blockCount,
       wallAnonymous,
+      showInFeed,
     } = await request.json()
 
     // Block campaign: the amount, block count and engraved name are decided
@@ -64,6 +66,8 @@ export async function POST(request) {
       cardholderName, firstName, lastName, phone,
       address, city, state, postalCode, country,
       orderId, projectId, projectTitle,
+      // Live donor feed: "Marcia B." + city if the donor opted in, else "Someone".
+      ...feedIdentity({ firstName, lastName, city, showInFeed: showInFeed !== false, anonymous: !!block?.wallAnonymous }),
       ...(block ? { blockCount: block.blockCount, engravingName: block.engravingName, wallAnonymous: block.wallAnonymous } : {}),
     }
     await savePendingDonation(donationMeta)

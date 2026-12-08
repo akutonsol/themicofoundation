@@ -57,6 +57,7 @@ export default function AnniversaryPopup() {
       {open && (
         <motion.div
           key="anniv-backdrop"
+          data-overlay="true"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           onClick={close}
