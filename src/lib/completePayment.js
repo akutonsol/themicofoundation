@@ -2,6 +2,7 @@ import { after } from 'next/server'
 import { createClient } from '@sanity/client'
 import nodemailer from 'nodemailer'
 import { getCampaignProject, campaignSettings } from './blockCampaign'
+import { receiptPath } from './receiptLink'
 
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
 const SITE_URL    = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofoundationja.org'
@@ -19,14 +20,6 @@ const mailer = nodemailer.createTransport({
   auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD },
 })
 
-function buildReceiptUrl(data) {
-  try {
-    const encoded = Buffer.from(JSON.stringify(data)).toString('base64')
-      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
-    return `${SITE_URL}/api/receipt?data=${encoded}`
-  } catch { return null }
-}
-
 function escapeHtml(v) {
   return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
@@ -42,7 +35,7 @@ export function donationId(orderId) {
 // (no PII in the MerchantResponseUrl). Also captures abandoned/incomplete attempts.
 export async function savePendingDonation(donationMeta = {}) {
   const orderId = donationMeta.orderId
-  if (!orderId) return
+  if (!orderId) return false
   try {
     const donorName = donationMeta.donorName
       || ((donationMeta.firstName || '') + ' ' + (donationMeta.lastName || '')).trim()
@@ -82,8 +75,10 @@ export async function savePendingDonation(donationMeta = {}) {
     }
     await sanity.createOrReplace(doc)
     console.log('[savePendingDonation] Pending record saved:', orderId)
+    return true
   } catch (err) {
     console.error('[savePendingDonation] Sanity error:', err.message)
+    return false
   }
 }
 
@@ -244,9 +239,43 @@ async function sendAdminEmail(data) {
   })
 }
 
+// A payment the gateway approved that we cannot safely match to an order. It is
+// never marked completed: it is parked as "review" and the team is told.
+async function holdForReview(orderId, pt, reason) {
+  console.error('[processAndSave] HELD FOR REVIEW:', orderId, reason, pt.TransactionIdentifier)
+  const note = `Payment needs review: ${reason}. Charged ${pt.TotalAmount ?? '?'}, transaction ${pt.TransactionIdentifier || '?'}.`
+  try {
+    if (orderId) {
+      const _id = donationId(orderId)
+      await sanity.createIfNotExists({
+        _id, _type: 'donation', orderId, donorName: 'Unmatched payment', gateway: 'powertranz',
+        amount: Number(pt.TotalAmount) || 0, status: 'pending',
+      })
+      // Never downgrade a donation that already completed.
+      if (await sanity.fetch('*[_id == $id][0].status', { id: _id }) !== 'completed') {
+        await sanity.patch(_id).set({ status: 'review', message: note, processedAt: new Date().toISOString() }).commit()
+      }
+    }
+  } catch (e) {
+    console.error('[processAndSave] Review record error:', e.message)
+  }
+  if (process.env.ADMIN_EMAIL) {
+    await mailer.sendMail({
+      from:    '"Mico Foundation Donations" <' + process.env.EMAIL_USER + '>',
+      to:      process.env.ADMIN_EMAIL,
+      subject: 'ACTION NEEDED: a donation payment needs review',
+      text:    note + '\nOrder: ' + (orderId || 'unknown') + '\nCheck it in PowerTranz before treating it as paid.',
+    }).catch(e => console.error('[processAndSave] Review email error:', e.message))
+  }
+  return {
+    success: false, approved: false,
+    error: 'Your payment was received but needs to be confirmed. Please do not pay again. Contact donations@themicofoundation.org with reference ' + (orderId || pt.TransactionIdentifier) + '.',
+  }
+}
+
 // ── Core: PowerTranz auth + Sanity save (no email scheduling) ────────────────
 // Use this when you are ALREADY inside an after() callback to avoid nesting.
-export async function processAndSave(spiToken, donationMeta = {}) {
+export async function processAndSave(spiToken, claimed = {}) {
   const ptRes = await fetch(`${PT_BASE_URL}/Api/spi/payment`, {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -262,36 +291,20 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     // Mark the pending record declined so the client poll surfaces it immediately
     // instead of waiting for the 2-minute timeout. Never overwrite a completed
     // record (guards against a late duplicate callback clobbering a success).
-    const declineOrderId = donationMeta?.orderId || pt.OrderIdentifier
+    // Only the gateway's own order number is trusted, so one person's failed
+    // payment can never mark someone else's order as declined.
+    const declineOrderId = pt.OrderIdentifier
     if (declineOrderId) {
       try {
         const id  = donationId(declineOrderId)
         const cur = await sanity.fetch('*[_id == $id][0].status', { id })
-        if (cur !== 'completed') {
+        if (cur && cur !== 'completed') {
           await sanity.patch(id)
             .set({ status: 'declined', message: declineMsg, processedAt: new Date().toISOString() })
             .commit()
         }
       } catch (e) {
-        // Pending doc may not exist (e.g. SP1 path) — create a minimal declined record.
-        try {
-          await sanity.createOrReplace({
-            _id:          donationId(declineOrderId),
-            _type:        'donation',
-            donorName:    donationMeta?.donorName || ((donationMeta?.firstName || '') + ' ' + (donationMeta?.lastName || '')).trim() || donationMeta?.cardholderName || 'Donor',
-            email:        donationMeta?.email || '',
-            amount:       parseFloat(donationMeta?.amount) || 0,
-            currency:     donationMeta?.currency || 'USD',
-            orderId:      declineOrderId,
-            status:       'declined',
-            message:      declineMsg,
-            gateway:      'powertranz',
-            processedAt:  new Date().toISOString(),
-            projectTitle: donationMeta?.projectTitle || '',
-          })
-        } catch (e2) {
-          console.error('[processAndSave] Decline record error:', e2.message)
-        }
+        console.error('[processAndSave] Decline record error:', e.message)
       }
     }
     return {
@@ -303,31 +316,42 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     }
   }
 
-  const donorName     = donationMeta?.donorName
-                        || ((donationMeta?.firstName || '') + ' ' + (donationMeta?.lastName || '')).trim()
-                        || donationMeta?.cardholderName || 'Donor'
-  const donorEmail    = donationMeta?.email || ''
-  const orderId       = donationMeta?.orderId || pt.OrderIdentifier
-  const amount        = donationMeta?.amount  ?? pt.TotalAmount
+  // The order is the one the GATEWAY says was paid, and every donor detail comes
+  // from the record the server wrote before charging. Nothing the browser sends
+  // is used, so a payment cannot be applied to a different order or amount.
+  const orderId = pt.OrderIdentifier
+  if (!orderId) return holdForReview(claimed?.orderId, pt, 'the gateway reply had no order number')
+
+  let stored = null
+  for (let attempt = 0; attempt < 3 && !stored; attempt++) {
+    try {
+      stored = await sanity.fetch(
+        `*[_id == $id][0]{
+          donorName, email, phone, amount, currency, donationType, message, address, city, state, postalCode, country,
+          projectTitle, "projectId": project._ref, status, blockCount, engravingName, wallAnonymous, wallApproved, feedName, feedCity
+        }`,
+        { id: donationId(orderId) },
+      )
+    } catch (e) {
+      console.error('[processAndSave] Stored record read error:', e.message)
+    }
+  }
+  if (!stored) return holdForReview(orderId, pt, 'no saved order was found')
+  if (!(Math.abs(Number(pt.TotalAmount) - Number(stored.amount)) < 0.005)) {
+    return holdForReview(orderId, pt, `amount charged does not match the order (${stored.amount})`)
+  }
+  if (pt.CurrencyCode && String(pt.CurrencyCode) !== '840') {
+    return holdForReview(orderId, pt, `unexpected currency ${pt.CurrencyCode}`)
+  }
+
+  const donorName     = stored.donorName || 'Donor'
+  const donorEmail    = stored.email || ''
+  const amount        = stored.amount
   const authCode      = pt.AuthorizationCode
   const cardBrand     = pt.CardBrand
   const transactionId = pt.TransactionIdentifier
   const processedAt   = new Date().toISOString()
-
-  // Block-campaign fields come from the pending record written server-side at
-  // Sale time — never from donationMeta, which /api/complete receives from the
-  // browser. An existing wall approval is preserved if a duplicate callback
-  // re-writes an already-completed record.
-  let stored = null
-  try {
-    stored = await sanity.fetch(
-      '*[_id == $id][0]{ status, blockCount, engravingName, wallAnonymous, wallApproved, feedName, feedCity, "projectId": project._ref }',
-      { id: donationId(orderId) },
-    )
-  } catch (e) {
-    console.error('[processAndSave] Stored record read error:', e.message)
-  }
-  const blockCount = stored?.blockCount > 0 ? stored.blockCount : 0
+  const blockCount    = stored.blockCount > 0 ? stored.blockCount : 0
 
   // Wall approval: automatic on first completion if the campaign allows it. A
   // duplicate callback keeps whatever is already there, so a name an
@@ -350,16 +374,16 @@ export async function processAndSave(spiToken, donationMeta = {}) {
       _type:             'donation',
       donorName,
       email:             donorEmail,
-      phone:             donationMeta?.phone        || '',
+      phone:             stored.phone        || '',
       amount:            parseFloat(amount) || 0,
-      currency:          donationMeta?.currency     || 'USD',
-      donationType:      donationMeta?.donationType || 'once',
-      message:           donationMeta?.message      || '',
-      address:           donationMeta?.address      || '',
-      city:              donationMeta?.city         || '',
-      state:             donationMeta?.state        || '',
-      postalCode:        donationMeta?.postalCode   || '',
-      country:           donationMeta?.country      || '',
+      currency:          stored.currency     || 'USD',
+      donationType:      stored.donationType || 'once',
+      message:           stored.message      || '',
+      address:           stored.address      || '',
+      city:              stored.city         || '',
+      state:             stored.state        || '',
+      postalCode:        stored.postalCode   || '',
+      country:           stored.country      || '',
       orderId,
       transactionId,
       authorizationCode: authCode,
@@ -368,10 +392,10 @@ export async function processAndSave(spiToken, donationMeta = {}) {
       status:            'completed',
       processedAt,
       gateway:           'powertranz',
-      projectTitle:      donationMeta?.projectTitle || '',
+      projectTitle:      stored.projectTitle || '',
     }
-    if (donationMeta?.projectId) {
-      doc.project = { _type: 'reference', _ref: donationMeta.projectId }
+    if (stored.projectId) {
+      doc.project = { _type: 'reference', _ref: stored.projectId }
     }
     // Live-feed display name is set server-side at Sale time; carry it over.
     if (stored?.feedName) {
@@ -390,24 +414,13 @@ export async function processAndSave(spiToken, donationMeta = {}) {
     console.error('[processAndSave] Sanity error:', err.message)
   }
 
-  const receiptUrl = buildReceiptUrl({
-    donorName, donorEmail, amount, orderId, transactionId,
-    authCode, cardBrand,
-    projectTitle:  donationMeta?.projectTitle || '',
-    donationType:  donationMeta?.donationType || 'general',
-    address:       donationMeta?.address      || '',
-    city:          donationMeta?.city         || '',
-    state:         donationMeta?.state        || '',
-    zip:           donationMeta?.postalCode   || '',
-    country:       donationMeta?.country      || 'Jamaica',
-    processedAt,
-  })
+  const receiptUrl = SITE_URL + receiptPath(orderId)
 
   const emailData = {
     email: donorEmail, donorEmail, donorName, name: donorName,
     amount, orderId, transactionId, authCode, cardBrand,
-    projectTitle: donationMeta?.projectTitle || '',
-    donationType: donationMeta?.donationType || '',
+    projectTitle: stored.projectTitle || '',
+    donationType: stored.donationType || '',
     blockCount,
     wallApproved,
     engravingName: blockCount > 0 ? (stored.engravingName || 'Anonymous') : '',

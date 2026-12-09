@@ -1,4 +1,16 @@
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
+import { createClient } from '@sanity/client'
+import { donationId } from '@/lib/completePayment'
+import { isValidReceiptSignature } from '@/lib/receiptLink'
+
+const sanity = createClient({
+  projectId:  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  dataset:    process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
+  apiVersion: '2024-01-01',
+  token:      process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_API_TOKEN,
+  useCdn:     false,
+  perspective: 'published',
+})
 
 const fmtDate = iso => {
   try { return new Date(iso || Date.now()).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' }) }
@@ -130,24 +142,24 @@ async function generateReceiptPDF(data) {
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url)
-    const encoded = searchParams.get('data')
-    if (!encoded) return new Response('Missing data', { status: 400 })
-
-    // Decode — handle both base64url and standard base64
-    let receiptData
-    try {
-      const decoded = Buffer.from(encoded.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8')
-      receiptData = JSON.parse(decoded)
-    } catch (e) {
-      console.error('Decode error:', e)
-      return new Response('Invalid data parameter', { status: 400 })
+    const orderId = searchParams.get('oid') || ''
+    if (!orderId || !isValidReceiptSignature(orderId, searchParams.get('sig'))) {
+      return new Response('This receipt link is not valid. Please contact donations@themicofoundation.org.', { status: 403 })
     }
 
-    console.log('Generating receipt for:', receiptData.orderId)
-    const pdfBuffer = await generateReceiptPDF(receiptData)
-    console.log('PDF generated, size:', pdfBuffer.length)
+    const receiptData = await sanity.fetch(
+      `*[_id == $id && status == "completed"][0]{
+        donorName, "donorEmail": email, amount, orderId, transactionId, "authCode": authorizationCode, cardBrand,
+        projectTitle, donationType, address, city, state, "zip": postalCode, country, processedAt
+      }`,
+      { id: donationId(orderId) },
+    )
+    if (!receiptData) return new Response('No completed donation found for this receipt.', { status: 404 })
 
-    const filename = 'Mico-Foundation-Receipt-' + (receiptData.transactionId || receiptData.orderId || 'donation') + '.pdf'
+    // Empty database fields come back as null; the PDF expects them omitted.
+    const clean = Object.fromEntries(Object.entries(receiptData).filter(([, v]) => v !== null))
+    const pdfBuffer = await generateReceiptPDF(clean)
+    const filename = 'Mico-Foundation-Receipt-' + String(clean.transactionId || orderId).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf'
 
     return new Response(new Uint8Array(pdfBuffer), {
       status: 200,
@@ -158,7 +170,7 @@ export async function GET(request) {
       },
     })
   } catch (err) {
-    console.error('Receipt generation error:', err.message, err.stack)
-    return new Response('Failed to generate receipt: ' + err.message, { status: 500 })
+    console.error('Receipt generation error:', err.message)
+    return new Response('Failed to generate receipt', { status: 500 })
   }
 }

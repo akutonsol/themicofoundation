@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { savePendingDonation } from '@/lib/completePayment'
 import { resolveBlockDonation } from '@/lib/blockCampaign'
 import { feedIdentity } from '@/lib/liveFeed'
+import { receiptPath } from '@/lib/receiptLink'
 
 const PT_ID = process.env.POWERTRANZ_ID
 const PT_PASSWORD = process.env.POWERTRANZ_PASSWORD
@@ -13,7 +14,6 @@ export async function POST(request) {
   try {
     let {
       amount,
-      currency = '840',
       cardPan,
       cardCvv,
       cardExpiration,
@@ -36,6 +36,10 @@ export async function POST(request) {
       wallAnonymous,
       showInFeed,
     } = await request.json()
+
+    // Always US dollars — never taken from the browser, so an amount can't be
+    // paid in a weaker currency.
+    const currency = '840'
 
     // Block campaign: the amount, block count and engraved name are decided
     // here on the server from the campaign settings — never from the browser.
@@ -70,7 +74,11 @@ export async function POST(request) {
       ...feedIdentity({ firstName, lastName, city, showInFeed: showInFeed !== false, anonymous: !!block?.wallAnonymous }),
       ...(block ? { blockCount: block.blockCount, engravingName: block.engravingName, wallAnonymous: block.wallAnonymous } : {}),
     }
-    await savePendingDonation(donationMeta)
+    // Without a saved order the payment could not be verified later, so don't charge.
+    if (!(await savePendingDonation(donationMeta))) {
+      return NextResponse.json({ error: 'We could not start your donation. Your card has not been charged. Please try again.' }, { status: 503 })
+    }
+    const receiptUrl = receiptPath(orderId)
 
     const callbackUrl = `${SITE_URL}/api/donate-callback?oid=${encodeURIComponent(orderId)}`
     console.log('Initiating PowerTranz Sale:', { orderId, amount, currency })
@@ -138,6 +146,7 @@ export async function POST(request) {
         transactionId: data.TransactionIdentifier,
         orderId,
         donationMeta,
+        receiptUrl,
       })
     }
 
@@ -150,6 +159,7 @@ export async function POST(request) {
         transactionId: data.TransactionIdentifier,
         orderId,
         donationMeta,
+        receiptUrl,
       })
     }
 

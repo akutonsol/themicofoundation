@@ -10,7 +10,8 @@ export async function POST(request) {
       return NextResponse.json({ error: 'SpiToken is required' }, { status: 400 })
     }
 
-    const result = await completePayment(spiToken, donationMeta || {})
+    // Only the order number is passed on, as a hint for the review queue.
+    const result = await completePayment(spiToken, { orderId: donationMeta?.orderId })
 
     if (result.success && result.approved) {
       return NextResponse.json(result)

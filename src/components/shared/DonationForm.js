@@ -45,38 +45,6 @@ function getCountryNumericCode(name) {
   return COUNTRY_ISO_NUMERIC[name.trim().toLowerCase()] || '840';
 }
 
-// Build /api/receipt URL client-side (relative, no SITE_URL dependency)
-function buildClientReceiptUrl(result, meta) {
-  try {
-    const donorName = ((meta?.firstName || '') + ' ' + (meta?.lastName || '')).trim()
-      || meta?.cardholderName || 'Donor';
-    const receiptData = {
-      donorName,
-      donorEmail:    meta?.email        || '',
-      amount:        result?.amount     || meta?.amount   || 0,
-      orderId:       result?.orderId    || meta?.orderId  || '',
-      transactionId: result?.transactionId || '',
-      authCode:      result?.authorizationCode || '',
-      cardBrand:     result?.cardBrand  || '',
-      projectTitle:  meta?.projectTitle || '',
-      donationType:  meta?.donationType || 'once',
-      address:       meta?.address      || '',
-      city:          meta?.city         || '',
-      state:         meta?.state        || '',
-      zip:           meta?.postalCode   || '',
-      country:       meta?.country      || 'Jamaica',
-      processedAt:   new Date().toISOString(),
-    };
-    const json   = JSON.stringify(receiptData);
-    const bytes  = new TextEncoder().encode(json);
-    const binary = Array.from(bytes, b => String.fromCharCode(b)).join('');
-    const encoded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-    return '/api/receipt?data=' + encoded;
-  } catch {
-    return null;
-  }
-}
-
 // Download the PDF via fetch so the browser always uses the correct filename/type
 async function downloadReceiptPDF(url) {
   try {
@@ -968,7 +936,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
       setIsProcessing(false);
       setPaymentResult(data);
       setPaymentSuccess(true);
-      setReceiptUrl(buildClientReceiptUrl(data, meta));
+      setReceiptUrl(meta.receiptUrl || null);
     } else if (data.status === "declined" || data.status === "error") {
       if (processingRef.current) return;
       processingRef.current = true;
@@ -1015,7 +983,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
             amount:            d.amount,
           });
           setPaymentSuccess(true);
-          setReceiptUrl(buildClientReceiptUrl(d, meta));
+          setReceiptUrl(meta.receiptUrl || null);
         } else if (d.status === "declined" && !processingRef.current && active) {
           processingRef.current = true;
           active = false;
@@ -1122,7 +1090,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
         setPayError((data.error || "Payment failed. Please try again.") + code);
         return;
       }
-      const meta = data.donationMeta || {};
+      const meta = { ...(data.donationMeta || {}), receiptUrl: data.receiptUrl };
       setDonationMeta(meta);
       try { sessionStorage.setItem("donationMeta", JSON.stringify(meta)); } catch(_) {}
       if (data.requiresRedirect && data.redirectData) {
@@ -1135,7 +1103,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
         const cr = await fetch("/api/complete", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ spiToken:data.spiToken, donationMeta:meta }) });
         const cd = await cr.json();
         setIsProcessing(false);
-        if (cd.success && cd.approved) { setPaymentResult(cd); setPaymentSuccess(true); setReceiptUrl(buildClientReceiptUrl(cd, meta)); }
+        if (cd.success && cd.approved) { setPaymentResult(cd); setPaymentSuccess(true); setReceiptUrl(meta.receiptUrl || null); }
         else setPayError(cd.error || "Payment was declined");
         return;
       }

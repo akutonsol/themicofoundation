@@ -5,7 +5,7 @@ import { processAndSave, sendEmails, getDonationMeta } from '@/lib/completePayme
 // For frictionless 3DS, PowerTranz calls this server-to-server — the HTML is ignored.
 // For challenge 3DS, the browser loads this and postMessage fires.
 function makeHtml(payload) {
-  const msg = JSON.stringify(payload)
+  const msg = JSON.stringify(payload).replace(/</g, '\\u003c')
   return `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"/></head>
