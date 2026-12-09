@@ -30,7 +30,7 @@ import magazine from './magazine'
 import historyPage from './historyPage'
 import contactSubmission from './contactSubmission'
 import contactSettings from './contactSettings'
-import donationSettings from './donationSettings'
+import donationEmailSettings from './donationEmailSettings'
 import endowment from './endowment'
 import endowmentSubmission from './endowmentSubmission'
 import pledgeSubmission from './pledgeSubmission'
@@ -80,7 +80,7 @@ export const schema = {
      historyPage,
      contactSubmission,
      contactSettings,
-     donationSettings,
+     donationEmailSettings,
      endowment,
      endowmentSubmission,
      pledgeSubmission,

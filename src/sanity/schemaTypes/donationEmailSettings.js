@@ -1,5 +1,5 @@
 export default {
-  name: 'donationSettings',
+  name: 'donationEmailSettings',
   title: 'Donation Email Settings',
   type: 'document',
   fields: [

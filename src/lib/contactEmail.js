@@ -5,7 +5,7 @@ const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
 // Falls back to the default so a payment or receipt never fails over this setting.
 export async function getContactEmail(sanity) {
   try {
-    const value = String(await sanity.fetch('*[_id == "donationSettings"][0].contactEmail') || '').trim()
+    const value = String(await sanity.fetch('*[_id == "donationEmailSettings"][0].contactEmail') || '').trim()
     return EMAIL.test(value) ? value : DEFAULT_CONTACT_EMAIL
   } catch (err) {
     console.error('[getContactEmail]', err.message)

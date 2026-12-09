@@ -347,7 +347,7 @@ export const structure = (S, context) =>
             .title('Settings')
             .items([
               S.listItem().title('✉️ Donation Emails').child(
-                S.document().schemaType('donationSettings').documentId('donationSettings').title('Donation Email Settings')
+                S.document().schemaType('donationEmailSettings').documentId('donationEmailSettings').title('Donation Email Settings')
               ),
               S.listItem().title('Testimonials').child(S.documentTypeList('testimonial').title('Testimonials')),
               S.listItem().title('Site Statistics').child(S.documentTypeList('siteStats').title('Site Statistics')),

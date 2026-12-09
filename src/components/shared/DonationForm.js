@@ -1083,7 +1083,9 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
           ...(blockCampaign ? { blockCount: blocks, wallAnonymous } : {}),
         }),
       });
-      const data = await res.json();
+      const data = res.status === 429
+        ? { error: "Too many attempts. Please wait 10 minutes and try again." }
+        : await res.json();
       if (!res.ok) {
         console.error('Donate API full response:', data);
         const code = data.isoResponseCode ? ` [${data.isoResponseCode}]` : '';
