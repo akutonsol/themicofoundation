@@ -2,6 +2,7 @@ import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
 import { createClient } from '@sanity/client'
 import { donationId } from '@/lib/completePayment'
 import { isValidReceiptSignature } from '@/lib/receiptLink'
+import { getContactEmail } from '@/lib/contactEmail'
 
 const sanity = createClient({
   projectId:  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
@@ -17,7 +18,7 @@ const fmtDate = iso => {
   catch(_) { return new Date().toLocaleDateString() }
 }
 
-async function generateReceiptPDF(data) {
+async function generateReceiptPDF(data, contactEmail) {
   const {
     donorName = '', donorEmail = '', amount = 0, orderId = '',
     transactionId = '', authCode = '', cardBrand = '',
@@ -127,7 +128,7 @@ async function generateReceiptPDF(data) {
   const addr = '1A Marescaux Road, Kingston 5, Jamaica'
   const addrW = reg.widthOfTextAtSize(addr, 8)
   page.drawText(addr, { x:(W-addrW)/2, y:footerY+12, size:8, font:reg, color:GRAY })
-  const contact = 'Email: donations@themicofoundation.org  |  Website: themicofoundation.org'
+  const contact = 'Email: ' + contactEmail + '  |  Website: themicofoundation.org'
   const contactW = reg.widthOfTextAtSize(contact, 7.5)
   page.drawText(contact, { x:(W-contactW)/2, y:footerY+1, size:7.5, font:reg, color:GRAY })
   const disc = 'This is an official tax receipt. For questions please contact us at the email above.'
@@ -144,7 +145,7 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url)
     const orderId = searchParams.get('oid') || ''
     if (!orderId || !isValidReceiptSignature(orderId, searchParams.get('sig'))) {
-      return new Response('This receipt link is not valid. Please contact donations@themicofoundation.org.', { status: 403 })
+      return new Response('This receipt link is not valid. Please contact ' + await getContactEmail(sanity) + '.', { status: 403 })
     }
 
     const receiptData = await sanity.fetch(
@@ -158,7 +159,7 @@ export async function GET(request) {
 
     // Empty database fields come back as null; the PDF expects them omitted.
     const clean = Object.fromEntries(Object.entries(receiptData).filter(([, v]) => v !== null))
-    const pdfBuffer = await generateReceiptPDF(clean)
+    const pdfBuffer = await generateReceiptPDF(clean, await getContactEmail(sanity))
     const filename = 'Mico-Foundation-Receipt-' + String(clean.transactionId || orderId).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf'
 
     return new Response(new Uint8Array(pdfBuffer), {

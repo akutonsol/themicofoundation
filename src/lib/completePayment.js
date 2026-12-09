@@ -3,6 +3,7 @@ import { createClient } from '@sanity/client'
 import nodemailer from 'nodemailer'
 import { getCampaignProject, campaignSettings } from './blockCampaign'
 import { receiptPath } from './receiptLink'
+import { getContactEmail } from './contactEmail'
 
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
 const SITE_URL    = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofoundationja.org'
@@ -137,9 +138,11 @@ async function sendDonorEmail(data, receiptUrl) {
     : ''
   const displayAmount = typeof amount === 'number' ? '$' + amount.toFixed(2) : String(amount || '0')
   const firstName     = (name || 'Donor').split(' ')[0]
+  const contactEmail = await getContactEmail(sanity)
   await mailer.sendMail({
     from:    '"The Mico Foundation" <' + process.env.EMAIL_USER + '>',
     to:      email,
+    replyTo: contactEmail,
     subject: 'Thank you for your donation — ' + displayAmount + ' received',
     html: `<!DOCTYPE html>
 <html>
@@ -170,15 +173,15 @@ async function sendDonorEmail(data, receiptUrl) {
       <tr><td style="padding:20px 24px;">
         <p style="font-size:15px;font-weight:700;color:#FFFFFF;margin:0 0 6px;">Your Impact</p>
         <p style="font-size:14px;color:#FFFFFF;opacity:0.9;margin:0;line-height:1.6;">
-          Your ${displayAmount} donation helps equip students with school supplies, access to technology, and a safe learning environment.
+          Your ${displayAmount} donation ${projectTitle ? 'goes to ' + escapeHtml(projectTitle) : 'supports the work of The Mico Foundation'}. Thank you for helping to make it happen.
         </p>
       </td></tr>
     </table>
     <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EE;border-radius:10px;margin-bottom:24px;">
       <tr><td style="padding:16px 20px;">
         <p style="font-size:14px;color:#040617;margin:0;">
-          <strong>&#128196; Tax Receipt${receiptUrl ? ' Attached' : ''}:</strong>
-          Your official tax-deductible receipt is ${receiptUrl ? 'attached to this email' : 'available for download'}.
+          <strong>&#128196; Tax Receipt:</strong>
+          Your official tax-deductible receipt is available for download${receiptUrl ? ' using the button below' : ''}.
           Please keep it for your tax records.
         </p>
         ${receiptUrl ? '<p style="margin:10px 0 0;"><a href="' + receiptUrl + '" style="background:#040617;color:#FFD900;padding:10px 20px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;">Download Receipt PDF</a></p>' : ''}
@@ -188,7 +191,7 @@ async function sendDonorEmail(data, receiptUrl) {
     ${authCode ? '<p style="font-size:14px;color:#6F7181;margin:0 0 4px;"><strong style="color:#040617;">Authorization Code:</strong> ' + authCode + '</p>' : ''}
     <p style="font-size:14px;color:#6F7181;margin:24px 0 0;line-height:1.6;">
       If you have any questions, contact us at
-      <a href="mailto:donations@themicofoundation.org" style="color:#040617;font-weight:600;">donations@themicofoundation.org</a>
+      <a href="mailto:${contactEmail}" style="color:#040617;font-weight:600;">${contactEmail}</a>
     </p>
     <p style="font-size:15px;color:#040617;margin:24px 0 0;">With gratitude,<br/><strong>The Mico Foundation Team</strong></p>
   </td></tr>
@@ -270,7 +273,7 @@ async function holdForReview(orderId, pt, reason) {
   }
   return {
     success: false, approved: false,
-    error: 'Your payment was received but needs to be confirmed. Please do not pay again. Contact donations@themicofoundation.org with reference ' + (orderId || pt.TransactionIdentifier) + '.',
+    error: 'Your payment was received but needs to be confirmed. Please do not pay again. Contact ' + await getContactEmail(sanity) + ' with reference ' + (orderId || pt.TransactionIdentifier) + '.',
   }
 }
 
