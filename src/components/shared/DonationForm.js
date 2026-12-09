@@ -468,12 +468,12 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
           )}
         </div>
         <label style={{display:"flex",gap:"12px",alignItems:"flex-start",cursor:"pointer",background:"#F5F3EE",borderRadius:"14px",padding:"14px 16px"}}>
-          <input type="checkbox" checked={form.showInFeed !== false} onChange={e => setForm({...form, showInFeed:e.target.checked})}
+          <input type="checkbox" checked={form.showInFeed === true} onChange={e => setForm({...form, showInFeed:e.target.checked})}
             style={{width:"20px",height:"20px",marginTop:"2px",accentColor:"#040617",flexShrink:0}}/>
           <span style={{...inter,fontSize:"15px",lineHeight:1.5,color:"#040617"}}>
             Show my first name in the live donor feed
             <span style={{display:"block",fontSize:"13px",color:"#6F7181"}}>
-              {(form.firstName.trim() ? form.firstName.trim().split(/\s+/)[0] : "Your first name") + (form.lastName.trim() ? " " + form.lastName.trim()[0].toUpperCase() + "." : "")}{form.city.trim() ? " from " + form.city.trim() : ""} — never your amount. Untick to appear as “Someone”.
+              {(form.firstName.trim() ? form.firstName.trim().split(/\s+/)[0] : "Your first name") + (form.lastName.trim() ? " " + form.lastName.trim()[0].toUpperCase() + "." : "")}{form.city.trim() ? " from " + form.city.trim() : ""} — never your amount. Leave unticked to appear as “Someone”.
             </span>
           </span>
         </label>
@@ -857,7 +857,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
   const [tab]                                = useState("once");
   const [custom,         setCustom]          = useState("");
   const [amountErr,      setAmountErr]       = useState("");
-  const [form,           setForm]            = useState({ firstName:"", lastName:"", email:"", phone:"", address1:"", address2:"", country:"Jamaica", city:"", zip:"", state:"", showInFeed:true });
+  const [form,           setForm]            = useState({ firstName:"", lastName:"", email:"", phone:"", address1:"", address2:"", country:"Jamaica", city:"", zip:"", state:"", showInFeed:false });
   const [errors,         setErrors]          = useState({});
   const [cardNumber,     setCardNumber]      = useState("");
   const [cardExpiry,     setCardExpiry]      = useState("");
@@ -874,7 +874,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
   const [auth3dsProcessing, setAuth3dsProcessing] = useState(false); // challenge done, finalizing
   const processingRef = useRef(false); // Guard against duplicate completion events
   const [blocks,          setBlocks]          = useState(1);
-  const [wallAnonymous,   setWallAnonymous]   = useState(false);
+  const [wallAnonymous,   setWallAnonymous]   = useState(true);
   const blockMax = blockCampaign
     ? Math.max(1, Math.min(blockCampaign.maxPerGift || 50, blockCampaign.remaining ?? Infinity))
     : 0;
@@ -1079,7 +1079,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
           message:       "",
           projectId:     projectsData?.[currentProject]?.id,
           projectTitle:  projectsData?.[currentProject]?.title,
-          showInFeed:    form.showInFeed !== false,
+          showInFeed:    form.showInFeed === true,
           ...(blockCampaign ? { blockCount: blocks, wallAnonymous } : {}),
         }),
       });

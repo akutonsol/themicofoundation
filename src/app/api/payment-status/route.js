@@ -20,7 +20,7 @@ export async function GET(request) {
   try {
     const doc = await sanity.fetch(
       `*[_type == "donation" && orderId == $oid][0]{
-        orderId, transactionId, authorizationCode, cardBrand, amount, donorName, processedAt, status, message
+        orderId, transactionId, authorizationCode, cardBrand, amount, processedAt, status, message
       }`,
       { oid },
     )

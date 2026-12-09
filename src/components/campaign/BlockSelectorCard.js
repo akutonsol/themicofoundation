@@ -142,13 +142,13 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
         <span style={{ ...inter, fontSize: mobile ? "26px" : "30px", fontWeight: 700, color: "#FFD900" }}>${total.toLocaleString()}</span>
       </div>
 
-      {/* Anonymous */}
-      <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", cursor: locked ? "not-allowed" : "pointer" }}>
-        <input type="checkbox" checked={anonymous} disabled={locked} onChange={e => setAnonymous(e.target.checked)}
+      {/* The name is shown only if the donor chooses it. */}
+      <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", cursor: locked ? "not-allowed" : "pointer", background: "#FFFBE6", border: "1.5px solid #FFD900", borderRadius: "14px", padding: "14px 16px" }}>
+        <input type="checkbox" checked={!anonymous} disabled={locked} onChange={e => setAnonymous(!e.target.checked)}
           style={{ width: "20px", height: "20px", accentColor: "#040617", marginTop: "2px", flexShrink: 0 }} />
         <span style={{ ...inter, fontSize: "15px", color: "#040617", lineHeight: 1.5 }}>
-          Show my name as <strong>Anonymous</strong> on the Wall of Honour
-          <span style={{ display: "block", color: "#6F7181", fontSize: "14px" }}>Your receipt will still be issued in your name.</span>
+          <strong>Engrave my name</strong> on the Wall of Honour
+          <span style={{ display: "block", color: "#6F7181", fontSize: "14px" }}>Leave unticked to show as Anonymous. Your receipt will still be issued in your name.</span>
         </span>
       </label>
 

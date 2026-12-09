@@ -27,7 +27,8 @@ function escapeHtml(v) {
 // Deterministic Sanity document _id for a given orderId — makes every write
 // idempotent and lets the callback find the donation by orderId alone.
 export function donationId(orderId) {
-  return 'donation-' + String(orderId || '').replace(/[^A-Za-z0-9_-]/g, '')
+  // "private." keeps the record unreadable without logging in (see privateId.js).
+  return 'private.donation-' + String(orderId || '').replace(/[^A-Za-z0-9_-]/g, '')
 }
 
 // ── Write a "pending" donation record at Sale time ───────────────────────────

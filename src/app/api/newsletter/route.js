@@ -1,3 +1,4 @@
+import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
 
@@ -29,6 +30,7 @@ export async function POST(request) {
 
     // Save to Sanity
     await client.create({
+      _id: privateId('newsletterSubscriber'),
       _type: 'newsletterSubscriber',
       firstName: firstName.trim(),
       lastName: lastName?.trim() || '',

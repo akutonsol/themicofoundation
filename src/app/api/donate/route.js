@@ -46,7 +46,7 @@ export async function POST(request) {
     let block = null
     if (blockCount !== undefined && blockCount !== null) {
       try {
-        block = await resolveBlockDonation({ projectId, blockCount, anonymous: wallAnonymous, firstName, lastName })
+        block = await resolveBlockDonation({ projectId, blockCount, anonymous: wallAnonymous !== false, firstName, lastName })
       } catch (e) {
         return NextResponse.json({ error: e.message }, { status: 400 })
       }
@@ -71,7 +71,7 @@ export async function POST(request) {
       address, city, state, postalCode, country,
       orderId, projectId, projectTitle,
       // Live donor feed: "Marcia B." + city if the donor opted in, else "Someone".
-      ...feedIdentity({ firstName, lastName, city, showInFeed: showInFeed !== false, anonymous: !!block?.wallAnonymous }),
+      ...feedIdentity({ firstName, lastName, city, showInFeed: showInFeed === true, anonymous: !!block?.wallAnonymous }),
       ...(block ? { blockCount: block.blockCount, engravingName: block.engravingName, wallAnonymous: block.wallAnonymous } : {}),
     }
     // Without a saved order the payment could not be verified later, so don't charge.

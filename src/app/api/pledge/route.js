@@ -1,3 +1,4 @@
+import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
@@ -188,6 +189,7 @@ export async function POST(request) {
 
     // Save to Sanity
     await client.create({
+      _id: privateId('pledgeSubmission'),
       _type:         'pledgeSubmission',
       firstName:     firstName.trim(),
       lastName:      lastName?.trim() || '',
