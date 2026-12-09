@@ -1,3 +1,5 @@
+import { escapeFields, isSingleEmail } from '@/lib/escapeHtml'
+import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
@@ -59,6 +61,9 @@ function buildEndowmentConfirmationEmail({ firstName, fullName, endowmentType, g
 
 export async function POST(request) {
   try {
+    const blocked = await blockBots()
+    if (blocked) return blocked
+
     const body = await request.json()
     const firstName = (body.firstName || '').trim()
     const lastName = (body.lastName || '').trim()
@@ -72,6 +77,10 @@ export async function POST(request) {
 
     if (!fullName || !email) {
       return NextResponse.json({ error: 'Name and email are required' }, { status: 400 })
+    }
+
+    if (!isSingleEmail(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 })
     }
 
     await client.create({
@@ -88,11 +97,11 @@ export async function POST(request) {
       submittedAt: new Date().toISOString(),
     })
 
-    console.log('✅ Endowment submission saved:', email)
+    console.log('✅ Endowment submission saved')
 
     // Send confirmation to the donor + notification to admin (best-effort; don't fail the request on email errors).
     try {
-      const emailData = { firstName, fullName, endowmentType, giftDesignation, recognitionName, honorMemoryOf, email }
+      const emailData = escapeFields({ firstName, fullName, endowmentType, giftDesignation, recognitionName, honorMemoryOf, email })
       await Promise.all([
         transporter.sendMail({
           from:    `"The Mico Foundation" <${process.env.EMAIL_USER}>`,
@@ -105,22 +114,22 @@ export async function POST(request) {
           to:      process.env.ADMIN_EMAIL,
           subject: `New Endowment Commitment from ${fullName}`,
           html:    `<div style="font-family:Arial,sans-serif;padding:20px;"><h2>New Endowment Commitment</h2>
-            <p><strong>Name:</strong> ${fullName}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Endowment Type:</strong> ${endowmentType || 'N/A'}</p>
-            <p><strong>Gift Designation:</strong> ${giftDesignation || 'N/A'}</p>
-            <p><strong>Recognition Name:</strong> ${recognitionName || 'N/A'}</p>
-            <p><strong>In Honor / Memory Of:</strong> ${honorMemoryOf || 'N/A'}</p></div>`,
+            <p><strong>Name:</strong> ${emailData.fullName}</p>
+            <p><strong>Email:</strong> ${emailData.email}</p>
+            <p><strong>Endowment Type:</strong> ${emailData.endowmentType || 'N/A'}</p>
+            <p><strong>Gift Designation:</strong> ${emailData.giftDesignation || 'N/A'}</p>
+            <p><strong>Recognition Name:</strong> ${emailData.recognitionName || 'N/A'}</p>
+            <p><strong>In Honor / Memory Of:</strong> ${emailData.honorMemoryOf || 'N/A'}</p></div>`,
         }),
       ])
-      console.log('✅ Endowment emails sent to:', email)
+      console.log('✅ Endowment emails sent')
     } catch (mailErr) {
-      console.error('Endowment email error (submission still saved):', mailErr)
+      console.error('Endowment email error (submission still saved):', mailErr.message)
     }
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error('Endowment form error:', error)
+    console.error('Endowment form error:', error.message)
     return NextResponse.json({ error: 'Failed to submit. Please try again.' }, { status: 500 })
   }
 }

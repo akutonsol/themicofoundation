@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@sanity/client'
 import { runHealthChecks, getBaseUrl } from '@/lib/health'
+import { secretMatches } from '@/lib/controlCenterAuth'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -18,11 +19,12 @@ const writeClient = createClient({
 // <CRON_SECRET>` automatically when CRON_SECRET is set in the environment.
 async function handle(request) {
   const secret = process.env.CRON_SECRET
-  if (secret) {
-    const auth = request.headers.get('authorization')
-    if (auth !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+  // Without CRON_SECRET the live endpoint stays closed.
+  const allowed = secret
+    ? secretMatches(request.headers.get('authorization'), `Bearer ${secret}`)
+    : process.env.NODE_ENV !== 'production'
+  if (!allowed) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   const baseUrl = getBaseUrl(request)

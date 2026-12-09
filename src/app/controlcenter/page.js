@@ -36,7 +36,7 @@ export default function ControlCenter() {
   // ── Gate ──
   useEffect(() => {
     async function boot() {
-      if (typeof window !== "undefined" && sessionStorage.getItem("cc-auth") === "1") {
+      if (typeof window !== "undefined" && sessionStorage.getItem("cc-key")) {
         setAuthed(true);
         return;
       }
@@ -55,8 +55,8 @@ export default function ControlCenter() {
     try {
       const res = await fetch("/api/controlcenter/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ passcode }) });
       const data = await res.json();
-      if (data.ok) { sessionStorage.setItem("cc-auth", "1"); setAuthed(true); }
-      else setGateError("Incorrect passcode.");
+      if (data.ok) { sessionStorage.setItem("cc-key", passcode); setAuthed(true); }
+      else setGateError(data.notConfigured ? "No passcode has been set up yet. Add CONTROLCENTER_KEY in Vercel, then redeploy." : "Incorrect passcode.");
     } catch { setGateError("Could not verify. Try again."); }
   }
 
@@ -64,7 +64,8 @@ export default function ControlCenter() {
   const runLive = useCallback(async () => {
     setLoading(true); setLastError("");
     try {
-      const res = await fetch("/api/health", { cache: "no-store" });
+      const res = await fetch("/api/health", { cache: "no-store", headers: { "x-controlcenter-key": sessionStorage.getItem("cc-key") || "" } });
+      if (res.status === 401) { sessionStorage.removeItem("cc-key"); setAuthed(false); return; }
       const data = await res.json();
       setLive(data);
     } catch (err) { setLastError(err.message); }

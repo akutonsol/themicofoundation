@@ -1,3 +1,4 @@
+import { blockBots } from '@/lib/blockBots'
 import { NextResponse } from 'next/server'
 import { v4 as uuidv4 } from 'uuid'
 import { savePendingDonation } from '@/lib/completePayment'
@@ -12,6 +13,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofounda
 
 export async function POST(request) {
   try {
+    const blocked = await blockBots()
+    if (blocked) return blocked
+
     let {
       amount,
       cardPan,
@@ -82,7 +86,6 @@ export async function POST(request) {
 
     const callbackUrl = `${SITE_URL}/api/donate-callback?oid=${encodeURIComponent(orderId)}`
     console.log('Initiating PowerTranz Sale:', { orderId, amount, currency })
-    console.log('PT credentials present — ID:', !!PT_ID, 'PW:', !!PT_PASSWORD, 'Base:', PT_BASE_URL)
 
     const payload = {
       TransactionIdentifier: transactionId,
@@ -117,8 +120,6 @@ export async function POST(request) {
       },
     }
 
-    console.log('PT Sale payload:', JSON.stringify({ ...payload, Source: { ...payload.Source, CardPan: payload.Source.CardPan.slice(0,4) + '****' + payload.Source.CardPan.slice(-4), CardCvv: '***' } }, null, 2))
-
     const response = await fetch(`${PT_BASE_URL}/Api/spi/Sale`, {
       method: 'POST',
       headers: {
@@ -132,8 +133,8 @@ export async function POST(request) {
     const data = await response.json()
 
     if (!response.ok) {
-      console.error('PowerTranz Sale HTTP error', response.status, ':', JSON.stringify(data))
-      return NextResponse.json({ error: data.ResponseMessage || `Gateway HTTP ${response.status}`, details: data }, { status: 502 })
+      console.error('PowerTranz Sale HTTP error', response.status, '| orderId:', orderId, '| code:', data.IsoResponseCode)
+      return NextResponse.json({ error: data.ResponseMessage || `Gateway HTTP ${response.status}` }, { status: 502 })
     }
 
     // SP4 = SPI preprocessing complete, 3DS initiated
@@ -163,15 +164,14 @@ export async function POST(request) {
       })
     }
 
-    console.error('PowerTranz unexpected response — IsoResponseCode:', data.IsoResponseCode, '| ResponseMessage:', data.ResponseMessage, '| Full:', JSON.stringify(data))
+    console.error('PowerTranz unexpected response — IsoResponseCode:', data.IsoResponseCode, '| ResponseMessage:', data.ResponseMessage, '| orderId:', orderId)
     return NextResponse.json({
       error: data.ResponseMessage || `Payment gateway returned code: ${data.IsoResponseCode || 'unknown'}`,
       isoResponseCode: data.IsoResponseCode,
-      details: data,
     }, { status: 400 })
 
   } catch (error) {
-    console.error('Donate route error:', error)
+    console.error('Donate route error:', error.message)
     return NextResponse.json({ error: 'Failed to initiate payment' }, { status: 500 })
   }
 }

@@ -1,3 +1,4 @@
+import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
@@ -14,6 +15,9 @@ const clean = (v, max = 200) => String(v || '').trim().slice(0, max)
 
 export async function POST(request) {
   try {
+    const blocked = await blockBots()
+    if (blocked) return blocked
+
     const body = await request.json()
     // Honeypot: real users never fill this hidden field.
     if (body.website) return NextResponse.json({ success: true })
@@ -44,7 +48,7 @@ export async function POST(request) {
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error('Community sign-up error:', error)
+    console.error('Community sign-up error:', error.message)
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })
   }
 }

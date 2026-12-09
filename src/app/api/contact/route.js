@@ -1,3 +1,4 @@
+import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
@@ -12,6 +13,9 @@ const client = createClient({
 
 export async function POST(request) {
   try {
+    const blocked = await blockBots()
+    if (blocked) return blocked
+
     const { firstName, lastName, email, subject, message } = await request.json()
 
     if (!firstName?.trim() || !email?.trim() || !message?.trim()) {
@@ -29,10 +33,10 @@ export async function POST(request) {
       submittedAt: new Date().toISOString(),
     })
 
-    console.log('✅ Contact submission saved:', email)
+    console.log('✅ Contact submission saved')
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error('Contact form error:', error)
+    console.error('Contact form error:', error.message)
     return NextResponse.json({ error: 'Failed to submit. Please try again.' }, { status: 500 })
   }
 }

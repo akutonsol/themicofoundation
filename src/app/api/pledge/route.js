@@ -1,3 +1,5 @@
+import { escapeFields, isSingleEmail } from '@/lib/escapeHtml'
+import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
@@ -180,11 +182,18 @@ function buildAdminNotification({ firstName, lastName, email, amount, currency, 
 
 export async function POST(request) {
   try {
+    const blocked = await blockBots()
+    if (blocked) return blocked
+
     const body = await request.json()
     const { firstName, lastName, email, phone, amount, currency, country, paymentMethod, commitment, projectTitle } = body
 
     if (!firstName?.trim() || !email?.trim() || !amount) {
       return NextResponse.json({ error: 'First name, email and amount are required' }, { status: 400 })
+    }
+
+    if (!isSingleEmail(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 })
     }
 
     // Save to Sanity
@@ -204,10 +213,10 @@ export async function POST(request) {
       submittedAt:   new Date().toISOString(),
     })
 
-    console.log('Pledge submission saved:', email, amount)
+    console.log('Pledge submission saved')
 
     // Send emails
-    const emailData = { firstName, lastName, email, phone, amount, currency, country, paymentMethod, commitment, projectTitle }
+    const emailData = escapeFields({ firstName, lastName, email, phone, amount, currency, country, paymentMethod, commitment, projectTitle })
 
     await Promise.all([
       // Donor confirmation
@@ -226,11 +235,11 @@ export async function POST(request) {
       }),
     ])
 
-    console.log('Pledge emails sent to:', email)
+    console.log('Pledge emails sent')
     return NextResponse.json({ success: true })
 
   } catch (error) {
-    console.error('Pledge form error:', error)
+    console.error('Pledge form error:', error.message)
     return NextResponse.json({ error: 'Failed to submit. Please try again.' }, { status: 500 })
   }
 }

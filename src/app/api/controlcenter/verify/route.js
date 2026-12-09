@@ -1,18 +1,15 @@
 import { NextResponse } from 'next/server'
+import { hasControlCenterAccess } from '@/lib/controlCenterAuth'
 
 export const dynamic = 'force-dynamic'
 
-// Gate for the /controlcenter console. If CONTROLCENTER_KEY is not configured,
-// access is open (with a warning surfaced in the UI) so it works out of the box.
+// Gate for the /controlcenter console.
 export async function POST(request) {
-  const key = process.env.CONTROLCENTER_KEY
-  if (!key) {
-    return NextResponse.json({ ok: true, unprotected: true })
-  }
   let passcode = ''
   try { ({ passcode } = await request.json()) } catch { /* ignore */ }
-  if (passcode && passcode === key) {
-    return NextResponse.json({ ok: true, unprotected: false })
+  const configured = !!process.env.CONTROLCENTER_KEY
+  if (hasControlCenterAccess(passcode)) {
+    return NextResponse.json({ ok: true, unprotected: !configured })
   }
-  return NextResponse.json({ ok: false }, { status: 401 })
+  return NextResponse.json({ ok: false, notConfigured: !configured }, { status: 401 })
 }

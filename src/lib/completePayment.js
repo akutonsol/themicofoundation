@@ -4,6 +4,7 @@ import nodemailer from 'nodemailer'
 import { getCampaignProject, campaignSettings } from './blockCampaign'
 import { receiptPath } from './receiptLink'
 import { getContactEmail } from './contactEmail'
+import { escapeHtml } from './escapeHtml'
 
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
 const SITE_URL    = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofoundationja.org'
@@ -20,10 +21,6 @@ const mailer = nodemailer.createTransport({
   service: 'gmail',
   auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD },
 })
-
-function escapeHtml(v) {
-  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-}
 
 // Deterministic Sanity document _id for a given orderId — makes every write
 // idempotent and lets the callback find the donation by orderId alone.
@@ -152,7 +149,7 @@ async function sendDonorEmail(data, receiptUrl) {
 <tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:16px;overflow:hidden;max-width:600px;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
   <tr><td style="background:#FFD900;padding:36px 40px 28px;text-align:center;">
-    <h1 style="color:#040617;font-size:28px;font-weight:700;margin:0 0 6px;letter-spacing:-0.5px;">Thank You, ${firstName}!</h1>
+    <h1 style="color:#040617;font-size:28px;font-weight:700;margin:0 0 6px;letter-spacing:-0.5px;">Thank You, ${escapeHtml(firstName)}!</h1>
     <p style="color:#040617;font-size:15px;margin:0;opacity:0.75;">Your generosity makes a real difference</p>
   </td></tr>
   <tr><td style="padding:36px 40px;">
@@ -162,10 +159,10 @@ async function sendDonorEmail(data, receiptUrl) {
         <p style="font-size:14px;color:#6F7181;margin:0;">Your payment has been successfully processed</p>
       </td></tr>
     </table>
-    <p style="font-size:15px;color:#040617;margin:0 0 6px;">Dear ${name || 'Donor'},</p>
+    <p style="font-size:15px;color:#040617;margin:0 0 6px;">Dear ${escapeHtml(name || 'Donor')},</p>
     <p style="font-size:15px;color:#6F7181;line-height:1.7;margin:0 0 24px;">
       Thank you for your generous ${donationType === 'monthly' ? 'monthly ' : ''}donation of
-      <strong style="color:#040617;">${displayAmount}</strong>${projectTitle ? ' to support <strong style="color:#040617;">' + projectTitle + '</strong>' : ''}.
+      <strong style="color:#040617;">${displayAmount}</strong>${projectTitle ? ' to support <strong style="color:#040617;">' + escapeHtml(projectTitle) + '</strong>' : ''}.
       Your contribution helps us create lasting change in our community.
     </p>
     ${blockLine}
@@ -225,12 +222,12 @@ async function sendAdminEmail(data) {
     <h2 style="color:#040617;margin:0;font-size:20px;">New Donation Received</h2>
   </div>
   <table width="100%" cellpadding="10" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
-    <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;width:40%;">Donor</td><td style="color:#040617;font-weight:600;">${donorName}</td></tr>
-    <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Email</td><td style="color:#040617;">${donorEmail}</td></tr>
+    <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;width:40%;">Donor</td><td style="color:#040617;font-weight:600;">${escapeHtml(donorName)}</td></tr>
+    <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Email</td><td style="color:#040617;">${escapeHtml(donorEmail)}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Amount</td><td style="color:#040617;font-weight:700;font-size:18px;">${displayAmount}</td></tr>
-    ${projectTitle ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Project</td><td style="color:#040617;">' + projectTitle + '</td></tr>' : ''}
+    ${projectTitle ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Project</td><td style="color:#040617;">' + escapeHtml(projectTitle) + '</td></tr>' : ''}
     ${blockCount > 0 ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Blocks</td><td style="color:#040617;font-weight:600;">' + blockCount + ' — engraving &ldquo;' + escapeHtml(engravingName) + '&rdquo; ' + (wallApproved ? '(on the wall now; to hide it, open Studio: Brick Campaigns &rarr; On the Wall of Honour)' : '(approve in Studio: Brick Campaigns &rarr; Not on the Wall)') + '</td></tr>' : ''}
-    ${donationType ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Type</td><td style="color:#040617;text-transform:capitalize;">' + donationType + '</td></tr>' : ''}
+    ${donationType ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Type</td><td style="color:#040617;text-transform:capitalize;">' + escapeHtml(donationType) + '</td></tr>' : ''}
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Order ID</td><td style="color:#040617;font-family:monospace;">${orderId}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Transaction ID</td><td style="color:#040617;font-family:monospace;font-size:12px;">${transactionId || '-'}</td></tr>
     ${authCode ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Auth Code</td><td style="color:#040617;font-family:monospace;">' + authCode + '</td></tr>' : ''}
@@ -288,7 +285,7 @@ export async function processAndSave(spiToken, claimed = {}) {
   })
 
   const pt = await ptRes.json()
-  console.log('[processAndSave] PT response:', JSON.stringify(pt))
+  console.log('[processAndSave] PT response:', pt.OrderIdentifier, '| code:', pt.IsoResponseCode, '| approved:', pt.Approved, '| txn:', pt.TransactionIdentifier)
 
   if (!ptRes.ok || !pt.Approved || pt.IsoResponseCode !== '00') {
     const declineMsg = pt.Errors?.[0]?.Message || pt.ResponseMessage || 'Payment was declined'

@@ -1,3 +1,4 @@
+import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
 import { NextResponse } from 'next/server'
@@ -12,6 +13,9 @@ const client = createClient({
 
 export async function POST(request) {
   try {
+    const blocked = await blockBots()
+    if (blocked) return blocked
+
     const { firstName, lastName, email } = await request.json()
 
     if (!firstName?.trim() || !email?.trim()) {
@@ -39,11 +43,11 @@ export async function POST(request) {
       isActive: true,
     })
 
-    console.log('✅ Newsletter subscriber saved:', email)
+    console.log('✅ Newsletter subscriber saved')
     return NextResponse.json({ success: true })
 
   } catch (error) {
-    console.error('Newsletter error:', error)
+    console.error('Newsletter error:', error.message)
     return NextResponse.json({ error: 'Failed to subscribe. Please try again.' }, { status: 500 })
   }
 }
