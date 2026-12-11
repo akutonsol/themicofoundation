@@ -9,7 +9,7 @@ const FIRST_DELAY = 15000;   // let the page (and the anniversary popup) settle 
 const GAP_MS      = 35000;   // between older "recent" gifts
 const SHOW_MS     = 6500;    // how long each pop-up stays
 const MAX_OLDER   = 3;       // older gifts shown per visit; brand-new ones always show
-const HIDDEN_ON   = ["/studio", "/controlcenter"];
+const HIDDEN_ON   = ["/studio", "/controlcenter", "/embed"];
 
 function readSet(key) {
   try { return new Set(JSON.parse(sessionStorage.getItem(key) || "[]")); } catch { return new Set(); }

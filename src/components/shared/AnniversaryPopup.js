@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { client, queries } from '@/sanity/lib/sanity'
 
@@ -9,11 +10,14 @@ const FALLBACK_LOGO = '/images/mico-190-years.png'
 const DEFAULT_DESC = 'Join us as Mico University College proudly celebrates 190 years of excellence in education, leadership, and nation-building.'
 
 export default function AnniversaryPopup() {
+  const pathname = usePathname() || ''
+  const inEmbed = pathname.startsWith('/embed')
   const [open, setOpen]   = useState(false)
   const [imgOk, setImgOk] = useState(true)
   const [data, setData]   = useState(null)
 
   useEffect(() => {
+    if (inEmbed) return
     let cancelled = false
     async function load() {
       let cms = null
@@ -30,7 +34,7 @@ export default function AnniversaryPopup() {
     }
     const cleanup = load()
     return () => { cancelled = true; if (typeof cleanup === 'function') cleanup() }
-  }, [])
+  }, [inEmbed])
 
   const close = () => {
     setOpen(false)

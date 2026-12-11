@@ -14,7 +14,7 @@ const BRICK_RATIO = 2.6;  // width : height
  * Laid out in running bond: every other course is shifted half a brick, with
  * decorative half-bricks closing each end — like a real wall.
  */
-export default function BlockWall({ engraved, pendingBlocks, totalBlocks, campaignHref, campaignOpen }) {
+export default function BlockWall({ engraved, pendingBlocks, totalBlocks, campaignHref, campaignOpen, linkTarget }) {
   const [query, setQuery] = useState("");
   const [width, setWidth] = useState(0);
   const wrapRef = useRef(null);
@@ -65,7 +65,7 @@ export default function BlockWall({ engraved, pendingBlocks, totalBlocks, campai
         </div>
         <p style={{ ...inter, fontSize: "20px", color: "#040617", fontWeight: 600, margin: "0 0 8px" }}>The first names are coming soon.</p>
         <p style={{ ...inter, fontSize: "16px", color: "#6F7181", margin: "0 0 22px" }}>Be one of the first donors honoured on this wall.</p>
-        {campaignOpen && <a href={campaignHref} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", background: "#FFD900", color: "#040617", fontWeight: 700, textDecoration: "none" }}>Donate a Brick</a>}
+        {campaignOpen && <a href={campaignHref} target={linkTarget} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", background: "#FFD900", color: "#040617", fontWeight: 700, textDecoration: "none" }}>Donate a Brick</a>}
       </div>
     );
   }
@@ -115,7 +115,7 @@ export default function BlockWall({ engraved, pendingBlocks, totalBlocks, campai
                       outline: hit ? "3px solid #FFD900" : "none", outlineOffset: "2px", borderRadius: "4px",
                     }}>
                       {c.kind === "empty" && campaignOpen
-                        ? <a href={campaignHref} aria-label="Claim this brick" style={{ display: "block", height: "100%", textDecoration: "none" }}>{brick}</a>
+                        ? <a href={campaignHref} target={linkTarget} aria-label="Claim this brick" style={{ display: "block", height: "100%", textDecoration: "none" }}>{brick}</a>
                         : brick}
                     </div>
                   );

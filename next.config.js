@@ -13,11 +13,17 @@ const nextConfig = {
       {
         // Stops other sites framing ours. The card-verification return pages are
         // left out because a bank's verification screen may frame them.
-        source: '/((?!studio|api/donate-callback|api/complete).*)',
+        source: '/((?!studio|api/donate-callback|api/complete|embed).*)',
         headers: [
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
         ],
+      },
+      {
+        // The Wall of Honour widget is a read-only public page made to be framed
+        // by the Foundation's Wix site.
+        source: '/embed/:path*',
+        headers: [{ key: 'Content-Security-Policy', value: 'frame-ancestors *' }],
       },
       {
         // Sanity's dashboard opens the Studio inside a frame.
