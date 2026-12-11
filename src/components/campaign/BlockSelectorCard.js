@@ -49,7 +49,7 @@ function BrickWithName({ name, mobile }) {
   );
 }
 
-export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, anonymous, setAnonymous, engravingName, locked, mobile }) {
+export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, anonymous, setAnonymous, engravingName, locked, mobile, display = false }) {
   const set = n => { if (!locked) setBlocks(Math.max(1, Math.min(max, Math.floor(n) || 1))); };
   const total = blocks * campaign.price;
   const picks = QUICK_PICKS.filter(n => n <= max);
@@ -101,6 +101,8 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
         <span style={{ ...inter, fontSize: "17px", color: "#6F7181" }}>per block</span>
       </div>
 
+      {/* Everything below is hidden when the card is shown as a read-only display (the Wix widget). */}
+      {!display && (<>
       {/* Quantity */}
       <div>
         <label htmlFor="block-qty" style={{ ...inter, fontSize: "16px", fontWeight: 600, color: "#040617", display: "block", marginBottom: "10px" }}>How many blocks would you like to give?</label>
@@ -155,6 +157,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
       <a href={campaign.wallHref} style={{ ...inter, fontSize: "15px", fontWeight: 600, color: "#040617", textDecoration: "underline", alignSelf: "flex-start" }}>
         View the Wall of Honour →
       </a>
+      </>)}
     </div>
   );
 }
