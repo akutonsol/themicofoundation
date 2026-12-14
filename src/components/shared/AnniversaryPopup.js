@@ -59,6 +59,9 @@ export default function AnniversaryPopup() {
   const eyebrow    = data?.eyebrow || 'Honouring Our Legacy · 1836–2026'
   const description= data?.description || DEFAULT_DESC
   const buttonText = data?.buttonText || 'Learn More'
+  // Only pages on this site, web addresses and email links are followed.
+  const link       = data?.buttonLink?.trim() || ''
+  const buttonLink = /^(\/(?!\/)|https?:\/\/|mailto:)/.test(link) ? link : '/anniversary'
 
   return (
     <AnimatePresence>
@@ -114,7 +117,7 @@ export default function AnniversaryPopup() {
             </p>
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a href="/anniversary" onClick={close}
+              <a href={buttonLink} onClick={close}
                 style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#FFD900', color: '#040617', fontSize: '15px', fontWeight: 700, padding: '14px 30px', borderRadius: '12px', textDecoration: 'none' }}>
                 {buttonText}
               </a>

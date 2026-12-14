@@ -117,7 +117,7 @@ export default function CampaignHero({ data, heroImageUrl }) {
                 <span style={{ ...inter, fontSize: "18px", fontWeight: 600, color: "#FFD900" }}>{pct}%</span>
               </div>
               <div style={{ height: "12px", background: "rgba(255,255,255,0.1)", borderRadius: "100px", overflow: "hidden" }}>
-                <motion.div initial={{ width: 0 }} animate={{ width: pct + "%" }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                <motion.div className="bar-shine" initial={{ width: 0 }} animate={{ width: pct + "%" }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
                   style={{ height: "100%", background: "linear-gradient(90deg,#FFD900,#FFF0A8)", borderRadius: "100px" }} />
               </div>
               {status === "active" && <p style={{ ...inter, fontSize: "14px", color: "rgba(255,255,255,0.6)", margin: "10px 0 0" }}>{remaining.toLocaleString()} blocks still waiting for a name</p>}

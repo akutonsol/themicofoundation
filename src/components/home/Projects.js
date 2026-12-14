@@ -181,8 +181,8 @@ export default function Projects() {
                   </div>
                   <div style={{ display:'flex', gap:'4px' }}>
                     {Array.from({ length:TOTAL_BARS }).map((_,i) => (
-                      <motion.div key={i} initial={{ scaleY:0 }} animate={{ scaleY:1 }} transition={{ duration:0.3, delay:i*0.01 }}
-                        style={{ flex:1, height:'25px', borderRadius:'20px', backgroundColor:i<p.filled?p.barColor:'#d9d9d9', opacity:i<p.filled?1:0.4, transformOrigin:'bottom' }} />
+                      <motion.div key={i} className={i<p.filled ? 'pill-on' : undefined} initial={{ scaleY:0 }} animate={{ scaleY:1 }} transition={{ duration:0.3, delay:i*0.01 }}
+                        style={{ '--i':i, flex:1, height:'25px', borderRadius:'20px', backgroundColor:i<p.filled?p.barColor:'#d9d9d9', opacity:i<p.filled?1:0.4, transformOrigin:'bottom' }} />
                     ))}
                   </div>
                   <div style={{ display:'flex', justifyContent:'space-between', marginTop:'8px' }}>
@@ -313,8 +313,8 @@ export default function Projects() {
               </div>
               <div style={{ display:'flex', gap:'3px' }}>
                 {Array.from({ length:MOBILE_BARS }).map((_,i) => (
-                  <motion.div key={i} initial={{ scaleY:0 }} animate={{ scaleY:1 }} transition={{ duration:0.3, delay:i*0.015 }}
-                    style={{ flex:1, height:'20px', borderRadius:'20px', backgroundColor:i<p.mobileFilled?p.barColor:'#d9d9d9', opacity:i<p.mobileFilled?1:0.4, transformOrigin:'bottom' }} />
+                  <motion.div key={i} className={i<p.mobileFilled ? 'pill-on' : undefined} initial={{ scaleY:0 }} animate={{ scaleY:1 }} transition={{ duration:0.3, delay:i*0.015 }}
+                    style={{ '--i':i, flex:1, height:'20px', borderRadius:'20px', backgroundColor:i<p.mobileFilled?p.barColor:'#d9d9d9', opacity:i<p.mobileFilled?1:0.4, transformOrigin:'bottom' }} />
                 ))}
               </div>
               <div style={{ display:'flex', justifyContent:'space-between', marginTop:'4px' }}>

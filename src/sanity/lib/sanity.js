@@ -384,7 +384,7 @@ mission: `*[_type == "mission"][0]{
 }`,
 
 anniversaryPopup: `*[_type == "anniversaryPopup"][0]{
-  enabled, eyebrow, description, buttonText,
+  enabled, eyebrow, description, buttonText, buttonLink,
   "logoUrl": logo.asset->url,
   pageEyebrow, pageHeading, pageBody,
   "pageImageUrl": pageImage.asset->url

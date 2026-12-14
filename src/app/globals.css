@@ -183,3 +183,38 @@ select:focus-visible,
 .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #5EDA71; animation: liveDotPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @keyframes liveDotPing { 0% { transform: scale(1); opacity: 0.75; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; } }
+
+/* ── Progress bars and campaign popup motion ─────────────────────────── */
+/* Segmented bars: filled segments rise one by one, then a wave runs along them. */
+.pill-on {
+  animation: pillPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards, pillWave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 28ms), calc(1.6s + var(--i) * 35ms);
+}
+@keyframes pillPop  { from { transform: scaleY(0.2); opacity: 0; } }
+@keyframes pillWave { 0%, 16%, 100% { transform: scaleY(1); filter: none; } 8% { transform: scaleY(1.3); filter: brightness(1.18); } }
+
+/* Solid bars: a band of light travels along the filled part. */
+.bar-shine { position: relative; overflow: hidden; }
+.bar-shine::after, .cta-donate::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: shineSweep 2.4s ease-in-out infinite; pointer-events: none;
+}
+@keyframes shineSweep { 0% { left: -60%; } 65%, 100% { left: 115%; } }
+
+/* Campaign popup button: soft pulse, light sweep and a nudging arrow. */
+.cta-donate { position: relative; overflow: hidden; animation: ctaPulse 2.2s ease-in-out infinite; }
+.cta-donate:hover { filter: brightness(1.06); }
+.cta-donate .cta-arrow { display: inline-block; animation: ctaNudge 1.1s ease-in-out infinite; }
+@keyframes ctaPulse {
+  0%   { transform: scale(1);    box-shadow: 0 14px 34px rgba(255, 217, 0, 0.28), 0 0 0 0 rgba(255, 217, 0, 0.6); }
+  50%  { transform: scale(1.045); }
+  75%  { box-shadow: 0 14px 34px rgba(255, 217, 0, 0.28), 0 0 0 16px rgba(255, 217, 0, 0); }
+  100% { transform: scale(1);    box-shadow: 0 14px 34px rgba(255, 217, 0, 0.28), 0 0 0 0 rgba(255, 217, 0, 0); }
+}
+@keyframes ctaNudge { 50% { transform: translateX(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-on, .cta-donate, .cta-donate .cta-arrow { animation: none; }
+  .bar-shine::after, .cta-donate::after { display: none; }
+}

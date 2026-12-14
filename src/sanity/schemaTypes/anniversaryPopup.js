@@ -48,6 +48,15 @@ export default defineType({
       initialValue: 'Learn More',
       group: 'popup',
     },
+    {
+      name: 'buttonLink',
+      title: 'Button Link',
+      type: 'string',
+      description: 'Where the button goes. For a page on this site, start with / (for example /projects or /campaign/project-buxton-restore). For another website, paste the full address starting with https://. Left empty, it opens the anniversary page.',
+      validation: Rule => Rule.custom(value =>
+        !value || /^(\/(?!\/)|https?:\/\/|mailto:)/.test(value.trim()) || 'Start with / for a page on this site, or https:// for another website.'),
+      group: 'popup',
+    },
 
     // ── Detail page ──────────────────────────────────────────────────────────
     {

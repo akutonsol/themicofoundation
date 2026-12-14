@@ -290,7 +290,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <p style={{...inter,fontSize:"32px",color:"#5EDA71",textAlign:"center",margin:"0 0 4px"}}>{pct}%</p>
         <div style={{display:"flex",gap:"3px"}}>
           {Array.from({length:TOTAL_MOBILE}).map((_,i) => (
-            <div key={i} style={{flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#5EDA71":"#6F7181",opacity:i<fil?1:0.2}}/>
+            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#5EDA71":"#6F7181",opacity:i<fil?1:0.2}}/>
           ))}
         </div>
         <div style={{display:"flex",justifyContent:"space-between",marginTop:"4px"}}>
@@ -335,7 +335,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <p style={{...inter,fontSize:"32px",fontWeight:400,color:"#5EDA71",textAlign:"center",letterSpacing:"-0.32px",margin:0}}>{pct}%</p>
         <div style={{display:"flex",gap:"4px"}}>
           {Array.from({length:TOTAL_DESKTOP}).map((_,i) => (
-            <div key={i} style={{flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#5EDA71":"#d9d9d9",opacity:i<fil?1:0.4}}/>
+            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#5EDA71":"#d9d9d9",opacity:i<fil?1:0.4}}/>
           ))}
         </div>
         <div style={{display:"flex",justifyContent:"space-between"}}>
