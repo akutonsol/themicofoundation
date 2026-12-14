@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CAMPAIGN_SEEN_KEY, getDueCampaignPopup } from '@/lib/campaignPopup'
+import { CAMPAIGN_SEEN_KEY, campaignPopupOpensOn, campaignPopupSeen, getCampaignPopup } from '@/lib/campaignPopup'
 
 const inter = { fontFamily: "'Manrope', sans-serif" }
 const OPEN_DELAY = 5000
@@ -63,6 +63,7 @@ export default function BlockCampaignPopup() {
   const pathname = usePathname() || ''
   const [data, setData] = useState(null)
   const [open, setOpen] = useState(false)
+  const [dismissed, setDismissed] = useState(false) // closed once: now lives in the side tab
   const [ratio, setRatio] = useState(16 / 9)
   const [wide, setWide] = useState(false)
 
@@ -77,14 +78,17 @@ export default function BlockCampaignPopup() {
   useEffect(() => {
     let cancelled = false
     let timer
-    getDueCampaignPopup(pathname).then(popup => {
+    getCampaignPopup(pathname).then(popup => {
       if (cancelled) return
-      if (!popup) { setOpen(false); return }
       setData(popup)
+      if (!popup) { setOpen(false); return }
+      const seen = campaignPopupSeen()
+      setDismissed(seen)
       const due = Date.now() + OPEN_DELAY
       measureVideo(popup.videoUrl).then(measured => {
         if (cancelled) return
         if (measured) setRatio(measured)
+        if (seen || !campaignPopupOpensOn(pathname)) return
         timer = setTimeout(() => setOpen(true), Math.max(0, due - Date.now()))
       })
     })
@@ -93,6 +97,7 @@ export default function BlockCampaignPopup() {
 
   const close = () => {
     setOpen(false)
+    setDismissed(true)
     try { sessionStorage.setItem(CAMPAIGN_SEEN_KEY, '1') } catch (_) {}
   }
 
@@ -115,6 +120,25 @@ export default function BlockCampaignPopup() {
   const maxVideoHeight = side ? 'min(86vh, 780px)' : portrait ? '54vh' : '46vh'
 
   return (
+    <>
+    <AnimatePresence>
+      {dismissed && !open && data && (
+        <motion.button
+          key="campaign-tab" type="button" className="campaign-tab"
+          initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          onClick={() => setOpen(true)}
+          aria-label={`Open: ${data.heading || 'Brick campaign'}`}
+          style={{ ...inter, position: 'fixed', right: 0, top: '38%', zIndex: 950, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '14px 9px', borderRadius: '16px 0 0 16px', border: '1px solid rgba(255,217,0,0.55)', borderRight: 'none', background: 'linear-gradient(180deg,#1B1D3A 0%,#040617 100%)', color: '#FFFDF9', cursor: 'pointer', boxShadow: '0 14px 34px rgba(4,6,23,0.35)' }}
+        >
+          <img src="/images/campaign/brick.webp" alt="" style={{ width: '30px', height: 'auto', display: 'block' }} />
+          <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '13px', fontWeight: 800, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
+            {data.buttonText || 'Donate a Brick'}
+          </span>
+          <span aria-hidden="true" className="campaign-tab-dot" />
+        </motion.button>
+      )}
+    </AnimatePresence>
     <AnimatePresence>
       {open && data && (
         <motion.div
@@ -214,5 +238,6 @@ export default function BlockCampaignPopup() {
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   )
 }

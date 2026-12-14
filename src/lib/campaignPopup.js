@@ -3,8 +3,10 @@ import { client } from '@/sanity/lib/sanity'
 // Shared by the two site popups so they never appear on top of each other.
 export const CAMPAIGN_SEEN_KEY = 'mf_campaign_popup_seen'
 
-// Not shown in the CMS, the Wix widgets, or on the pages the popup leads to.
-const HIDDEN_ON = ['/studio', '/controlcenter', '/embed', '/campaign', '/donate']
+// Never shown in the CMS or the Wix widgets.
+const NEVER_ON = ['/studio', '/controlcenter', '/embed']
+// Doesn't open by itself on the pages it leads to; the side tab still shows there.
+const NO_AUTO_OPEN = ['/campaign', '/donate']
 
 const PROJECT = `{ title, "slug": slug.current, "live": approved == true && blockCampaign.enabled == true, "price": blockCampaign.pricePerBlock }`
 
@@ -18,14 +20,27 @@ const QUERY = `*[_id == "blockCampaignPopup"][0]{
   )
 }`
 
-// Returns the popup to show on this page, or null.
-export async function getDueCampaignPopup(pathname) {
-  if (HIDDEN_ON.some(p => pathname.startsWith(p))) return null
-  try { if (sessionStorage.getItem(CAMPAIGN_SEEN_KEY) === '1') return null } catch (_) {}
+export function campaignPopupSeen() {
+  try { return sessionStorage.getItem(CAMPAIGN_SEEN_KEY) === '1' } catch (_) { return false }
+}
+
+export function campaignPopupOpensOn(pathname) {
+  return !NO_AUTO_OPEN.some(p => pathname.startsWith(p))
+}
+
+// The popup, if it is switched on and this page may show it (or its side tab).
+export async function getCampaignPopup(pathname) {
+  if (NEVER_ON.some(p => pathname.startsWith(p))) return null
   try {
     const popup = await client.fetch(QUERY)
     return popup?.enabled === true && popup.project?.live && popup.project.slug ? popup : null
   } catch (_) {
     return null
   }
+}
+
+// The popup that is about to open by itself on this page, or null.
+export async function getDueCampaignPopup(pathname) {
+  if (!campaignPopupOpensOn(pathname) || campaignPopupSeen()) return null
+  return getCampaignPopup(pathname)
 }
