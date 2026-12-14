@@ -2,7 +2,7 @@ import { defineType } from 'sanity'
 
 export default defineType({
   name: 'anniversaryPopup',
-  title: 'Anniversary Popup',
+  title: 'Website Popup',
   type: 'document',
   groups: [
     { name: 'popup', title: 'Popup' },
@@ -83,7 +83,7 @@ export default defineType({
   preview: {
     select: { title: 'pageHeading', media: 'logo', enabled: 'enabled' },
     prepare: ({ title, media, enabled }) => ({
-      title: title || 'Anniversary Popup',
+      title: title || 'Website Popup',
       subtitle: enabled === false ? '🔴 Popup is OFF' : '🟢 Popup is ON',
       media,
     }),

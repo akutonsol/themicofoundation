@@ -77,10 +77,10 @@ export const structure = (S, context) =>
 
       S.divider(),
 
-      // ── ANNIVERSARY POPUP ─────────────────────────
+      // ── WEBSITE POPUP ─────────────────────────────
       S.listItem()
-        .title('🎉 Anniversary Popup')
-        .child(S.document().schemaType('anniversaryPopup').documentId('ee943e45-813a-4834-8f07-064ab7503bf7').title('Anniversary Popup')),
+        .title('🎉 Website Popup')
+        .child(S.document().schemaType('anniversaryPopup').documentId('ee943e45-813a-4834-8f07-064ab7503bf7').title('Website Popup')),
 
       // ── BLOCK CAMPAIGN POPUP ──────────────────────
       S.listItem()

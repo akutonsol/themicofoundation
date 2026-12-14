@@ -20,12 +20,13 @@ export default function AnniversaryPopup() {
   useEffect(() => {
     if (inEmbed) return
     let cancelled = false
+    let timer
     async function load() {
       let cms = null
       try { cms = await client.fetch(queries.anniversaryPopup) } catch (_) {}
-      if (cancelled) return
+      // Shown only when the CMS says ON. Switched off, or unreadable: nothing.
+      if (cancelled || cms?.enabled !== true) return
       setData(cms)
-      if (cms && cms.enabled === false) return // popup disabled in CMS
 
       let seen = false
       try { seen = sessionStorage.getItem('mf_190_seen') === '1' } catch (_) {}
@@ -33,11 +34,10 @@ export default function AnniversaryPopup() {
       // The campaign popup goes first; this one then waits for a later visit.
       if (await getDueCampaignPopup(window.location.pathname)) return
       if (cancelled) return
-      const t = setTimeout(() => setOpen(true), 5000)
-      return () => clearTimeout(t)
+      timer = setTimeout(() => setOpen(true), 5000)
     }
-    const cleanup = load()
-    return () => { cancelled = true; if (typeof cleanup === 'function') cleanup() }
+    load()
+    return () => { cancelled = true; clearTimeout(timer) }
   }, [inEmbed])
 
   const close = () => {
