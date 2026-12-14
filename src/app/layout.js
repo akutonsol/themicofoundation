@@ -1,5 +1,6 @@
 import './globals.css'
 import AnniversaryPopup from '@/components/shared/AnniversaryPopup'
+import BlockCampaignPopup from '@/components/shared/BlockCampaignPopup'
 import LiveDonationToasts from '@/components/live/LiveDonationToasts'
 
 export const metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
       <body style={{ fontFamily: "'Manrope', -apple-system, sans-serif" }} suppressHydrationWarning>
         {children}
         <AnniversaryPopup />
+        <BlockCampaignPopup />
         <LiveDonationToasts />
       </body>
     </html>

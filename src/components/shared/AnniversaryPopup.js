@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { client, queries } from '@/sanity/lib/sanity'
+import { getDueCampaignPopup } from '@/lib/campaignPopup'
 
 // Fallback artwork if no logo is set in the CMS — drop at /public/images/mico-190-years.png
 const FALLBACK_LOGO = '/images/mico-190-years.png'
@@ -29,6 +30,9 @@ export default function AnniversaryPopup() {
       let seen = false
       try { seen = sessionStorage.getItem('mf_190_seen') === '1' } catch (_) {}
       if (seen) return
+      // The campaign popup goes first; this one then waits for a later visit.
+      if (await getDueCampaignPopup(window.location.pathname)) return
+      if (cancelled) return
       const t = setTimeout(() => setOpen(true), 5000)
       return () => clearTimeout(t)
     }

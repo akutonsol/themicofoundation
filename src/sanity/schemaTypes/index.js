@@ -1,6 +1,7 @@
 import hero from './hero'
 import mission from './mission'
 import anniversaryPopup from './anniversaryPopup'
+import blockCampaignPopup from './blockCampaignPopup'
 import trustedBy from './trustedBy'
 import legacyImpact from './legacyImpact'
 import project from './project'
@@ -72,6 +73,7 @@ export const schema = {
      foundationVideo,
      mission,
      anniversaryPopup,
+     blockCampaignPopup,
      ourMission,
      resourceCategory,
      workWithUs,
