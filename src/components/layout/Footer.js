@@ -15,7 +15,7 @@ const badges = [
 
 const socials = [
   { img: "/images/home-static/twitter.svg",  href: "https://twitter.com" },
-  { img: "/images/home-static/facebook.svg", href: "https://facebook.com" },
+  { img: "/images/home-static/facebook.svg", href: "https://www.facebook.com/themicofoundation" },
   { img: "/images/home-static/youtube.svg",  href: "https://youtube.com" },
   { img: "/images/home-static/ins.svg",      href: "https://instagram.com" },
   { img: "/images/home-static/in.svg",       href: "https://linkedin.com" },
