@@ -78,15 +78,32 @@ export default function MucfaImportPane({ options }) {
     setBusy(true); setError('')
     try {
       const ids = good.map((r) => r.doc._id)
-      const existing = await client.fetch('*[_id in $ids]._id', { ids })
-      const have = new Set(existing)
-      const fresh = good.filter((r) => !have.has(r.doc._id))
-      for (let i = 0; i < fresh.length; i += 100) {
+      const existing = await client.fetch('*[_id in $ids]', { ids })
+      const byId = new Map(existing.map((d) => [d._id, d]))
+      const FIELDS = ['donorName', 'amount', 'blockCount', 'processedAt', 'engravingName', 'wallAnonymous', 'wallApproved', 'email', 'phone', 'notes', 'reference']
+      const toCreate = []
+      const toUpdate = []
+      let unchanged = 0
+      for (const r of good) {
+        const old = byId.get(r.doc._id)
+        if (!old) { toCreate.push(r.doc); continue }
+        const changed = FIELDS.some((f) => (old[f] ?? null) !== (r.doc[f] ?? null))
+        if (!changed) { unchanged += 1; continue }
+        const set = {}
+        const unset = []
+        FIELDS.forEach((f) => { if (r.doc[f] !== undefined) set[f] = r.doc[f]; else if (old[f] !== undefined) unset.push(f) })
+        toUpdate.push({ id: r.doc._id, set, unset })
+      }
+      const ops = [
+        ...toCreate.map((d) => (tx) => tx.createIfNotExists(d)),
+        ...toUpdate.map((u) => (tx) => tx.patch(u.id, (pt) => (u.unset.length ? pt.set(u.set).unset(u.unset) : pt.set(u.set)))),
+      ]
+      for (let i = 0; i < ops.length; i += 100) {
         const tx = client.transaction()
-        fresh.slice(i, i + 100).forEach((r) => tx.createIfNotExists(r.doc))
+        ops.slice(i, i + 100).forEach((op) => op(tx))
         await tx.commit()
       }
-      setResult({ added: fresh.length, skipped: good.length - fresh.length, failed: bad.length })
+      setResult({ added: toCreate.length, updated: toUpdate.length, unchanged, failed: bad.length })
       setParsed(null); setFileName('')
     } catch (err) {
       setError(`The import stopped: ${err?.message || 'unknown error'}. Rows already saved are kept; run it again to add the rest (nothing is duplicated).`)
@@ -101,8 +118,8 @@ export default function MucfaImportPane({ options }) {
         <Heading size={2}>Import Mucfa donations</Heading>
         <Text size={1} muted>
           Upload an Excel (.xlsx) or CSV file of the gifts Mucfa received for this campaign. Every donor is added to the
-          Mucfa list, counted in the campaign totals and shown on the Wall of Honour. Uploading the same file twice will
-          not create duplicates.
+          Mucfa list, counted in the campaign totals and shown on the Wall of Honour. Uploading a file again will not create
+          duplicates: gifts with the same Reference are updated with the latest details from the file.
         </Text>
 
         <Card padding={3} radius={2} tone="primary" border>
@@ -129,7 +146,8 @@ export default function MucfaImportPane({ options }) {
           <Card padding={3} radius={2} tone="positive" border>
             <Text size={1}>
               Done. <b>{result.added}</b> donation{result.added === 1 ? '' : 's'} added.
-              {result.skipped > 0 && <> {result.skipped} already existed and {result.skipped === 1 ? 'was' : 'were'} skipped.</>}
+              {result.updated > 0 && <> <b>{result.updated}</b> existing donation{result.updated === 1 ? ' was' : 's were'} updated with the new details from the file.</>}
+              {result.unchanged > 0 && <> {result.unchanged} already matched and {result.unchanged === 1 ? 'was' : 'were'} left as they are.</>}
               {result.failed > 0 && <> {result.failed} row{result.failed === 1 ? '' : 's'} had problems and {result.failed === 1 ? 'was' : 'were'} not added.</>}
               {' '}Open “All Mucfa Donations” to see them.
             </Text>
