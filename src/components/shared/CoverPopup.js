@@ -119,10 +119,10 @@ export default function CoverDialog({ data, href, close }) {
         initial={{ opacity: 0, scale: 0.94, y: 28 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 16 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         onClick={e => e.stopPropagation()}
-        style={{ position: 'relative', width: `min(1120px, 100%, calc(88vh * ${ratio}))`, margin: 'auto' }}
+        style={{ position: 'relative', width: `min(1120px, 100%, calc(88vh * ${ratio}))`, margin: desk ? 'auto' : '46px auto 0' }}
       >
         <button onClick={close} aria-label="Close"
-          style={{ position: 'absolute', top: desk ? '-14px' : '8px', right: desk ? '-14px' : '8px', zIndex: 5, width: '36px', height: '36px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.35)', background: 'rgba(4,6,23,0.85)', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          style={{ position: 'absolute', top: desk ? '-14px' : '-46px', right: desk ? '-14px' : '0', zIndex: 5, width: '36px', height: '36px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.35)', background: 'rgba(4,6,23,0.85)', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
         </button>
 
