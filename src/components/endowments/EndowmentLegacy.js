@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
 
 const GOLD = '#f3af19'
-const FALLBACK_IMG = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1700&q=80'
+const FALLBACK_IMG = ''
 
 // Card palette: black, green, gold, yellow (cycled by position).
 const CARD_COLORS = [
@@ -165,7 +165,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
       {/* ── HERO ── */}
       {variant !== 'cards' && (
       <div className="el-hero">
-        <div className="el-hero-media"><img src={heroImg} alt="Mico endowments" /></div>
+        <div className="el-hero-media">{heroImg ? <img src={heroImg} alt="Mico endowments" /> : null}</div>
         <div className="el-hero-scrim" />
         <div className="el-hero-inner">
           <motion.div className="el-hero-text"

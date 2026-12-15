@@ -6,13 +6,8 @@ import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-const staticTeam = [
-  { name: "Mr. Charles Benson", role: "Trustee", email: "", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=80", bio: "Charles brings decades of governance and stewardship experience to the Board of Trustees." },
-  { name: "Kelly Markus", role: "Trustee", email: "kmarkus@hunterspoint.co", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1000&q=80", bio: "Kelly most recently served as the VP of Experiential Marketing at Refinery29, growing revenue significantly across two years." },
-  { name: "Carin Murphy", role: "Trustee", email: "carin@micofoundation.org", image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1000&q=80", bio: "Carin leads strategy, partnerships, operations, and stakeholder alignment across foundation initiatives." },
-  { name: "Edward Chiquitucto", role: "Trustee", email: "edward@micofoundation.org", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=80", bio: "Edward brings creative direction, visual storytelling, and brand experience across design-led campaigns and institutional projects." },
-  { name: "Mars Khan", role: "Trustee", email: "mars@micofoundation.org", image: "https://images.unsplash.com/photo-1619895862022-09114b41f16f?auto=format&fit=crop&w=1000&q=80", bio: "Mars supports production, coordination, community engagement, and project execution across major initiatives." },
-];
+// Board members come from the CMS (Trustees). Nothing is shown until they load.
+const staticTeam = [];
 
 function TrusteeCard({ member, index, onOpen }) {
   return (
@@ -26,7 +21,7 @@ function TrusteeCard({ member, index, onOpen }) {
       className="ct-card"
     >
       <div className="ct-img-wrap">
-        <img src={member.image} alt={member.name} className="ct-img" />
+        {member.image ? <img src={member.image} alt={member.name} className="ct-img" /> : <div className="ct-img" aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(160deg,#1a2236,#0b1020)", color: "#FFD900", fontSize: "2.4rem", letterSpacing: "0.04em", width: "100%", height: "100%", minHeight: "120px" }}>{(member.name || "").split(" ").filter(w => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join("")}</div>}
         <span className="ct-view">View profile →</span>
       </div>
       <div className="ct-meta">
@@ -64,7 +59,7 @@ function ProfileModal({ member, onClose }) {
                 <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
               </button>
               <div className="ct-modal-img">
-                <img src={member.image} alt={member.name} />
+                {member.image ? <img src={member.image} alt={member.name} /> : <div aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(160deg,#1a2236,#0b1020)", color: "#FFD900", fontSize: "2.4rem", letterSpacing: "0.04em", width: "100%", height: "100%", minHeight: "120px" }}>{(member.name || "").split(" ").filter(w => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join("")}</div>}
               </div>
               <div className="ct-modal-body">
                 <p className="ct-modal-eyebrow" style={inter}>Board of Trustees</p>
@@ -108,7 +103,7 @@ export default function TeamProfileFeature() {
             role: m.role,
             email: m.email || '',
             bio: m.bio || '',
-            image: m.photo ? urlFor(m.photo).width(800).url() : staticTeam[0].image,
+            image: m.photo ? urlFor(m.photo).width(800).url() : '',
           })));
         }
       } catch (error) {

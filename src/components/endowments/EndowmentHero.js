@@ -7,12 +7,8 @@ import { client, urlFor, queries } from '@/sanity/lib/sanity'
 const sora = { fontFamily: "'Sora', sans-serif" }
 const manrope = { fontFamily: "'Manrope', sans-serif" }
 
-const FALLBACK_PHOTOS = [
-  'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
-]
+// Photos come from the CMS (Endowment). A corner photo is shown only when one is set.
+const FALLBACK_PHOTOS = ['', '', '', '']
 
 const staticStats = [
   { value: 165, label: 'Active Family Endowments' },
@@ -145,10 +141,10 @@ export default function EndowmentsHero() {
           { className: 'photo-corner', style: { position: 'absolute', left: 0, bottom: '70px', width: '220px', height: '175px', borderRadius: '18px', overflow: 'hidden', boxShadow: 'var(--shadow-3)' }, src: content.photos[2] },
           { className: 'photo-corner', style: { position: 'absolute', right: 0, bottom: '70px', width: '340px', height: '275px', borderRadius: '18px', overflow: 'hidden', boxShadow: 'var(--shadow-3)' }, src: content.photos[3] },
         ].map((photo, i) => (
-          <motion.div key={i} className={photo.className} style={photo.style}
+          photo.src ? <motion.div key={i} className={photo.className} style={photo.style}
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 + i * 0.05 }}>
             <img src={photo.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          </motion.div>
+          </motion.div> : null
         ))}
 
         {/* Center content */}

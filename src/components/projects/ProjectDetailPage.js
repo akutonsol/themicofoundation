@@ -96,7 +96,7 @@ export default function ProjectDetailPage({ slug }) {
               location: found.location,
               mediaUrl: (() => {
                 const img = pickProjectImage(found, 'projectDetail');
-                return img ? urlFor(img).width(2200).url() : staticProjects[0].mediaUrl;
+                return img ? urlFor(img).width(2200).url() : '';
               })(),
               videoUrl: found.videoUrl || null,
               videoFileUrl: found.videoFileUrl || null,
@@ -448,7 +448,7 @@ export default function ProjectDetailPage({ slug }) {
 
         {/* Right — image panel */}
         <div className="pd-hero-img" style={{ position: "relative", overflow: "hidden" }}>
-          <motion.img src={project.mediaUrl} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover", scale: imgScale, opacity: imgOpacity }} />
+          {project.mediaUrl ? <motion.img src={project.mediaUrl} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover", scale: imgScale, opacity: imgOpacity }} /> : null}
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, #05060F 0%, rgba(5,6,15,0.2) 40%, rgba(5,6,15,0) 100%)" }} />
           <div style={{ position: "absolute", bottom: "48px", right: "48px", fontFamily: "'Playfair Display',serif", fontSize: "160px", fontWeight: 900, color: "rgba(255,255,255,0.04)", lineHeight: 1, userSelect: "none" }}>01</div>
         </div>

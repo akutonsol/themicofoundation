@@ -18,11 +18,8 @@ function decode(str = "") {
     .replace(/&gt;/g, ">");
 }
 
-const staticFormerTrustees = [
-  { id: 1, years: "1821-1836", name: "Sir Stephen Lushington", description: "A British judge, Member of Parliament, and a radical for the abolition of slavery and capital punishment. He was influential in the transfer of the funds of the Lady Mico Charity to establish educational institutions in the West Indies.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80" },
-  { id: 2, years: "1836-1845", name: "Sir Thomas Fowell Buxton", description: "The first chairman of the Lady Mico Charity from 1836–1845, and superintendent of the Negro Education Grant. Under his leadership, four teachers' colleges and 300 elementary schools were set up by the charity in the British colonies of Mauritius, the Seychelles, and the West Indies.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80" },
-  { id: 3, years: "Trustee 1984-2015", name: "Professor The Honourable Errol Miller, OJ CD", description: "The first citizen outside of the United Kingdom to become a Trustee of the Lady Mico Trust. Professor Miller became a Trustee in 1984 and was instrumental in the modern partnership between the Lady Mico Trust and The Mico Foundation.", image: "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1200&q=80" },
-];
+// Former trustees come from the CMS (Former Trustees). Nothing is shown until they load.
+const staticFormerTrustees = [];
 
 function TrusteeCard({ trustee, index }) {
   return (
@@ -35,7 +32,7 @@ function TrusteeCard({ trustee, index }) {
     >
       <div className="ft-bar" />
       <div className="ft-img-wrap">
-        <img src={trustee.image} alt={decode(trustee.name)} className="ft-img" />
+        {trustee.image ? <img src={trustee.image} alt={decode(trustee.name)} className="ft-img" /> : <div className="ft-img" aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(160deg,#1a2236,#0b1020)", color: "#FFD900", fontSize: "2.4rem", letterSpacing: "0.04em", width: "100%", height: "100%", minHeight: "120px" }}>{(decode(trustee.name) || "").split(" ").filter(w => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join("")}</div>}
       </div>
       <div className="ft-body">
         <h3 className="ft-name" style={inter}>{decode(trustee.name)}</h3>
@@ -69,7 +66,7 @@ export default function FormerTrusteesSection() {
             years: t.years,
             name: t.name,
             description: t.description,
-            image: t.photo ? urlFor(t.photo).width(900).url() : staticFormerTrustees[0].image,
+            image: t.photo ? urlFor(t.photo).width(900).url() : '',
           })));
         }
       } catch (error) {
