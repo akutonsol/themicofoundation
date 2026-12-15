@@ -13,7 +13,8 @@
     "import:legacy": "node scripts/importLegacyImpact.js",
     "import:projects": "node scripts/importProjects.js",
     "import:community": "node scripts/importCommunityImpact.js",
-    "import:messages": "node scripts/importMessages.js"
+    "import:messages": "node scripts/importMessages.js",
+    "refresh-staging": "node scripts/refresh-staging.mjs"
   },
   "dependencies": {
     "@sanity/client": "^7.22.0",
