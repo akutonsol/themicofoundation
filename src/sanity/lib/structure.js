@@ -1,4 +1,5 @@
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
+import MucfaImportPane from '../components/MucfaImportPane'
 
 // Donations made through a block campaign carry a brick count.
 const IS_BRICK = 'coalesce(blockCount, 0) > 0'
@@ -11,12 +12,24 @@ const brickList = (S, projectId, title, filter) =>
       .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
   )
 
-// One folder per campaign, named by the project's "Campaign Name". Includes
-// switched-off campaigns that still have brick donations.
+// Mucfa's own gifts (entered by hand or imported). The + button creates one
+// already linked to this campaign.
+const mucfaList = (S, projectId, title, extra) =>
+  S.documentList().title(title).apiVersion('2024-01-01')
+    .filter(`_type == "mucfaDonation" && project._ref == $projectId${extra}`)
+    .params({ projectId })
+    .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
+    .initialValueTemplates([S.initialValueTemplateItem('mucfa-donation-for-campaign', { projectId })])
+
+// One folder per campaign, named by the project's "Campaign Name". Inside it, one
+// folder per organisation running the campaign. Includes switched-off campaigns
+// that still have brick donations.
 async function campaignFolders(S, context) {
   const projects = await context.getClient({ apiVersion: '2024-01-01' }).fetch(
     `*[_type == "project" && !(_id in path("drafts.**"))
-        && (blockCampaign.enabled == true || count(*[_type == "donation" && ${IS_BRICK} && project._ref == ^._id]) > 0)]
+        && (blockCampaign.enabled == true
+          || count(*[_type == "donation" && ${IS_BRICK} && project._ref == ^._id]) > 0
+          || count(*[_type == "mucfaDonation" && project._ref == ^._id]) > 0)]
       | order(title asc){ _id, title, "name": blockCampaign.campaignName }`
   )
   return S.list().title('Brick Campaigns').items(
@@ -24,12 +37,31 @@ async function campaignFolders(S, context) {
       const name = p.name?.trim() || `${p.title} Campaign`
       return S.listItem().id(p._id).title(name).child(
         S.list().title(name).items([
-          brickList(S, p._id, 'All Paid Brick Donations', 'status == "completed"'),
-          S.divider(),
-          brickList(S, p._id, 'On the Wall of Honour', 'status == "completed" && wallApproved == true'),
-          brickList(S, p._id, 'Not on the Wall (hidden or waiting)', 'status == "completed" && wallApproved != true'),
-          S.divider(),
-          brickList(S, p._id, 'Unfinished & Declined Payments', 'status != "completed"'),
+
+          // ── THE MICO FOUNDATION (collected automatically on this website) ──
+          S.listItem().id(`${p._id}-mico`).title('🏛️ The Mico Foundation').child(
+            S.list().title('The Mico Foundation').items([
+              brickList(S, p._id, 'All Paid Brick Donations', 'status == "completed"'),
+              S.divider(),
+              brickList(S, p._id, 'On the Wall of Honour', 'status == "completed" && wallApproved == true'),
+              brickList(S, p._id, 'Not on the Wall (hidden or waiting)', 'status == "completed" && wallApproved != true'),
+              S.divider(),
+              brickList(S, p._id, 'Unfinished & Declined Payments', 'status != "completed"'),
+            ])
+          ),
+
+          // ── MUCFA (entered by hand or imported from Excel / CSV) ──
+          S.listItem().id(`${p._id}-mucfa`).title('🤝 Mucfa').child(
+            S.list().title('Mucfa').items([
+              S.listItem().title('All Mucfa Donations  (press + to add one)').child(mucfaList(S, p._id, 'All Mucfa Donations', '')),
+              S.listItem().title('📄 Import from Excel / CSV').child(
+                S.component(MucfaImportPane).id(`${p._id}-mucfa-import`).title('Import Mucfa donations').options({ projectId: p._id })
+              ),
+              S.divider(),
+              S.listItem().title('On the Wall of Honour').child(mucfaList(S, p._id, 'On the Wall of Honour', ' && wallApproved != false')),
+              S.listItem().title('Hidden from the Wall').child(mucfaList(S, p._id, 'Hidden from the Wall', ' && wallApproved == false')),
+            ])
+          ),
         ])
       )
     })

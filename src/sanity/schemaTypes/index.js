@@ -9,6 +9,7 @@ import communityImpact from './communityImpact'
 import teamMessage from './teamMessage'
 import messagesSection from './messagesSection'
 import donation from './donation'
+import mucfaDonation from './mucfaDonation'
 import peopleImpact from './peopleImpact'
 import newsEvent from './newsEvent'
 import publication from './publication'
@@ -57,6 +58,7 @@ export const schema = {
     teamMessage,
     messagesSection,
     donation,
+    mucfaDonation,
     peopleImpact,
     newsEvent,
     publication,
@@ -97,5 +99,23 @@ export const schema = {
      trusteeGallery,
      communityPage,
      communitySignup
+  ],
+  // Lets "Add a Mucfa donation" inside a campaign folder start with that campaign selected.
+  templates: (prev) => [
+    ...prev.filter((t) => t.schemaType !== 'mucfaDonation'),
+    {
+      id: 'mucfa-donation-for-campaign',
+      title: 'Mucfa Donation',
+      schemaType: 'mucfaDonation',
+      parameters: [{ name: 'projectId', type: 'string' }],
+      value: ({ projectId }) => ({
+        project: { _type: 'reference', _ref: projectId, _weak: true },
+        status: 'completed',
+        source: 'manual',
+        wallApproved: true,
+        wallAnonymous: false,
+        processedAt: new Date().toISOString(),
+      }),
+    },
   ],
 }

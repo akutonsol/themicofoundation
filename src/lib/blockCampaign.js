@@ -70,7 +70,7 @@ export function campaignSettings(project) {
 // even while its name is awaiting approval.
 export async function getCampaignTotals(projectId) {
   const rows = await sanity.fetch(
-    `*[_type == "donation" && project._ref == $pid && status == "completed" && blockCount > 0]{ blockCount, amount }`,
+    `*[_type in ["donation", "mucfaDonation"] && project._ref == $pid && status == "completed" && blockCount > 0]{ blockCount, amount }`,
     { pid: projectId },
   )
   let claimed = 0, raised = 0, donors = 0
@@ -125,7 +125,7 @@ export async function getWallData(slug) {
   const page = await getCampaignPageData(slug)
   if (!page) return null
   const donations = await sanity.fetch(
-    `*[_type == "donation" && project._ref == $pid && status == "completed" && blockCount > 0]
+    `*[_type in ["donation", "mucfaDonation"] && project._ref == $pid && status == "completed" && blockCount > 0]
       | order(processedAt asc){ "name": engravingName, blockCount, "approved": wallApproved == true, _updatedAt }`,
     { pid: page.project.id },
   )

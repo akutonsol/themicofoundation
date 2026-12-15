@@ -93,7 +93,7 @@ export async function getLiveFeed({ projectId, projectSlug } = {}) {
     const project = await getCampaignProject({ id: projectId }).catch(() => null)
     if (project) {
       const gifts = await sanity.fetch(
-        `*[_type == "donation" && project._ref == $pid && status == "completed" && blockCount > 0]
+        `*[_type in ["donation", "mucfaDonation"] && project._ref == $pid && status == "completed" && blockCount > 0]
           | order(processedAt asc){ blockCount, amount, processedAt }`,
         { pid: projectId },
       )
