@@ -5,11 +5,11 @@ import { savePendingDonation } from '@/lib/completePayment'
 import { resolveBlockDonation } from '@/lib/blockCampaign'
 import { feedIdentity } from '@/lib/liveFeed'
 import { receiptPath } from '@/lib/receiptLink'
+import { SITE_URL } from '@/lib/siteUrl'
 
 const PT_ID = process.env.POWERTRANZ_ID
 const PT_PASSWORD = process.env.POWERTRANZ_PASSWORD
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofoundationja.org'
 
 export async function POST(request) {
   try {

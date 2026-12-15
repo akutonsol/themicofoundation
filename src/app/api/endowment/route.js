@@ -1,4 +1,5 @@
 import { escapeFields, isSingleEmail } from '@/lib/escapeHtml'
+import { SITE_URL } from '@/lib/siteUrl'
 import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
@@ -37,7 +38,7 @@ function buildEndowmentConfirmationEmail({ firstName, fullName, endowmentType, g
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EE;padding:40px 0;"><tr><td align="center">
     <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
       <tr><td style="background:#040617;padding:36px 40px;text-align:center;">
-        <img src="https://mico.themicofoundationja.org/images/home/mico-logo-footer.png" alt="The Mico Foundation" style="height:56px;margin:0 auto 16px;display:block;"/>
+        <img src="${SITE_URL}/images/home/mico-logo-footer.png" alt="The Mico Foundation" style="height:56px;margin:0 auto 16px;display:block;"/>
         <div style="display:inline-block;background:#FFD900;border-radius:100px;padding:6px 20px;margin-bottom:8px;"><span style="font-size:13px;font-weight:700;color:#040617;letter-spacing:0.06em;text-transform:uppercase;">Endowment Received</span></div>
         <h1 style="font-size:32px;font-weight:800;color:#ffffff;margin:12px 0 0;letter-spacing:-0.5px;line-height:1.1;">Thank You, ${firstName}!</h1>
       </td></tr>
@@ -52,7 +53,7 @@ function buildEndowmentConfirmationEmail({ firstName, fullName, endowmentType, g
       </td></tr>
       <tr><td style="padding:32px 40px;text-align:center;border-top:1px solid #E5E6EB;">
         <p style="font-size:13px;color:#9CA3AF;margin:0 0 6px;">The Mico Foundation &bull; 1A Marescaux Road, Kingston, Jamaica</p>
-        <p style="font-size:13px;color:#9CA3AF;margin:0;"><a href="https://mico.themicofoundationja.org" style="color:#6F7181;text-decoration:underline;">themicofoundationja.org</a></p>
+        <p style="font-size:13px;color:#9CA3AF;margin:0;"><a href="${SITE_URL}" style="color:#6F7181;text-decoration:underline;">themicofoundationja.org</a></p>
       </td></tr>
     </table>
   </td></tr></table>

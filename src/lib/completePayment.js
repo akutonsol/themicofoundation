@@ -5,9 +5,9 @@ import { getCampaignProject, campaignSettings } from './blockCampaign'
 import { receiptPath } from './receiptLink'
 import { getContactEmail } from './contactEmail'
 import { escapeHtml } from './escapeHtml'
+import { SITE_URL } from './siteUrl'
 
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
-const SITE_URL    = process.env.NEXT_PUBLIC_SITE_URL || 'https://mico.themicofoundationja.org'
 
 const sanity = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
@@ -195,7 +195,7 @@ async function sendDonorEmail(data, receiptUrl) {
   <tr><td style="background:#040617;padding:20px 40px;text-align:center;">
     <p style="font-size:12px;color:#9CA3AF;margin:0;">The Mico Foundation &middot; 1A Marescaux Road, Kingston 5, Jamaica</p>
     <p style="font-size:12px;color:#9CA3AF;margin:4px 0 0;">
-      <a href="https://mico.themicofoundationja.org" style="color:#FFD900;text-decoration:none;">themicofoundation.org</a>
+      <a href="${SITE_URL}" style="color:#FFD900;text-decoration:none;">themicofoundationja.org</a>
     </p>
   </td></tr>
 </table>

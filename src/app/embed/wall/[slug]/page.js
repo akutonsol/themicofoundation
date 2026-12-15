@@ -7,7 +7,7 @@ import { getWallData } from "@/lib/blockCampaign";
 //   ?title=hide   hides the heading
 //   ?button=hide  hides the "Add your name" button
 
-const SITE = "https://mico.themicofoundationja.org";
+import { SITE_URL as SITE } from "@/lib/siteUrl";
 const font = { fontFamily: "'Manrope', sans-serif" };
 
 export const metadata = { title: "Wall of Honour", robots: { index: false, follow: false } };

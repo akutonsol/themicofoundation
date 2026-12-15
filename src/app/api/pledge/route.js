@@ -1,4 +1,5 @@
 import { escapeFields, isSingleEmail } from '@/lib/escapeHtml'
+import { SITE_URL } from '@/lib/siteUrl'
 import { blockBots } from '@/lib/blockBots'
 import { privateId } from '@/lib/privateId'
 import { createClient } from '@sanity/client'
@@ -57,7 +58,7 @@ function buildPledgeConfirmationEmail({ firstName, lastName, email, amount, curr
           <!-- Header -->
           <tr>
             <td style="background:#040617;padding:36px 40px;text-align:center;">
-              <img src="https://mico.themicofoundationja.org/images/home/mico-logo-footer.png" alt="The Mico Foundation" style="height:56px;margin-bottom:16px;display:block;margin-left:auto;margin-right:auto;"/>
+              <img src="${SITE_URL}/images/home/mico-logo-footer.png" alt="The Mico Foundation" style="height:56px;margin-bottom:16px;display:block;margin-left:auto;margin-right:auto;"/>
               <div style="display:inline-block;background:#FFD900;border-radius:100px;padding:6px 20px;margin-bottom:8px;">
                 <span style="font-size:13px;font-weight:700;color:#040617;letter-spacing:0.06em;text-transform:uppercase;">Pledge Confirmed</span>
               </div>
@@ -135,7 +136,7 @@ function buildPledgeConfirmationEmail({ firstName, lastName, email, amount, curr
           <!-- CTA -->
           <tr>
             <td style="padding:28px 40px 0;text-align:center;">
-              <a href="https://mico.themicofoundationja.org/projects" style="display:inline-block;background:#FFD900;color:#040617;font-size:15px;font-weight:700;padding:14px 32px;border-radius:14px;text-decoration:none;letter-spacing:-0.2px;">
+              <a href="${SITE_URL}/projects" style="display:inline-block;background:#FFD900;color:#040617;font-size:15px;font-weight:700;padding:14px 32px;border-radius:14px;text-decoration:none;letter-spacing:-0.2px;">
                 View Our Projects
               </a>
             </td>
@@ -146,7 +147,7 @@ function buildPledgeConfirmationEmail({ firstName, lastName, email, amount, curr
             <td style="padding:32px 40px;text-align:center;border-top:1px solid #E5E6EB;margin-top:32px;">
               <p style="font-size:13px;color:#9CA3AF;margin:0 0 6px;">The Mico Foundation &bull; 1A Marescaux Road, Kingston, Jamaica</p>
               <p style="font-size:13px;color:#9CA3AF;margin:0;">
-                <a href="https://mico.themicofoundationja.org" style="color:#6F7181;text-decoration:underline;">themicofoundationja.org</a>
+                <a href="${SITE_URL}" style="color:#6F7181;text-decoration:underline;">themicofoundationja.org</a>
               </p>
             </td>
           </tr>
