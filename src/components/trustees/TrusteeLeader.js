@@ -4,10 +4,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
-// Joe Bartley — Lead Trustee. Shares the same portrait as the hero.
-// Drop his photo at /public/images/trustees/joe-bartley.jpg to replace the placeholder.
-const joeBartleyImage = "/images/trustees/joe-bartley.jpg";
-const joeBartleyFallback = "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=80";
+// The portrait comes from the CMS (Trustee Leader). Until it loads, a neutral placeholder is shown.
 
 const staticLeader = {
   name: "Joe Bartley",
@@ -62,7 +59,7 @@ export default function TrusteeLeader() {
   }, []);
 
   const signature = getSignature(leader.name);
-  const portraitSrc = leader.image || joeBartleyImage;
+  const PORTRAIT_SRC = leader.image || null;
 
   return (
     <section className="leader-section">
@@ -112,12 +109,17 @@ export default function TrusteeLeader() {
         >
           <div className="leader-accent-bar" />
           <div className="leader-photo-frame">
+            {PORTRAIT_SRC ? (
             <img
               className="leader-photo"
-              src={portraitSrc}
+              src={PORTRAIT_SRC}
               alt={`${leader.name}, ${leader.role}`}
-              onError={(e) => { if (e.currentTarget.src !== joeBartleyFallback) e.currentTarget.src = joeBartleyFallback; }}
             />
+          ) : (
+            <div className="leader-photo" aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(160deg,#1a2236,#0b1020)", color: "#FFD900", fontFamily: "'Cormorant Garamond', serif", fontSize: "4.5rem", letterSpacing: "0.04em", minHeight: "420px", width: "100%" }}>
+              {(leader.name || "").split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("")}
+            </div>
+          )}
             <div className="leader-name-plate">
               <h3>{leader.name}</h3>
               <p>{leader.role} · {leader.org}</p>
