@@ -22,6 +22,22 @@ const ALIASES = {
   notes: ['notes', 'note', 'comment', 'comments'],
 }
 
+export const MAX_FILE_BYTES = 5 * 1024 * 1024
+export const MAX_ROWS = 2000
+const MAX_AMOUNT = 1000000
+const LIMITS = { donorName: 100, engravingName: 100, reference: 60, email: 120, phone: 30, notes: 500 }
+
+// Plain text only: drops control characters, collapses spaces, and removes a leading
+// = + @ (or - before a letter) so a cell can never act as a spreadsheet formula
+// if this data is ever exported to Excel again.
+function cleanText(v) {
+  let t = String(v ?? '').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim()
+  t = t.replace(/^[=+@]+\s*/, '').replace(/^-(?=\D)/, '')
+  return t
+}
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/
+const PHONE_RE = /^[0-9+()\-.\s]{5,30}$/
+
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')
 
 export function mapHeaders(headerRow) {
@@ -105,6 +121,7 @@ function hash(str) {
  * doc is the full document (with deterministic _id) ready for createIfNotExists.
  */
 export function buildDocs(rows, { projectId, price, batch }) {
+  if (rows.length > MAX_ROWS + 1) return { rows: [], missing: [], tooMany: true }
   const grid = rows.filter((r) => r && r.some((c) => String(c ?? '').trim() !== ''))
   if (!grid.length) return { rows: [], missing: ['donorName', 'amount'] }
   const map = mapHeaders(grid[0])
@@ -119,15 +136,18 @@ export function buildDocs(rows, { projectId, price, batch }) {
     const errors = []
     const warnings = []
 
-    const donorName = String(get('donorName') ?? '').trim()
+    const donorName = cleanText(get('donorName'))
     if (donorName.length < 2) errors.push('Donor name is missing')
+    else if (donorName.length > LIMITS.donorName) errors.push(`Donor name is longer than ${LIMITS.donorName} characters`)
+    else if (/[<>]/.test(donorName)) errors.push('Donor name contains the characters < or >, which are not allowed')
 
     const amount = parseMoney(get('amount'))
     if (!Number.isFinite(amount) || amount < 0) errors.push('Amount is missing or not a number')
+    else if (amount > MAX_AMOUNT) errors.push(`Amount is over $${MAX_AMOUNT.toLocaleString('en-US')} — please check it`)
 
     let blockCount = parseMoney(get('blockCount'))
     if (!Number.isFinite(blockCount) || String(get('blockCount')).trim() === '') {
-      if (Number.isFinite(amount) && price > 0) {
+      if (Number.isFinite(amount) && amount <= MAX_AMOUNT && price > 0) {
         blockCount = Math.max(1, Math.round(amount / price))
         warnings.push(`Bricks worked out as ${blockCount} from the amount (at $${price} each)`)
       } else {
@@ -135,11 +155,14 @@ export function buildDocs(rows, { projectId, price, batch }) {
       }
     } else if (!Number.isInteger(blockCount) || blockCount < 1 || blockCount > 10000) {
       errors.push('Bricks must be a whole number of 1 or more')
+    } else if (Number.isFinite(amount) && price > 0 && Math.abs(amount - blockCount * price) > 0.005) {
+      warnings.push(`Amount $${amount} does not match ${blockCount} × $${price} — please check`)
     }
 
     const dt = parseDate(get('date'))
     let processedAt = dt.value
     if (dt.error) errors.push(dt.error)
+    else if (processedAt && Date.parse(processedAt) > Date.now() + 36 * 3600 * 1000) errors.push('Date is in the future')
     else if (!processedAt) {
       processedAt = new Date().toISOString()
       warnings.push('No date given — today’s date will be used')
@@ -147,15 +170,24 @@ export function buildDocs(rows, { projectId, price, batch }) {
 
     const anonymous = asBool(get('anonymous'), false)
     const wallApproved = asBool(get('showOnWall'), true)
-    const nameOnWall = String(get('engravingName') ?? '').trim()
+    const nameOnWall = cleanText(get('engravingName'))
+    if (nameOnWall.length > LIMITS.engravingName) errors.push(`Name on Wall is longer than ${LIMITS.engravingName} characters`)
+    else if (/[<>]/.test(nameOnWall)) errors.push('Name on Wall contains the characters < or >, which are not allowed')
     const engravingName = anonymous ? 'Anonymous' : (nameOnWall || donorName)
-    const reference = String(get('reference') ?? '').trim()
+    const reference = cleanText(get('reference'))
+    if (reference.length > LIMITS.reference) errors.push(`Reference is longer than ${LIMITS.reference} characters`)
+    const email = cleanText(get('email'))
+    if (email && (email.length > LIMITS.email || !EMAIL_RE.test(email))) errors.push('Email address is not valid')
+    const phone = cleanText(get('phone'))
+    if (phone && !PHONE_RE.test(phone)) errors.push('Phone number is not valid (digits, spaces, + ( ) - . only)')
+    const notes = cleanText(get('notes'))
+    if (notes.length > LIMITS.notes) errors.push(`Notes are longer than ${LIMITS.notes} characters`)
 
     if (errors.length) { out.push({ line, errors, warnings }); return }
 
     const pid = String(projectId).replace(/^drafts\./, '').replace(/[^A-Za-z0-9]/g, '')
     let key
-    if (reference) key = `ref|${reference.toLowerCase()}`
+    if (reference) key = `ref|${reference.toLowerCase()}|${donorName.toLowerCase()}`
     else {
       const base = `${processedAt.slice(0, 10)}|${donorName.toLowerCase()}|${amount}|${blockCount}`
       const n = (seen.get(base) || 0) + 1
@@ -177,11 +209,33 @@ export function buildDocs(rows, { projectId, price, batch }) {
       source: 'import',
       importBatch: batch,
     }
-    const email = String(get('email') ?? '').trim(); if (email) doc.email = email
-    const phone = String(get('phone') ?? '').trim(); if (phone) doc.phone = phone
-    const notes = String(get('notes') ?? '').trim(); if (notes) doc.notes = notes
+    if (email) doc.email = email
+    if (phone) doc.phone = phone
+    if (notes) doc.notes = notes
     if (reference) doc.reference = reference
     out.push({ line, doc, errors, warnings })
   })
+
+  // The same gift twice in one file (same id) would count twice: keep the first only.
+  const ids = new Map()
+  for (const r of out) {
+    if (!r.doc) continue
+    if (ids.has(r.doc._id)) {
+      r.errors.push(`Same gift as row ${ids.get(r.doc._id)} (same Reference and donor) — left out so it is not counted twice`)
+      r.doc = undefined
+    } else ids.set(r.doc._id, r.line)
+  }
+  // One Reference used by different donors is usually a spreadsheet mistake.
+  const refs = new Map()
+  for (const r of out) {
+    if (!r.doc?.reference) continue
+    const k = r.doc.reference.toLowerCase()
+    if (!refs.has(k)) refs.set(k, [])
+    refs.get(k).push(r)
+  }
+  for (const list of refs.values()) {
+    const names = new Set(list.map((r) => r.doc.donorName.toLowerCase()))
+    if (names.size > 1) list.forEach((r) => r.warnings.push(`Reference ${r.doc.reference} is used for ${names.size} different donors — check it`))
+  }
   return { rows: out, missing: [] }
 }

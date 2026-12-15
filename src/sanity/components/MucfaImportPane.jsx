@@ -5,7 +5,7 @@ import { useClient } from 'sanity'
 import { Box, Button, Card, Flex, Stack, Text, Heading } from '@sanity/ui'
 import Papa from 'papaparse'
 import { readSheet } from 'read-excel-file/browser'
-import { buildDocs, TEMPLATE_CSV } from '../lib/mucfaImport'
+import { buildDocs, TEMPLATE_CSV, MAX_FILE_BYTES, MAX_ROWS } from '../lib/mucfaImport'
 
 const ACCEPT = '.csv,.xlsx'
 
@@ -54,10 +54,12 @@ export default function MucfaImportPane({ options }) {
     setResult(null); setError(''); setParsed(null)
     if (!file) return
     setFileName(file.name)
+    if (file.size > MAX_FILE_BYTES) { setError('That file is too large (limit 5 MB). Please split it into smaller files.'); return }
     try {
       const rows = await readRows(file)
       const batch = `import-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}`
       const built = buildDocs(rows, { projectId, price, batch })
+      if (built.tooMany) { setError(`That file has more than ${MAX_ROWS} rows. Please split it into smaller files.`); return }
       if (built.missing.length) {
         setError('The first row must be a heading row with at least a "Donor Name" column and an "Amount" column. Download the template to see the layout.')
         return
