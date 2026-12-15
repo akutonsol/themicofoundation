@@ -7,11 +7,7 @@ import { client, urlFor, queries } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-const staticHeroImages = [
-  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2200&q=80",
-  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=80",
-  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=2200&q=80",
-];
+const staticHeroImages = [];
 
 const staticCards = [
   { title: "Equipment", description: "Help upgrade our learning environment by contributing devices, software, or digital tools.", icon: "clipboard" },
@@ -67,7 +63,7 @@ export default function WorkWithUsHero() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveImage((prev) => (prev + 1) % heroImages.length);
+      setActiveImage((prev) => (prev + 1) % (heroImages.length || 1));
     }, 4500);
     return () => clearInterval(timer);
   }, [heroImages.length]);
@@ -76,7 +72,7 @@ export default function WorkWithUsHero() {
     <section className="relative min-h-[900px] overflow-hidden bg-black">
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="sync">
-          <motion.img
+          {heroImages[activeImage] && <motion.img
             key={activeImage}
             src={heroImages[activeImage]}
             alt=""
@@ -85,7 +81,7 @@ export default function WorkWithUsHero() {
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: "easeInOut" }}
             className="absolute inset-0 h-full w-full object-cover"
-          />
+          />}
         </AnimatePresence>
         <div className="absolute inset-0 bg-black/45" />
       </div>

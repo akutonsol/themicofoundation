@@ -18,7 +18,7 @@ const staticProjects = [
   {
     slug: "buxton-college", status: "active", label: "Active Project",
     title: "Buxton College", location: "Jamaica, Buxton",
-    mediaUrl: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=2200&q=80",
+    mediaUrl: "",
     progress: 65, raised: "US$14M", goal: "US$20M", raisedRaw: 14000000, goalRaw: 20000000,
     description: ["The Buxton College Project is a cornerstone initiative by the Mico Foundation, dedicated to preserving and restoring one of Jamaica's most iconic historical landmarks.", "This project aims to fully restore the Buxton Building's structure, renew its learning facilities, and repurpose the space into a vibrant, modern center for academic development.", "With the support of donors, alumni, and community partners, we are working to ensure that Buxton College continues to inspire and serve students and educators for decades to come."],
     donationItems: ["Deteriorating Roof & Ceiling", "Decaying Columns", "Rotten Doors & Windows", "Aged & Peeling Paint", "Modernize and Beautify the Building"],

@@ -25,7 +25,7 @@ const staticMessages = [
     slug: "karl-james-message",
     role: "Trustee",
     name: "Dr. R. Karl James CD.",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=80",
+    image: "",
     intro: "The work of The Mico Foundation is deeply connected to educational stewardship, legacy, and service.",
     body: [
       "Our responsibility is to protect the mission entrusted to us while supporting the continued development of one of the Caribbean's most important educational institutions.",

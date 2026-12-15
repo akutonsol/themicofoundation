@@ -18,7 +18,7 @@ const staticAnnouncements = [
     date: "24 May 2025",
     excerpt: "The MICO Foundation is pleased to announce the opening of applications for its 2025 Annual Scholarship Programme.",
     content: `The MICO Foundation is pleased to announce the opening of applications for its 2025 Annual Scholarship Programme. This initiative supports outstanding Jamaican students pursuing careers in education, community development, and the social sciences.\n\nEligible applicants must be Jamaican nationals currently enrolled in or accepted to an accredited tertiary institution. Preference will be given to students demonstrating strong academic achievement, community involvement, and financial need.\n\nApplications are open from June 1st through August 31st, 2025. Successful recipients will be notified by October 2025 and will receive support for the 2025–2026 academic year.\n\nFor full eligibility criteria and application instructions, contact the MICO Foundation office or visit our official website.`,
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80",
+    image: "",
   },
 ];
 

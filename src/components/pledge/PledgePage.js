@@ -22,7 +22,7 @@ const staticProject = {
   title: "Buxton College Restoration",
   status: "Active Project",
   location: "Jamaica, Buxton",
-  mediaUrl: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=2200&q=80",
+  mediaUrl: "",
   description: "Support the restoration of Buxton College, a historic landmark dedicated to education, heritage, and community impact. Your pledge helps preserve this important space for future generations.",
 };
 
@@ -180,7 +180,7 @@ export default function PledgePage() {
                 </div>
               )}
               <div style={{ marginTop: 34, height: 420, borderRadius: 28, overflow: "hidden", background: "#040617" }}>
-                <img src={project.mediaUrl} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                {project.mediaUrl ? <img src={project.mediaUrl} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : null}
               </div>
             </>
           </motion.div>

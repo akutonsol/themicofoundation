@@ -6,10 +6,10 @@ import { client, urlFor, queries } from "@/sanity/lib/sanity";
 import TeamProfileModal from "@/components/team/TeamProfileModal";
 
 const staticStaffMembers = [
-  { id: 1, role: "Secretary Manager", name: "Mr. Burchell Duhaney J.P.", department: "Operations & Administration", email: "", tenure: "7 years", bio: "Burchell Duhaney leads the Foundation's day-to-day administration and strategic operations.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80" },
-  { id: 2, role: "Program Coordinator", name: "Ms. Alicia Brown", department: "Programs", email: "", tenure: "4 years", bio: "Alicia supports program design and implementation across education and community initiatives.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80" },
-  { id: 3, role: "Communications Officer", name: "Mr. David Clarke", department: "Communications", email: "", tenure: "3 years", bio: "David leads communications strategy and digital storytelling for the Foundation.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80" },
-  { id: 4, role: "Administrative Officer", name: "Ms. Tanesha Williams", department: "Administration", email: "", tenure: "5 years", bio: "Tanesha oversees administrative workflows and internal coordination.", image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1200&q=80" },
+  { id: 1, role: "Secretary Manager", name: "Mr. Burchell Duhaney J.P.", department: "Operations & Administration", email: "", tenure: "7 years", bio: "Burchell Duhaney leads the Foundation's day-to-day administration and strategic operations.", image: "" },
+  { id: 2, role: "Program Coordinator", name: "Ms. Alicia Brown", department: "Programs", email: "", tenure: "4 years", bio: "Alicia supports program design and implementation across education and community initiatives.", image: "" },
+  { id: 3, role: "Communications Officer", name: "Mr. David Clarke", department: "Communications", email: "", tenure: "3 years", bio: "David leads communications strategy and digital storytelling for the Foundation.", image: "" },
+  { id: 4, role: "Administrative Officer", name: "Ms. Tanesha Williams", department: "Administration", email: "", tenure: "5 years", bio: "Tanesha oversees administrative workflows and internal coordination.", image: "" },
 ];
 
 function Sparkle() {
@@ -35,7 +35,7 @@ function StaffCard({ member, onOpen }) {
       <div className="relative overflow-hidden rounded-[20px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] shadow-[var(--shadow-2)] transition-shadow duration-300 group-hover:shadow-[var(--shadow-4)]">
         <div className="pointer-events-none absolute right-3 top-3 opacity-20"><Sparkle /></div>
         <div className="aspect-[0.84/1] overflow-hidden">
-          <img src={member.image} alt={member.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: "50% 18%" }} />
+          {member.image ? <img src={member.image} alt={member.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: "50% 18%" }} /> : <div className="flex h-full w-full items-center justify-center bg-[#0b0d1a] text-[56px] font-semibold text-white/70">{(member.name||"").replace(/^(Dr|Mr|Ms|Mrs|Hon)\.?\s+/i,"").trim().charAt(0)}</div>}
         </div>
       </div>
       <div className="mt-3">

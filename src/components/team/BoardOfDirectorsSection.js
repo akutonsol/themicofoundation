@@ -6,9 +6,9 @@ import { client, urlFor, queries } from "@/sanity/lib/sanity";
 import TeamProfileModal from "@/components/team/TeamProfileModal";
 
 const staticBoardMembers = [
-  { id: 1, role: "Emeritus Director", name: "Errol Lawrence Miller OJ, CD", department: "Board of Directors", tenure: "9 years", bio: "Errol Lawrence Miller provides long-standing leadership and governance support to the Foundation.", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80" },
-  { id: 2, role: "Secretary Manager", name: "Dr. Sylvester Tulloch, CD.", department: "Board of Directors", tenure: "6 years", bio: "Dr. Sylvester Tulloch contributes to the Foundation's leadership through strategic oversight.", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80" },
-  { id: 3, role: "Trustee", name: "Dr. R. Karl James CD.", department: "Board of Directors", tenure: "5 years", bio: "Dr. R. Karl James supports the Foundation through board leadership and mission alignment.", image: "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1200&q=80" },
+  { id: 1, role: "Emeritus Director", name: "Errol Lawrence Miller OJ, CD", department: "Board of Directors", tenure: "9 years", bio: "Errol Lawrence Miller provides long-standing leadership and governance support to the Foundation.", image: "" },
+  { id: 2, role: "Secretary Manager", name: "Dr. Sylvester Tulloch, CD.", department: "Board of Directors", tenure: "6 years", bio: "Dr. Sylvester Tulloch contributes to the Foundation's leadership through strategic oversight.", image: "" },
+  { id: 3, role: "Trustee", name: "Dr. R. Karl James CD.", department: "Board of Directors", tenure: "5 years", bio: "Dr. R. Karl James supports the Foundation through board leadership and mission alignment.", image: "" },
 ];
 
 function Sparkle() {
@@ -34,7 +34,7 @@ function BoardCard({ member, onOpen }) {
       <div className="relative overflow-hidden rounded-[20px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] shadow-[var(--shadow-2)] transition-shadow duration-300 group-hover:shadow-[var(--shadow-4)]">
         <div className="pointer-events-none absolute right-3 top-3 opacity-20"><Sparkle /></div>
         <div className="aspect-[0.84/1] overflow-hidden">
-          <img src={member.image} alt={member.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: "50% 18%" }} />
+          {member.image ? <img src={member.image} alt={member.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: "50% 18%" }} /> : <div className="flex h-full w-full items-center justify-center bg-[#0b0d1a] text-[56px] font-semibold text-white/70">{(member.name||"").replace(/^(Dr|Mr|Ms|Mrs|Hon)\.?\s+/i,"").trim().charAt(0)}</div>}
         </div>
       </div>
       <div className="mt-3">
@@ -74,7 +74,7 @@ export default function BoardOfDirectorsSection() {
             tenure: m.tenure || '',
             bio: m.bio || '',
             email: m.email || '',
-            image: m.photo ? urlFor(m.photo).width(800).url() : staticBoardMembers[0].image,
+            image: m.photo ? urlFor(m.photo).width(800).url() : "",
           })));
           console.log('✅ Loaded board members from CMS:', data.length);
         } else {

@@ -28,7 +28,7 @@ const staticEvents = [
     contactName: "Mico Foundation Events Team",
     email: "events@micofoundation.org",
     phone: "+1 (876) 000-0000",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80",
+    image: "",
     description: "Join us for an inspiring day of talks, workshops, and networking focused on the future of education in the Caribbean.",
     details: [
       "Keynote presentations from education and community leaders.",
@@ -150,7 +150,7 @@ export default function UpcomingEventDetails({ slug }) {
         </motion.h1>
 
         <div className="mt-10 overflow-hidden rounded-[28px]">
-          <img src={event.image} alt={event.title} className="h-[320px] w-full object-cover sm:h-[460px] lg:h-[620px]" />
+          {event.image ? <img src={event.image} alt={event.title} className="h-[320px] w-full object-cover sm:h-[460px] lg:h-[620px]" /> : null}
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

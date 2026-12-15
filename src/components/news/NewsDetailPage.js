@@ -17,7 +17,7 @@ const staticNewsItems = [
     content: `The Lady Mico Charity, now the Lady Mico Trust, made a significant historical change in 1984 when it invited to the membership of its 300 year old Charity a Jamaican citizen and Principal of its only surviving Caribbean education institution, Professor, the Honourable Errol Lawrence Miller.\n\nThis appointment made by the then chairman Mr. Henry Buxton was unprecedented as no member other than the descendants of Sir Thomas Fowell Buxton, the first chair of the Charity or persons external to the United Kingdom, were made trustees of the Lady Mico Charity.`,
     date: "04 July 2025",
     location: "Jamaica, Kingston",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=80",
+    image: "",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function NewsDetailPage({ slug }) {
           transition={{ duration: 0.55 }}
           className="mt-14 overflow-hidden rounded-[32px] shadow-[var(--shadow-3)]"
         >
-          <img src={article.image} alt={article.title} className="h-[320px] w-full object-cover sm:h-[520px] lg:h-[720px]" />
+          {article.image ? <img src={article.image} alt={article.title} className="h-[320px] w-full object-cover sm:h-[520px] lg:h-[720px]" /> : null}
         </motion.div>
 
         {/* Body */}
