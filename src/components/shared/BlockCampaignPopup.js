@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
+import CoverDialog from './CoverPopup'
 import { CAMPAIGN_SEEN_KEY, campaignPopupOpensOn, campaignPopupSeen, getCampaignPopup } from '@/lib/campaignPopup'
 
 const inter = { fontFamily: "'Manrope', sans-serif" }
@@ -140,7 +141,8 @@ export default function BlockCampaignPopup() {
       )}
     </AnimatePresence>
     <AnimatePresence>
-      {open && data && (
+      {open && data && data.coverUrl && <CoverDialog key="campaign-backdrop" data={data} href={href} close={close} />}
+      {open && data && !data.coverUrl && (
         <motion.div
           key="campaign-backdrop"
           data-overlay="true"

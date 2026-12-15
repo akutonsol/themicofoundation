@@ -11,7 +11,9 @@ const NO_AUTO_OPEN = ['/campaign', '/donate']
 const PROJECT = `{ title, "slug": slug.current, "live": approved == true && blockCampaign.enabled == true, "price": blockCampaign.pricePerBlock }`
 
 const QUERY = `*[_id == "blockCampaignPopup"][0]{
-  enabled, eyebrow, heading, message, buttonText,
+  enabled, eyebrow, heading, message, buttonText, dismissText, videoX, videoY, videoSize,
+  "coverUrl": coverImage.asset->url,
+  "coverRatio": coverImage.asset->metadata.dimensions.aspectRatio,
   "videoUrl": video.asset->url,
   "posterUrl": poster.asset->url,
   "project": coalesce(
