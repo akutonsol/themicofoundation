@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import DonateButton from '@/components/ui/DonateButton'
 import { client, queries } from '@/sanity/lib/sanity'
 
-const imgArrow       = "https://www.figma.com/api/mcp/asset/fc8bbfd2-b326-4762-829b-7eaf0bb62093"
 const foundationLogo = "/images/home/the_mico_foundation.png"
 
 const DEFAULT_MISSION = "We manage and grow Mico Foundation's assets and infrastructure to support the university's needs, benefit students and staff, and preserve the legacy of the Lady Mico Trust."
@@ -291,7 +290,7 @@ export default function Mission() {
             <a href="/about" style={{ ...inter, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', backgroundColor: '#FFD900', color: '#040617', fontSize: '14px', fontWeight: 600, height: '46px', borderRadius: '14px', textDecoration: 'none', width: '100%' }}>
               Read Our Story
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '24px', height: '24px', flexShrink: 0 }}>
-                <img src={imgArrow} alt="" style={{ width: '14px', height: '14px' }} />
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
             </a>
             <a href="/endowments" style={{ ...inter, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF7CC', color: '#040617', fontSize: '14px', fontWeight: 600, height: '46px', borderRadius: '14px', textDecoration: 'none', width: '100%' }}>
