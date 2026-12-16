@@ -3,7 +3,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DonationForm from "@/components/shared/DonationForm";
 import CampaignHero from "@/components/campaign/CampaignHero";
-import Brick, { BrickStyles } from "@/components/campaign/Brick";
 import LiveFeedPanel from "@/components/live/LiveFeedPanel";
 import { getCampaignPageData } from "@/lib/blockCampaign";
 import { urlFor } from "@/sanity/lib/sanity";
@@ -62,38 +61,32 @@ export default async function CampaignPage({ params }) {
 
       {/* What the blocks represent */}
       <section style={{ padding: "88px clamp(24px, 8vw, 165px) 24px" }}>
-        <div className="camp-story" style={{ maxWidth: "1590px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: "64px", alignItems: "center" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px", padding: "14px", background: "linear-gradient(180deg,#D8CDBC 0%,#C9BCA8 100%)", borderRadius: "20px", boxShadow: "inset 0 2px 10px rgba(60,40,20,0.25)" }}>
-            <BrickStyles />
-            {["Your Name", "", "", "", "Your Name", "", "", "", "Your Name"].map((n, i) => (
-              <div key={i} style={{ aspectRatio: "2.6" }}>
-                <Brick name={n} seed={i} variant={n ? "engraved" : "filler"} fontSize={16} />
-              </div>
-            ))}
-          </div>
+        <div className="camp-story" style={{ maxWidth: "1590px", margin: "0 auto", display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: "72px", alignItems: "center" }}>
+          {/* Left: title and description */}
           <div>
             <p style={{ ...inter, fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A6D1F", margin: "0 0 14px" }}>What your block represents</p>
             <h2 style={{ ...inter, fontSize: "clamp(34px, 3.6vw, 52px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.02, color: "#040617", margin: "0 0 22px" }}>
               A real building, rebuilt by real people<span style={{ color: "#FFD900" }}>.</span>
             </h2>
             {storyParas.map((p, i) => (
-              <p key={i} style={{ ...inter, fontSize: "18px", lineHeight: 1.7, color: "#4B4D5C", margin: "0 0 16px" }}>{p}</p>
+              <p key={i} style={{ ...inter, fontSize: "18px", lineHeight: 1.7, color: "#4B4D5C", margin: i === storyParas.length - 1 ? 0 : "0 0 16px" }}>{p}</p>
             ))}
-            <ol style={{ ...inter, listStyle: "none", padding: 0, margin: "26px 0 0", display: "grid", gap: "12px" }}>
-              {[
-                `Choose how many blocks to give — $${settings.price.toLocaleString()} each.`,
-                "Enter your details and complete your secure card donation.",
-                settings.autoApprove
-                  ? "Tick to have your full name engraved on your bricks — otherwise they show as Anonymous."
-                  : "Tick to have your full name engraved on your bricks once approved — otherwise they show as Anonymous.",
-              ].map((t, i) => (
-                <li key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", fontSize: "17px", color: "#040617", lineHeight: 1.5 }}>
-                  <span style={{ flexShrink: 0, width: "30px", height: "30px", borderRadius: "50%", background: "#040617", color: "#FFD900", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 700 }}>{i + 1}</span>
-                  {t}
-                </li>
-              ))}
-            </ol>
           </div>
+          {/* Right: how to give */}
+          <ol style={{ ...inter, listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "22px" }}>
+            {[
+              `Choose how many blocks to give — $${settings.price.toLocaleString()} each.`,
+              "Enter your details and complete your secure card donation.",
+              settings.autoApprove
+                ? "Tick to have your full name engraved on your bricks — otherwise they show as Anonymous."
+                : "Tick to have your full name engraved on your bricks once approved — otherwise they show as Anonymous.",
+            ].map((t, i) => (
+              <li key={i} style={{ display: "flex", gap: "16px", alignItems: "flex-start", fontSize: "18px", color: "#040617", lineHeight: 1.55 }}>
+                <span style={{ flexShrink: 0, width: "34px", height: "34px", borderRadius: "50%", background: "#040617", color: "#FFD900", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: 700 }}>{i + 1}</span>
+                <span style={{ paddingTop: "3px" }}>{t}</span>
+              </li>
+            ))}
+          </ol>
         </div>
         <style>{`@media (max-width: 1024px) { .camp-story { grid-template-columns: 1fr !important; gap: 40px !important; } }`}</style>
       </section>
