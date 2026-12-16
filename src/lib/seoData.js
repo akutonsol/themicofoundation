@@ -3,7 +3,9 @@ import { client, urlFor } from '@/sanity/lib/sanity'
 
 // Small server-side lookups used for page titles, share previews and structured data.
 // Wrapped in cache() so a page and its metadata share one request.
-const safe = promise => promise.catch(() => null)
+// On a fetch error this gives undefined, so pages can tell "CMS unreachable" (undefined)
+// apart from "no such item" (null) and only answer 404 for the second.
+const safe = promise => promise.catch(() => undefined)
 const cropped = src => (src ? urlFor(src).width(1200).height(630).fit('crop').url() : null)
 const cropUrl = url => (url ? `${url}?w=1200&h=630&fit=crop&auto=format` : null)
 

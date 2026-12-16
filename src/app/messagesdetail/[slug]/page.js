@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MessageDetail from "@/components/messages/MessageDetail";
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { slug } = await params;
+  if ((await getMessage(slug)) === null) notFound();
   return (
     <>
       <Navbar />

@@ -16,7 +16,9 @@ export async function blockBots({ strict = false } = {}) {
   } catch (err) {
     console.error('[blockBots] check failed:', err.message)
     // strict (card payments): if we cannot tell, do not let the request through.
-    if (strict) {
+    // Only on Vercel, where BotID can work; elsewhere (local `next start`, CI) the
+    // check always fails, and that must not block every donation.
+    if (strict && process.env.VERCEL) {
       return NextResponse.json(
         { error: 'We could not verify this request. Please refresh the page and try again.' },
         { status: 403 },

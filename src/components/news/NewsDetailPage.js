@@ -53,7 +53,6 @@ export default function NewsDetailPage({ slug }) {
           console.log('✅ Loaded article from CMS:', articleData.title);
         } else {
           setArticle(null);
-          console.log('ℹ️ Using static article data');
         }
 
         if (articlesData && articlesData.length > 0) {

@@ -10,7 +10,7 @@ import { createClient } from '@sanity/client'
 
 const TYPES = [
   'donation', 'contactSubmission', 'pledgeSubmission', 'endowmentSubmission',
-  'sponsorshipSubmission', 'communitySignup', 'newsletterSubscriber',
+  'sponsorshipSubmission', 'communitySignup', 'newsletterSubscriber', 'mucfaDonation',
 ]
 const apply = process.argv.includes('--apply')
 const unquote = v => (v || '').replace(/^["']|["']$/g, '')

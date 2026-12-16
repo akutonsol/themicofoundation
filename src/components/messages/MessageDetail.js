@@ -28,9 +28,11 @@ export default function MessageDetail({ slug }) {
             archived: !!messageData.archived,
             role:  messageData.role,
             name:  messageData.name,
-            image: urlFor(messageData.photo).width(900).url(),
+            image: messageData.photo?.asset ? urlFor(messageData.photo).width(900).url() : null,
             // Different photo for the Read Full Message panel (falls back to profile photo)
-            panelImage: urlFor(messageData.fullMessagePhoto || messageData.photo).width(900).url(),
+            panelImage: (messageData.fullMessagePhoto?.asset || messageData.photo?.asset)
+              ? urlFor(messageData.fullMessagePhoto?.asset ? messageData.fullMessagePhoto : messageData.photo).width(900).url()
+              : null,
             intro: messageData.quote,
             body:  messageData.fullMessage
               ? messageData.fullMessage.split("\n\n").filter(Boolean)

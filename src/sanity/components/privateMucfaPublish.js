@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useClient, useValidationStatus } from 'sanity'
+import { useToast } from '@sanity/ui'
 
 // Mucfa gifts hold donor emails and phone numbers, so they must never be publicly
 // readable. Sanity only keeps a document private if its id contains a "." (the site
@@ -11,7 +12,8 @@ export function privateMucfaPublish(originalPublishAction) {
     const original = originalPublishAction(props)
     const client = useClient({ apiVersion: '2024-01-01' })
     const [busy, setBusy] = useState(false)
-    const { validation } = useValidationStatus(props.id, props.type)
+    const { validation, isValidating } = useValidationStatus(props.id, props.type)
+    const toast = useToast()
 
     if (props.id.startsWith('private.')) return original
 
@@ -19,7 +21,7 @@ export function privateMucfaPublish(originalPublishAction) {
     return {
       ...original,
       label: busy ? 'Saving…' : 'Publish',
-      disabled: !props.draft || busy || hasErrors,
+      disabled: Boolean(original?.disabled) || !props.draft || busy || isValidating || hasErrors,
       title: hasErrors ? 'Fix the highlighted fields first' : undefined,
       onHandle: async () => {
         setBusy(true)
@@ -28,6 +30,9 @@ export function privateMucfaPublish(originalPublishAction) {
           const tx = client.transaction().create({ ...rest, _id: `private.mucfa-${crypto.randomUUID()}` }).delete(props.draft._id)
           if (props.published) tx.delete(props.published._id)
           await tx.commit()
+        } catch (err) {
+          // The draft is left untouched, so nothing is lost.
+          toast.push({ status: 'error', title: 'The gift was not saved', description: err?.message || 'Please try again.' })
         } finally {
           setBusy(false)
           props.onComplete()

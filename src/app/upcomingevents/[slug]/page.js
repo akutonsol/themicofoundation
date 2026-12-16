@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import UpcomingEventDetails from "@/components/news/UpcomingEventDetails";
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params;
   const e = await getUpcomingEvent(slug);
+  if (e === null) notFound();
   return (
     <>
       {e && <JsonLd data={{

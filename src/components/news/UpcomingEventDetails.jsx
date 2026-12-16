@@ -67,7 +67,6 @@ export default function UpcomingEventDetails({ slug }) {
           console.log('✅ Loaded event from CMS:', eventData.title);
         } else {
           setEvent(null);
-          console.log('ℹ️ Using static event data');
         }
 
         if (eventsData && eventsData.length > 0) {

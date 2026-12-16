@@ -1,6 +1,8 @@
 // Neutral stand-in shown when a person has no photo yet: their initials on a dark panel.
 // Never a stock photo or somebody else's picture.
-export default function PortraitPlaceholder({ name = "", className = "", style = {} }) {
+export default function PortraitPlaceholder({ name, className = "", style = {} }) {
+  // The CMS sends a missing name as null, so never assume a string.
+  name = String(name ?? "")
   const initials = name
     .replace(/\b(Dr|Mr|Mrs|Ms|Prof|Professor|Colonel|Major|Hon)\b\.?/gi, "")
     .split(/\s+/)

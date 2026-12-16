@@ -65,7 +65,6 @@ export default function AnnouncementDetailPage({ slug }) {
           console.log("✅ Loaded announcement from CMS:", announcementData.title);
         } else {
           setAnnouncement(null);
-          console.log("ℹ️ Using static announcement data");
         }
 
         if (allData && allData.length > 0) {
