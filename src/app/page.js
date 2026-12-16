@@ -5,7 +5,6 @@ import TrustedBy from '@/components/home/TrustedBy'
 import FoundationStory from '@/components/home/FoundationStory'
 import CoreValues from '@/components/home/CoreValues'
 import Projects from '@/components/home/Projects'
-import MarqueeLines from '@/components/home/MarqueeLines'
     import Messages from "@/components/messages/Messages";
 import PeopleImpact from '@/components/home/PeopleImpact'
 import NewsEvents from '@/components/home/NewsEvents'
@@ -30,7 +29,6 @@ export default function Home() {
         <CoreValues />
         <Projects />
         {/*   <Messages />  */}
-        <div className="no-gap"><MarqueeLines /></div>
         <WaysToDonate />
         {/*    <DonationForm showTitle={false} compact={true} /> */}
         {/*   <DonationForm />  */}
