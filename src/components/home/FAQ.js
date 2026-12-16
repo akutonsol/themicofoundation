@@ -65,10 +65,10 @@ export default function FAQ() {
       >
         {/* Header */}
         <div className="flex flex-col gap-4 items-center text-center">
-          <h2 style={{ ...inter }} className="text-[32px] md:text-[75px] font-semibold text-[#040617] tracking-[-0.75px] leading-[40px] md:leading-[85px] m-0">
+          <h2 style={{ ...inter }} className="text-[32px] md:text-[52px] font-semibold text-[#040617] tracking-[-0.6px] leading-[40px] md:leading-[58px] m-0">
             Frequently Asked Questions
           </h2>
-          <p style={{ ...inter }} className="text-base md:text-[24px] text-[#6F7181] tracking-[0.24px] leading-relaxed md:leading-[38px] m-0">
+          <p style={{ ...inter }} className="text-base md:text-[19px] text-[#6F7181] tracking-[0.2px] leading-relaxed md:leading-[30px] m-0">
             Have another question? Email us at{' '}
             <a href={`mailto:${siteEmail}`} className="text-[#040617] underline">{siteEmail}</a>
           </p>
@@ -79,7 +79,7 @@ export default function FAQ() {
           {faqs.map((faq) => (
             <div key={faq.id} className="faq-row border-b border-[#E1E1E1]/30 py-6 rounded-lg" onClick={() => toggle(faq.id)}>
               <div className="flex items-center justify-between gap-4">
-                <p style={{ ...inter }} className="text-lg md:text-[32px] font-semibold text-[#040617] tracking-[-0.32px] leading-snug md:leading-[46px] m-0">
+                <p style={{ ...inter }} className="text-lg md:text-[21px] font-semibold text-[#040617] tracking-[-0.2px] leading-snug md:leading-[30px] m-0">
                   {faq.q}
                 </p>
                 <motion.div animate={{ rotate: openId === faq.id ? 45 : 0 }} transition={{ duration: 0.25 }} className="flex-shrink-0 w-[24px] h-[24px] md:w-[30px] md:h-[30px]">
@@ -90,7 +90,7 @@ export default function FAQ() {
               <AnimatePresence initial={false}>
                 {openId === faq.id && (
                   <motion.div key="answer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }} className="overflow-hidden">
-                    <p style={{ ...inter }} className="text-sm md:text-[20px] text-[#6F7181] tracking-[0.2px] leading-relaxed md:leading-[30px] mt-4 pr-6 md:pr-[48px] m-0">
+                    <p style={{ ...inter }} className="text-sm md:text-[18px] text-[#6F7181] tracking-[0.1px] leading-relaxed md:leading-[29px] mt-4 pr-6 md:pr-[48px] m-0">
                       {faq.a}
                     </p>
                   </motion.div>

@@ -48,14 +48,14 @@ export default function Newsletter() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
         .nl-section { padding: 80px 24px; }
-        .nl-title   { font-size: 48px; line-height: 54px; text-align: center; }
+        .nl-title   { font-size: 36px; line-height: 42px; text-align: center; }
         .nl-form    { display: flex; flex-direction: column; gap: 20px; }
         .nl-fields  { display: flex; flex-direction: column; gap: 16px; }
         .nl-btn     { width: 100%; }
 
         @media (min-width: 768px) {
           .nl-section { padding: 80px clamp(24px, 8vw, 165px); }
-          .nl-title   { font-size: 75px; line-height: 85px; }
+          .nl-title   { font-size: clamp(40px, 3.6vw, 52px); line-height: 1.12; }
           .nl-form    { flex-direction: row; align-items: flex-end; gap: 16px; }
           .nl-fields  { flex-direction: row; gap: 16px; flex: 1; }
           .nl-btn     { width: auto; min-width: 160px; flex-shrink: 0; }

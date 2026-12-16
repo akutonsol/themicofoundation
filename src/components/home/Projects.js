@@ -113,7 +113,7 @@ export default function Projects() {
         @media (max-width: 1100px) {
           .proj-inner { flex-direction: column; align-items: flex-start; gap: 40px; }
           .proj-text-col { flex: 1 1 auto !important; width: 100% !important; }
-          .proj-heading { font-size: clamp(36px, 6vw, 64px) !important; line-height: 1.04 !important; }
+          .proj-heading { font-size: clamp(30px, 4.6vw, 44px) !important; line-height: 1.08 !important; }
         }
         @media (max-width: 768px) {
           .proj-desktop { display: none !important; }
@@ -138,7 +138,7 @@ export default function Projects() {
       {/* ── DESKTOP ─────────────────────────────────────────────────────────── */}
       <div className="proj-desktop">
         <div style={{ position:'relative', zIndex:1, maxWidth:'1150px', margin:'0 auto', textAlign:'center', paddingBottom:'clamp(40px,4.5vw,64px)' }}>
-          <p style={{ ...inter, fontSize:'clamp(26px,2.7vw,42px)', fontWeight:600, lineHeight:1.4, letterSpacing:'-0.4px', color:'#FFFDF9', margin:0 }}>
+          <p style={{ ...inter, fontSize:'clamp(20px,1.7vw,26px)', fontWeight:600, lineHeight:1.5, letterSpacing:'-0.4px', color:'#FFFDF9', margin:0 }}>
             Driven by purpose and inspired by service, The Mico Foundation&rsquo;s projects create opportunities and are a catalyst for lasting impact.
           </p>
         </div>
@@ -154,30 +154,30 @@ export default function Projects() {
               {/* Left — text */}
               <div className="proj-text-col" style={{ flex:'0 0 816px', display:'flex', flexDirection:'column', gap:'16px' }}>
                 <div style={{ paddingBottom:'8px' }}>
-                  <p style={{ ...inter, fontSize:'clamp(20px,2.4vw,32px)', fontWeight:600, color:'#6F7181', letterSpacing:'-0.32px', lineHeight:1.4, margin:0, textTransform:'capitalize' }}>{p.label}</p>
-                  <h2 className="proj-heading" style={{ ...inter, fontSize:'clamp(40px,5vw,72px)', fontWeight:800, color:'#FFFFFF', letterSpacing:'-1px', lineHeight:1.02, margin:0, textTransform:'capitalize' }}>{p.title}</h2>
+                  <p style={{ ...inter, fontSize:'clamp(15px,1.2vw,18px)', fontWeight:600, color:'#6F7181', letterSpacing:'-0.32px', lineHeight:1.4, margin:0, textTransform:'capitalize' }}>{p.label}</p>
+                  <h2 className="proj-heading" style={{ ...inter, fontSize:'clamp(34px,3.4vw,48px)', fontWeight:800, color:'#FFFFFF', letterSpacing:'-1px', lineHeight:1.02, margin:0, textTransform:'capitalize' }}>{p.title}</h2>
                 </div>
 
                 {p.type === 'active' ? (
                   <div style={{ borderLeft:'1px solid #E5E6EB', paddingLeft:'16px', maxWidth:'644px' }}>
-                    <p style={{ ...inter, fontSize:'24px', color:'#FFFDF9', letterSpacing:'0.24px', lineHeight:'38px', margin:0 }}>{p.desc}</p>
+                    <p style={{ ...inter, fontSize:'19px', color:'#FFFDF9', letterSpacing:'0.1px', lineHeight:'30px', margin:0 }}>{p.desc}</p>
                   </div>
                 ) : (
                   <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
                     {p.completedItems.map((item, i) => (
                       <div key={i} style={{ display:'flex', alignItems:'center', gap:'8px' }}>
                         <img src={imgCheck} alt="" style={{ width:'24px', height:'24px', flexShrink:0 }} />
-                        <p style={{ ...inter, fontSize:'24px', color:'#FFFFFF', letterSpacing:'0.24px', lineHeight:'38px', margin:0 }}>{item}</p>
+                        <p style={{ ...inter, fontSize:'18px', color:'#FFFFFF', letterSpacing:'0.1px', lineHeight:'28px', margin:0 }}>{item}</p>
                       </div>
                     ))}
                   </div>
                 )}
 
-                <a href={`/projects?project=${p.slug}`} style={{ ...inter, fontSize:'24px', color:p.learnColor, letterSpacing:'0.24px', lineHeight:'38px', textDecoration:'underline' }}>Learn more</a>
+                <a href={`/projects?project=${p.slug}`} style={{ ...inter, fontSize:'18px', color:p.learnColor, letterSpacing:'0.2px', lineHeight:'28px', textDecoration:'underline' }}>Learn more</a>
 
                 <div style={{ marginTop:'32px', position:'relative' }}>
                   <div style={{ height:'46px', position:'relative' }}>
-                    <span style={{ ...inter, fontSize:'32px', color:p.percentColor, letterSpacing:'-0.32px', lineHeight:'46px', position:'absolute', left:`${p.percent}%`, transform:'translateX(-50%)' }}>{p.percent}%</span>
+                    <span style={{ ...inter, fontSize:'24px', color:p.percentColor, letterSpacing:'-0.2px', lineHeight:'34px', position:'absolute', left:`${p.percent}%`, transform:'translateX(-50%)' }}>{p.percent}%</span>
                   </div>
                   <div style={{ display:'flex', gap:'4px' }}>
                     {Array.from({ length:TOTAL_BARS }).map((_,i) => (
@@ -186,9 +186,9 @@ export default function Projects() {
                     ))}
                   </div>
                   <div style={{ display:'flex', justifyContent:'space-between', marginTop:'8px' }}>
-                    <span style={{ ...inter, fontSize:'24px', color:'#E5E6EB', opacity:0.8 }}>$0</span>
-                    <span style={{ ...inter, fontSize:'24px', color:p.percentColor }}>{p.raised}</span>
-                    <span style={{ ...inter, fontSize:'24px', color:'#E5E6EB', opacity:0.8 }}>{p.goal}</span>
+                    <span style={{ ...inter, fontSize:'18px', color:'#E5E6EB', opacity:0.8 }}>$0</span>
+                    <span style={{ ...inter, fontSize:'18px', color:p.percentColor }}>{p.raised}</span>
+                    <span style={{ ...inter, fontSize:'18px', color:'#E5E6EB', opacity:0.8 }}>{p.goal}</span>
                   </div>
                 </div>
 
@@ -209,7 +209,7 @@ export default function Projects() {
                 </div>
                 <div style={{ position:'absolute', bottom:'32px', left:'32px', right:'32px', display:'flex', alignItems:'center', justifyContent:'space-between', zIndex:10 }}>
                   <button onClick={prev} style={{ display:'flex', alignItems:'center', gap:'16px', background:'none', border:'none', cursor:'pointer', opacity:0.6, padding:0, outline:'none' }}>
-                    <span style={{ ...inter, fontSize:'20px', color:'#FFF', whiteSpace:'nowrap' }}>Last Project</span>
+                    <span style={{ ...inter, fontSize:'16px', color:'#FFF', whiteSpace:'nowrap' }}>Last Project</span>
                     <div style={{ width:'44px', height:'44px', border:'2px solid #E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </div>
@@ -223,7 +223,7 @@ export default function Projects() {
                     <div style={{ width:'44px', height:'44px', backgroundColor:'#E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="#040617" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </div>
-                    <span style={{ ...inter, fontSize:'20px', color:'#FFF', whiteSpace:'nowrap' }}>Next Project</span>
+                    <span style={{ ...inter, fontSize:'16px', color:'#FFF', whiteSpace:'nowrap' }}>Next Project</span>
                   </button>
                 </div>
               </div>
@@ -235,7 +235,7 @@ export default function Projects() {
       {/* ── MOBILE ──────────────────────────────────────────────────────────── */}
       <div className="proj-mobile" style={{ flexDirection:'column', gap:'32px', padding:'52px 24px 40px' }}>
 
-        <p style={{ ...inter, position:'relative', zIndex:1, fontSize:'23px', fontWeight:600, lineHeight:1.45, color:'#FFFDF9', textAlign:'center', margin:0 }}>
+        <p style={{ ...inter, position:'relative', zIndex:1, fontSize:'19px', fontWeight:600, lineHeight:1.5, color:'#FFFDF9', textAlign:'center', margin:0 }}>
           Driven by purpose and inspired by service, The Mico Foundation&rsquo;s projects create opportunities and are a catalyst for lasting impact.
         </p>
 
@@ -263,12 +263,12 @@ export default function Projects() {
             {/* Text */}
             <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
               <div style={{ paddingBottom:'8px' }}>
-                <p style={{ ...inter, fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.24px', lineHeight:'34px', margin:0, textTransform:'capitalize', textAlign:'center' }}>{p.label}</p>
-                <h2 style={{ ...inter, fontSize:'42px', fontWeight:700, color:'#FFFFFF', letterSpacing:'-0.9px', lineHeight:'46px', margin:0, textAlign:'center' }}>{p.title}</h2>
+                <p style={{ ...inter, fontSize:'16px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.1px', lineHeight:'24px', margin:0, textTransform:'capitalize', textAlign:'center' }}>{p.label}</p>
+                <h2 style={{ ...inter, fontSize:'32px', fontWeight:700, color:'#FFFFFF', letterSpacing:'-0.6px', lineHeight:'38px', margin:0, textAlign:'center' }}>{p.title}</h2>
               </div>
               {p.type === 'active' ? (
                 <div style={{ borderLeft:'1px solid #E5E6EB', paddingLeft:'8px', marginLeft:'8px' }}>
-                  <p style={{ ...inter, fontSize:'20px', color:'#FFFDF9', letterSpacing:'0.2px', lineHeight:'32px', margin:0 }}>{p.desc}</p>
+                  <p style={{ ...inter, fontSize:'17px', color:'#FFFDF9', letterSpacing:'0.1px', lineHeight:'27px', margin:0 }}>{p.desc}</p>
                 </div>
               ) : (
                 <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
@@ -280,7 +280,7 @@ export default function Projects() {
                   ))}
                 </div>
               )}
-              <a href={`/projects?project=${p.slug}`} style={{ ...inter, fontSize:'20px', color:p.learnColor, letterSpacing:'0.2px', lineHeight:'32px', textDecoration:'underline' }}>Learn more</a>
+              <a href={`/projects?project=${p.slug}`} style={{ ...inter, fontSize:'17px', color:p.learnColor, letterSpacing:'0.2px', lineHeight:'27px', textDecoration:'underline' }}>Learn more</a>
             </div>
 
             {/* Photo */}
@@ -309,7 +309,7 @@ export default function Projects() {
             {/* Progress bar */}
             <div style={{ position:'relative' }}>
               <div style={{ height:'46px', position:'relative', padding:'0 16px' }}>
-                <span style={{ ...inter, fontSize:'28px', color:p.percentColor, letterSpacing:'-0.28px', lineHeight:'46px', position:'absolute', left: p.percent <= 5 ? '16px' : p.percent >= 95 ? 'calc(100% - 16px)' : `${p.percent}%`, transform: p.percent <= 5 ? 'none' : p.percent >= 95 ? 'translateX(-100%)' : 'translateX(-50%)' }}>{p.percent}%</span>
+                <span style={{ ...inter, fontSize:'22px', color:p.percentColor, letterSpacing:'-0.28px', lineHeight:'46px', position:'absolute', left: p.percent <= 5 ? '16px' : p.percent >= 95 ? 'calc(100% - 16px)' : `${p.percent}%`, transform: p.percent <= 5 ? 'none' : p.percent >= 95 ? 'translateX(-100%)' : 'translateX(-50%)' }}>{p.percent}%</span>
               </div>
               <div style={{ display:'flex', gap:'3px' }}>
                 {Array.from({ length:MOBILE_BARS }).map((_,i) => (
@@ -318,9 +318,9 @@ export default function Projects() {
                 ))}
               </div>
               <div style={{ display:'flex', justifyContent:'space-between', marginTop:'4px' }}>
-                <span style={{ ...inter, fontSize:'20px', color:'#E5E6EB', opacity:0.8 }}>$0</span>
-                <span style={{ ...inter, fontSize:'20px', color:p.percentColor }}>{p.raised}</span>
-                <span style={{ ...inter, fontSize:'20px', color:'#E5E6EB', opacity:0.8 }}>{p.goal}</span>
+                <span style={{ ...inter, fontSize:'16px', color:'#E5E6EB', opacity:0.8 }}>$0</span>
+                <span style={{ ...inter, fontSize:'16px', color:p.percentColor }}>{p.raised}</span>
+                <span style={{ ...inter, fontSize:'16px', color:'#E5E6EB', opacity:0.8 }}>{p.goal}</span>
               </div>
             </div>
 

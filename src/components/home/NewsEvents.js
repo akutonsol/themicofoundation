@@ -35,7 +35,7 @@ function Badge({ type, small = false, starSrc }) {
   return (
     <div style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'5px 20px', backgroundColor: isNewsroom ? '#5EDA71' : '#FFD900', position:'relative' }}>
       <img src={src} alt="" style={{ width:'25px', height:'25px', flexShrink:0 }} />
-      <span style={{ ...inter, fontSize:'26px', fontWeight:600, color:'#040617', letterSpacing:'-0.26px', lineHeight:'36px', whiteSpace:'nowrap', textTransform:'capitalize' }}>
+      <span style={{ ...inter, fontSize:'17px', fontWeight:600, color:'#040617', letterSpacing:'-0.1px', lineHeight:'24px', whiteSpace:'nowrap', textTransform:'capitalize' }}>
         {displayType}
       </span>
       <div style={{ position:'absolute', bottom:'-10px', left:'-8px', width:0, height:0, borderLeft:'10px solid transparent', borderRight:'10px solid transparent', borderTop:`10px solid ${isNewsroom ? '#1D7C2B' : '#998200'}` }} />
@@ -112,7 +112,7 @@ export default function NewsEvents() {
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
         .news-desktop { display: block; padding: 60px clamp(24px, 8vw, 165px) 80px; }
         .news-mobile  { display: none; }
-        .news-grid    { display: grid; grid-template-columns: 780px 1fr; gap: 30px; align-items: start; }
+        .news-grid    { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 30px; align-items: start; }
         .article-row  { display: flex; gap: 24px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgba(225,225,225,0.3); cursor: pointer; transition: opacity 0.2s; text-decoration: none; }
         .article-row:hover { opacity: 0.8; }
         @media (max-width: 1200px) { .news-grid { grid-template-columns: 1fr; } }
@@ -128,7 +128,7 @@ export default function NewsEvents() {
         <img src={imgSparkle} alt="" style={{ position:'absolute', top:'713px', left:'-22px', width:'523px', pointerEvents:'none', opacity:0.3, zIndex:0 }} />
 
         <motion.h2 initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6 }}
-          style={{ ...inter, fontSize:'clamp(3rem,6vw,6.25rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'96.93%', textAlign:'center', margin:'0 0 60px', textTransform:'capitalize', position:'relative', zIndex:1 }}>
+          style={{ ...inter, fontSize:'clamp(2.25rem,3.8vw,3.5rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'96.93%', textAlign:'center', margin:'0 0 60px', textTransform:'capitalize', position:'relative', zIndex:1 }}>
           Live News &amp; Events
         </motion.h2>
 
@@ -144,7 +144,7 @@ export default function NewsEvents() {
               </div>
               <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', height:'30px' }}>
-                  <span style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px' }}>{featured.date}</span>
+                  <span style={{ ...inter, fontSize:'16px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'24px' }}>{featured.date}</span>
                   {featured.location && (
                     <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
                       <img src={imgLocation} alt="" style={{ width:'24px', height:'24px' }} />
@@ -153,12 +153,12 @@ export default function NewsEvents() {
                   )}
                 </div>
                 <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
-                  <h3 style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#040617', letterSpacing:'-0.32px', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>
+                  <h3 style={{ ...inter, fontSize:'28px', fontWeight:600, color:'#040617', letterSpacing:'-0.3px', lineHeight:'36px', margin:0, textTransform:'capitalize' }}>
                     {featured.title}
                   </h3>
                   <div style={{ paddingLeft:'8px' }}>
                     <div style={{ borderLeft:'1px solid #E5E6EB', paddingLeft:'16px', height:'90px', overflow:'hidden' }}>
-                      <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>
+                      <p style={{ ...inter, fontSize:'18px', color:'#6F7181', letterSpacing:'0.1px', lineHeight:'28px', margin:0 }}>
                         {featured.desc}
                       </p>
                     </div>
@@ -178,18 +178,18 @@ export default function NewsEvents() {
             style={{ display:'flex', flexDirection:'column', gap:'24px' }}>
             {sideArticles.map(article => (
               <a key={article.id} href={getItemHref(article)} className="article-row">
-                <div style={{ width:'242px', flexShrink:0, borderRadius:'8px', overflow:'hidden', position:'relative', alignSelf:'stretch', boxShadow:'var(--shadow-2)' }}>
+                <div style={{ width:'clamp(140px, 40%, 220px)', flexShrink:0, borderRadius:'8px', overflow:'hidden', position:'relative', alignSelf:'stretch', boxShadow:'var(--shadow-2)' }}>
                   <img src={article.image} alt={article.title} style={{ width:'100%', height:'100%', objectFit:'cover', minHeight:'160px' }} />
                   <div style={{ position:'absolute', bottom:'16px', left:0 }}><Badge type={article.badge} /></div>
                 </div>
                 <div style={{ flex:1, display:'flex', flexDirection:'column', gap:'8px', minWidth:0 }}>
-                  <span style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', whiteSpace:'nowrap' }}>{article.date}</span>
-                  <h3 style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#040617', letterSpacing:'-0.32px', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{article.title}</h3>
-                  <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0, display:'-webkit-box', WebkitLineClamp:3, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{article.desc}</p>
+                  <span style={{ ...inter, fontSize:'15px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'22px', whiteSpace:'nowrap' }}>{article.date}</span>
+                  <h3 style={{ ...inter, fontSize:'22px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'30px', margin:0, textTransform:'capitalize' }}>{article.title}</h3>
+                  <p style={{ ...inter, fontSize:'16px', color:'#6F7181', letterSpacing:'0.1px', lineHeight:'25px', margin:0, display:'-webkit-box', WebkitLineClamp:3, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{article.desc}</p>
                 </div>
               </a>
             ))}
-            <a href="/news" style={{ ...inter, fontSize:'24px', color:'#6F7181', letterSpacing:'0.24px', lineHeight:'38px', textDecoration:'underline', textAlign:'center', display:'block' }}>
+            <a href="/news" style={{ ...inter, fontSize:'18px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'28px', textDecoration:'underline', textAlign:'center', display:'block' }}>
               Show More
             </a>
           </motion.div>
@@ -198,7 +198,7 @@ export default function NewsEvents() {
 
       {/* ── MOBILE ──────────────────────────────────────────────────────────── */}
       <div className="news-mobile" style={{ flexDirection:'column', gap:'18px', alignItems:'center', padding:'48px 24px 60px', position:'relative', zIndex:1 }}>
-        <h2 style={{ ...inter, fontSize:'75px', fontWeight:700, color:'#040617', letterSpacing:'-0.75px', lineHeight:'85px', textAlign:'center', margin:0, width:'100%' }}>
+        <h2 style={{ ...inter, fontSize:'40px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'46px', textAlign:'center', margin:0, width:'100%' }}>
           Live News &amp; Events
         </h2>
 
@@ -215,7 +215,7 @@ export default function NewsEvents() {
               </div>
               <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', height:'30px' }}>
-                  <span style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px' }}>{featured.date}</span>
+                  <span style={{ ...inter, fontSize:'15px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'22px' }}>{featured.date}</span>
                   {featured.location && (
                     <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
                       <img src={imgLocation} alt="" style={{ width:'24px', height:'24px' }} />
@@ -224,12 +224,12 @@ export default function NewsEvents() {
                   )}
                 </div>
                 <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
-                  <h3 style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#040617', letterSpacing:'-0.32px', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>
+                  <h3 style={{ ...inter, fontSize:'24px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'32px', margin:0, textTransform:'capitalize' }}>
                     {featured.title}
                   </h3>
                   <div style={{ paddingLeft:'8px' }}>
                     <div style={{ borderLeft:'1px solid #E5E6EB', paddingLeft:'16px' }}>
-                      <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>
+                      <p style={{ ...inter, fontSize:'17px', color:'#6F7181', letterSpacing:'0.1px', lineHeight:'27px', margin:0 }}>
                         {featured.desc}
                       </p>
                     </div>
@@ -256,13 +256,13 @@ export default function NewsEvents() {
                   </div>
                 </div>
                 <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
-                  <span style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', whiteSpace:'nowrap' }}>{article.date}</span>
-                  <h3 style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#040617', letterSpacing:'-0.32px', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{article.title}</h3>
-                  <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0, overflow:'hidden', display:'-webkit-box', WebkitLineClamp:3, WebkitBoxOrient:'vertical' }}>{article.desc}</p>
+                  <span style={{ ...inter, fontSize:'15px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'22px', whiteSpace:'nowrap' }}>{article.date}</span>
+                  <h3 style={{ ...inter, fontSize:'22px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'30px', margin:0, textTransform:'capitalize' }}>{article.title}</h3>
+                  <p style={{ ...inter, fontSize:'16px', color:'#6F7181', letterSpacing:'0.1px', lineHeight:'25px', margin:0, overflow:'hidden', display:'-webkit-box', WebkitLineClamp:3, WebkitBoxOrient:'vertical' }}>{article.desc}</p>
                 </div>
               </a>
             ))}
-            <a href="/news" style={{ ...inter, fontSize:'24px', color:'#6F7181', letterSpacing:'0.24px', lineHeight:'38px', textDecoration:'underline', textAlign:'center', display:'block' }}>
+            <a href="/news" style={{ ...inter, fontSize:'18px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'28px', textDecoration:'underline', textAlign:'center', display:'block' }}>
               Show More
             </a>
           </div>

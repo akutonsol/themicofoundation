@@ -118,14 +118,14 @@ export default function CommunityImpact() {
         <motion.div
           initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.7 }}
           style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'48px', maxWidth:'1050px' }}>
-          <p style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#040617', letterSpacing:'-0.32px', lineHeight:'46px', textAlign:'center', margin:0 }}>
+          <p style={{ ...inter, fontSize:'24px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'34px', textAlign:'center', margin:0 }}>
             {communityData.headline}
           </p>
-          <p style={{ ...inter, fontSize:'clamp(80px, 10vw, 150px)', fontWeight:400, color:'#040617', letterSpacing:'1.5px', lineHeight:1.221, margin:0, textAlign:'center' }}>
+          <p style={{ ...inter, fontSize:'clamp(64px, 7vw, 112px)', fontWeight:400, color:'#040617', letterSpacing:'1.5px', lineHeight:1.221, margin:0, textAlign:'center' }}>
             {count.toLocaleString()}+
           </p>
           <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'24px', width:'300px' }}>
-            <p style={{ ...inter, fontSize:'24px', fontWeight:400, color:'#040617', letterSpacing:'0.24px', lineHeight:'38px', textAlign:'center', margin:0 }}>
+            <p style={{ ...inter, fontSize:'19px', fontWeight:400, color:'#040617', letterSpacing:'0.1px', lineHeight:'30px', textAlign:'center', margin:0 }}>
               {communityData.counterLabel}
             </p>
             <a href={communityData.buttonLink}
@@ -158,14 +158,14 @@ export default function CommunityImpact() {
 
         <motion.p
           initial={{ opacity:0, scale:0.9 }} whileInView={{ opacity:1, scale:1 }} viewport={{ once:true }} transition={{ duration:0.6, delay:0.1 }}
-          style={{ ...inter, fontSize:'84px', fontWeight:400, color:'#040617', letterSpacing:'-1.68px', lineHeight:1.221, margin:0, textAlign:'center', width:'100%' }}>
+          style={{ ...inter, fontSize:'64px', fontWeight:400, color:'#040617', letterSpacing:'-1.68px', lineHeight:1.221, margin:0, textAlign:'center', width:'100%' }}>
           {count.toLocaleString()}+
         </motion.p>
 
         <motion.div
           initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6, delay:0.2 }}
           style={{ display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', width:'100%' }}>
-          <p style={{ ...inter, fontSize:'24px', fontWeight:400, color:'#040617', letterSpacing:'0.24px', lineHeight:'38px', textAlign:'center', margin:0 }}>
+          <p style={{ ...inter, fontSize:'18px', fontWeight:400, color:'#040617', letterSpacing:'0.1px', lineHeight:'28px', textAlign:'center', margin:0 }}>
             {communityData.counterLabel}
           </p>
           <a href={communityData.buttonLink}

@@ -125,7 +125,7 @@ export default function PeopleImpact() {
             whileInView={{ opacity:1, y:0 }}
             viewport={{ once:true }}
             transition={{ duration:0.6 }}
-            style={{ ...inter, fontSize:'75px', fontWeight:600, color:'#040617', letterSpacing:'-0.75px', lineHeight:'85px', margin:0 }}>
+            style={{ ...inter, fontSize:'clamp(36px,3.6vw,52px)', fontWeight:600, color:'#040617', letterSpacing:'-0.6px', lineHeight:1.12, margin:0 }}>
             The People Behind the Impact
           </motion.h2>
 
@@ -137,7 +137,7 @@ export default function PeopleImpact() {
               exit={{ opacity:0, x: direction > 0 ? -30 : 30 }}
               transition={{ duration:0.4 }}
               style={{ display:'flex', flexDirection:'column', gap:0 }}>
-              <p style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.32px', lineHeight:'46px', margin:0 }}>{person.quote}</p>
+              <p style={{ ...inter, fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.2px', lineHeight:'36px', margin:0 }}>{person.quote}</p>
             </motion.div>
           </AnimatePresence>
 
@@ -145,7 +145,7 @@ export default function PeopleImpact() {
 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', width:'684px' }}>
   {/* Previous button */}
   <button onClick={prev} style={{ display:'flex', alignItems:'center', gap:'16px', background:'none', border:'none', cursor:'pointer', opacity:0.6 }}>
-    <span style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', whiteSpace:'nowrap' }}>Last Quote</span>
+    <span style={{ ...inter, fontSize:'16px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'24px', whiteSpace:'nowrap' }}>Last Quote</span>
     <div style={{ width:'44px', height:'44px', border:'2px solid #6F7181', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
       <img src={imgArrowPrev} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
     </div>
@@ -163,7 +163,7 @@ export default function PeopleImpact() {
     <div style={{ width:'44px', height:'44px', backgroundColor:'#040617', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
       <img src={imgArrowNext} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
     </div>
-    <span style={{ ...inter, fontSize:'20px', color:'#040617', letterSpacing:'0.2px', lineHeight:'30px', whiteSpace:'nowrap' }}>Next Quote</span>
+    <span style={{ ...inter, fontSize:'16px', color:'#040617', letterSpacing:'0.2px', lineHeight:'24px', whiteSpace:'nowrap' }}>Next Quote</span>
   </button>
 </div>
         </div>
@@ -193,9 +193,9 @@ export default function PeopleImpact() {
               exit={{ opacity:0, y:-10 }}
               transition={{ duration:0.4 }}
               style={{ position:'absolute', left:'-89px', bottom:'100px', backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'12px', padding:'12px 32px', display:'flex', flexDirection:'column', alignItems:'center', gap:'8px', zIndex:3, boxShadow:'var(--shadow-2)' }}>
-              <p style={{ ...inter, fontSize:'32px', fontWeight:600, color:'#040617', letterSpacing:'-0.32px', lineHeight:'46px', margin:0, textTransform:'capitalize', whiteSpace:'nowrap' }}>{person.name}</p>
+              <p style={{ ...inter, fontSize:'22px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'30px', margin:0, textTransform:'capitalize', whiteSpace:'nowrap' }}>{person.name}</p>
               <img src={imgLine} alt="" style={{ width:'100%', height:'2px', objectFit:'cover' }} />
-              <p style={{ ...inter, fontSize:'24px', color:'#6F7181', letterSpacing:'0.24px', lineHeight:'38px', margin:0, textAlign:'center', whiteSpace:'nowrap' }}>{person.role}</p>
+              <p style={{ ...inter, fontSize:'17px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'26px', margin:0, textAlign:'center', whiteSpace:'nowrap' }}>{person.role}</p>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -203,7 +203,7 @@ export default function PeopleImpact() {
 
       {/* MOBILE */}
       <div className="impact-mobile" style={{ flexDirection:'column', gap:'48px', alignItems:'center', padding:'16px 24px 60px', position:'relative', zIndex:1 }}>
-        <h2 style={{ ...inter, fontSize:'75px', fontWeight:600, color:'#040617', letterSpacing:'-0.75px', lineHeight:'85px', margin:0, textAlign:'center', width:'100%' }}>
+        <h2 style={{ ...inter, fontSize:'40px', fontWeight:600, color:'#040617', letterSpacing:'-0.5px', lineHeight:'46px', margin:0, textAlign:'center', width:'100%' }}>
           People Behind Impact
         </h2>
 
@@ -232,11 +232,11 @@ export default function PeopleImpact() {
               exit={{ opacity:0, y:-10 }}
               transition={{ duration:0.4 }}
               style={{ position:'absolute', bottom:'60px', left:'50%', transform:'translateX(-50%)', backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'12px', padding:'8px 24px', display:'flex', flexDirection:'column', alignItems:'center', gap:'8px', zIndex:3, whiteSpace:'nowrap', boxShadow:'var(--shadow-2)' }}>
-              <p style={{ ...inter, fontSize:'26px', fontWeight:600, color:'#040617', letterSpacing:'-0.26px', lineHeight:'36px', margin:0, textTransform:'capitalize' }}>
+              <p style={{ ...inter, fontSize:'22px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'30px', margin:0, textTransform:'capitalize' }}>
                 {person.name}
               </p>
               <img src={imgLine} alt="" style={{ width:'100%', height:'2px', objectFit:'cover' }} />
-              <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0, textAlign:'center' }}>
+              <p style={{ ...inter, fontSize:'16px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'25px', margin:0, textAlign:'center' }}>
                 {person.role}
               </p>
             </motion.div>
@@ -252,7 +252,7 @@ export default function PeopleImpact() {
             exit={{ opacity:0, x: direction > 0 ? -30 : 30 }}
             transition={{ duration:0.4 }}
             style={{ textAlign:'center', width:'100%' }}>
-            <p style={{ ...inter, fontSize:'26px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.26px', lineHeight:'40px', margin:0 }}>
+            <p style={{ ...inter, fontSize:'20px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.1px', lineHeight:'31px', margin:0 }}>
               {person.quote}
             </p>
           </motion.div>
