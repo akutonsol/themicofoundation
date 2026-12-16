@@ -4,7 +4,7 @@ import Hero from '@/components/home/Hero'
 import TrustedBy from '@/components/home/TrustedBy'
 import FoundationStory from '@/components/home/FoundationStory'
 import CoreValues from '@/components/home/CoreValues'
-import Projects from '@/components/home/Projects'
+import Projects, { ProjectsIntro } from '@/components/home/Projects'
     import Messages from "@/components/messages/Messages";
 import PeopleImpact from '@/components/home/PeopleImpact'
 import NewsEvents from '@/components/home/NewsEvents'
@@ -27,7 +27,8 @@ export default function Home() {
         <FeaturedMessage />
         <div className="tight-top"><FoundationStory /></div>
         <CoreValues />
-        <Projects />
+        <ProjectsIntro />
+        <div className="tight-top"><Projects /></div>
         {/*   <Messages />  */}
         <WaysToDonate />
         {/*    <DonationForm showTitle={false} compact={true} /> */}

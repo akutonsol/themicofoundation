@@ -7,7 +7,6 @@ const imgSparkleLarge = '/images/home-static/sparkle-larg.png'
 const imgSparkleSmall = '/images/home-static/sparkle-small.png'
 
 const sans  = { fontFamily: "'Manrope', sans-serif" }
-const serif = { fontFamily: "'Playfair Display', Georgia, serif" }
 
 const BARS     = 40
 const AUTOPLAY = 8000
@@ -46,15 +45,20 @@ function CheckIcon() {
   )
 }
 
-function Header() {
+// Section heading for the projects slider; sits in its own section above it (see app/page.js)
+export function ProjectsIntro() {
   return (
-    <div className="pj-head">
-      <p className="pj-eyebrow"><span aria-hidden="true" />Our Projects</p>
-      <h2 id="pj-heading" className="pj-title" style={serif}>Creating Lasting <em>Impact</em></h2>
-      <p className="pj-sub">
+    <section aria-labelledby="pj-heading" style={{ ...sans, textAlign: 'center', padding: '0 24px' }}>
+      <p style={{ display: 'inline-flex', alignItems: 'center', gap: 14, margin: '0 0 14px', fontSize: 13, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#040617' }}>
+        <span aria-hidden="true" style={{ width: 40, height: 2, borderRadius: 2, background: '#F3AF19' }} />Our Projects
+      </p>
+      <h2 id="pj-heading" style={{ fontSize: 'clamp(28px, 3vw, 42px)', fontWeight: 700, color: '#040617', letterSpacing: '-0.5px', lineHeight: 1.1, margin: '0 0 10px' }}>
+        Creating Lasting <span style={{ color: '#F3AF19' }}>Impact</span>
+      </h2>
+      <p style={{ fontSize: 'clamp(15px, 1vw, 18px)', color: '#6F7181', margin: '0 auto', maxWidth: 720, lineHeight: 1.6 }}>
         Driven by purpose and inspired by service, The Mico Foundation&rsquo;s projects create opportunities and are a catalyst for lasting impact.
       </p>
-    </div>
+    </section>
   )
 }
 
@@ -63,12 +67,6 @@ function Background() {
     <div className="pj-bg" aria-hidden="true">
       <div className="pj-bg-large" style={{ backgroundImage: `url('${imgSparkleLarge}')` }} />
       <div className="pj-bg-small" style={{ backgroundImage: `url('${imgSparkleSmall}')` }} />
-      <svg className="pj-swoosh pj-swoosh-r" viewBox="0 0 200 400" preserveAspectRatio="none">
-        <path d="M200 0 C 150 120, 90 170, 0 260 L 0 300 C 100 210, 165 150, 200 60 Z" fill="#E9AD28" opacity="0.85" />
-      </svg>
-      <svg className="pj-swoosh pj-swoosh-l" viewBox="0 0 200 400" preserveAspectRatio="none">
-        <path d="M0 400 C 50 280, 110 230, 200 140 L 200 100 C 100 190, 35 250, 0 340 Z" fill="#E9AD28" opacity="0.85" />
-      </svg>
     </div>
   )
 }
@@ -112,7 +110,7 @@ function Slide({ p }) {
       </div>
       <div className="pj-info">
         {p.label && <span className={p.isComplete ? 'pj-status done' : 'pj-status'}>{p.label}</span>}
-        <h3 className="pj-name" style={serif}>{p.title}</h3>
+        <h3 className="pj-name">{p.title}</h3>
         {showChecklist ? (
           <ul className="pj-list">
             {p.completedItems.map((item, i) => <li key={i}><CheckIcon />{item}</li>)}
@@ -217,46 +215,37 @@ export default function Projects() {
   const p = projects[current]
 
   return (
-    <section className="pj-section" aria-labelledby="pj-heading">
+    <section className="pj-section" aria-label="Foundation projects">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
         .pj-section { --pj-navy:#0B1D3A; --pj-ivory:#FAF8F3; --pj-gold:#E9AD28; --pj-gold-ink:#9A6A06; --pj-text:#101828; --pj-muted:#667085; --pj-line:#EAE6DD;
-          position: relative; overflow: hidden; background: var(--pj-ivory); padding: clamp(56px, 6.5vw, 104px) 0 clamp(56px, 6vw, 96px); font-family: 'Manrope', sans-serif; }
+          position: relative; overflow: hidden; background: var(--pj-ivory); padding: clamp(40px, 4vw, 64px) 0 clamp(32px, 3vw, 48px); font-family: 'Manrope', sans-serif; }
 
         .pj-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
         .pj-bg-large, .pj-bg-small { position: absolute; inset: 0; background-repeat: repeat;
           -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, #000 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, #000 100%); }
         .pj-bg-large { background-size: 1200px auto; opacity: 0.55; }
         .pj-bg-small { background-size: 600px auto; background-position: 300px 100px; opacity: 0.35; }
-        .pj-swoosh { position: absolute; width: clamp(90px, 11vw, 190px); height: clamp(240px, 26vw, 420px); }
-        .pj-swoosh-r { right: 0; top: 34%; }
-        .pj-swoosh-l { left: 0; top: 52%; }
 
-        .pj-head { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 24px clamp(36px, 4vw, 56px); text-align: center; }
-        .pj-eyebrow { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--pj-navy); }
-        .pj-eyebrow span { width: 40px; height: 2px; background: var(--pj-gold); border-radius: 2px; }
-        .pj-title { margin: 0; font-size: clamp(30px, 3vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -0.3px; color: var(--pj-navy); }
-        .pj-title em { font-style: italic; color: var(--pj-gold); }
-        .pj-sub { margin: 16px auto 0; max-width: 720px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: var(--pj-muted); }
 
-        .pj-stage { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 72px); }
+        .pj-stage { position: relative; z-index: 1; max-width: 1680px; margin: 0 auto; padding: 0 clamp(28px, 3.5vw, 56px); }
         .pj-track { position: relative; display: grid; }
         .pj-track > * { grid-area: 1 / 1; }
-        .pj-card { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: clamp(480px, 38vw, 560px); background: #FFFDF9; border: 1px solid var(--pj-line); border-radius: 24px; overflow: hidden;
+        .pj-card { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: clamp(520px, 42vw, 700px); background: #FFFDF9; border: 1px solid var(--pj-line); border-radius: 24px; overflow: hidden;
           box-shadow: 0 30px 70px -36px rgba(11,29,58,0.35), 0 2px 6px rgba(11,29,58,0.04); }
         .pj-media { position: relative; min-height: 100%; background: #E9E4D8; }
         .pj-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
         .pj-loc { position: absolute; top: 20px; left: 20px; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 40px); padding: 8px 14px; border-radius: 999px;
           background: rgba(11,29,58,0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #FFFFFF; font-size: 14px; font-weight: 600; line-height: 1.3; }
-        .pj-info { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 3.6vw, 56px) clamp(24px, 3.8vw, 60px); }
+        .pj-info { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(28px, 4vw, 72px) clamp(24px, 4.4vw, 84px); }
         .pj-status { display: inline-block; padding: 7px 14px; border-radius: 999px; background: rgba(233,173,40,0.14); color: var(--pj-gold-ink); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
         .pj-status.done { background: var(--pj-navy); color: #F4C55A; }
-        .pj-name { margin: 16px 0 0; font-size: clamp(26px, 2.3vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -0.2px; color: var(--pj-navy); }
-        .pj-desc { margin: 16px 0 0; font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.7; color: var(--pj-text); }
+        .pj-name { margin: 16px 0 0; font-size: clamp(26px, 2.3vw, 38px); font-weight: 800; line-height: 1.15; letter-spacing: -0.6px; color: var(--pj-navy); }
+        .pj-desc { margin: 16px 0 0; max-width: 680px; font-size: clamp(15.5px, 1.1vw, 18px); line-height: 1.7; color: var(--pj-text); }
         .pj-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
         .pj-list li { display: flex; gap: 10px; font-size: 16px; line-height: 1.55; color: var(--pj-text); }
 
-        .pj-fund { width: 100%; margin-top: clamp(22px, 2.4vw, 32px); }
+        .pj-fund { width: 100%; max-width: 680px; margin-top: clamp(22px, 2.4vw, 36px); }
         .pj-fund-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
         .pj-pct { font-size: 24px; font-weight: 800; color: var(--pj-navy); letter-spacing: -0.3px; }
         .pj-pct small { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--pj-muted); letter-spacing: 0.02em; }
@@ -280,8 +269,8 @@ export default function Projects() {
           box-shadow: 0 10px 24px -10px rgba(11,29,58,0.3); transition: transform 0.2s, background-color 0.2s, color 0.2s; }
         .pj-nav:hover { background: var(--pj-navy); color: #FFFFFF; }
         .pj-stage > .pj-nav { position: absolute; top: 50%; z-index: 2; transform: translate(-50%, -50%); }
-        .pj-stage > .pj-nav.prev { left: clamp(20px, 4.5vw, 72px); }
-        .pj-stage > .pj-nav.next { right: clamp(20px, 4.5vw, 72px); transform: translate(50%, -50%); }
+        .pj-stage > .pj-nav.prev { left: clamp(28px, 3.5vw, 56px); }
+        .pj-stage > .pj-nav.next { right: clamp(28px, 3.5vw, 56px); transform: translate(50%, -50%); }
 
         .pj-pager { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(24px, 2.6vw, 36px); }
         .pj-pager .pj-nav { display: none; width: 48px; height: 48px; }
@@ -292,7 +281,7 @@ export default function Projects() {
         .pj-dot[aria-current="true"] span { width: 28px; background: var(--pj-gold); }
 
         .pj-empty { position: relative; z-index: 1; text-align: center; color: var(--pj-muted); font-size: 18px; padding: 40px 24px; }
-        .pj-skeleton { min-height: clamp(480px, 38vw, 560px); border-radius: 24px; border: 1px solid var(--pj-line); background: linear-gradient(90deg, #F3EFE6 0%, #FBF9F4 50%, #F3EFE6 100%); }
+        .pj-skeleton { min-height: clamp(520px, 42vw, 700px); border-radius: 24px; border: 1px solid var(--pj-line); background: linear-gradient(90deg, #F3EFE6 0%, #FBF9F4 50%, #F3EFE6 100%); }
 
         @media (max-width: 1100px) {
           .pj-card { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); min-height: 460px; }
@@ -301,7 +290,6 @@ export default function Projects() {
           .pj-desc { font-size: 15.5px; line-height: 1.65; }
         }
         @media (max-width: 860px) {
-          .pj-swoosh { display: none; }
           .pj-card { grid-template-columns: 1fr; min-height: 0; border-radius: 20px; }
           .pj-media { min-height: 0; height: clamp(220px, 56vw, 380px); }
           .pj-info { padding: 24px 22px 28px; }
@@ -322,7 +310,6 @@ export default function Projects() {
       `}</style>
 
       <Background />
-      <Header />
 
       {loading ? (
         <div className="pj-stage"><div className="pj-skeleton" aria-label="Loading projects" /></div>
