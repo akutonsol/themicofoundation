@@ -32,7 +32,7 @@ const dropdownCols = [
 
 const navLinks = [
   { label: 'Home',          href: '/' },
-  { label: 'About Us',      href: '/about', dropdown: true },
+  { label: 'About Us',      href: '/about', dropdown: true, also: ['/history', '/team', '/trustees', '/messages', '/messagesdetail', '/resourcecenter', '/workwithus', '/contact'] },
   { label: 'Projects',      href: '/project-overview', also: ['/projects', '/projectdetail'] },
   { label: 'News & Events', href: '/news' },
   { label: 'Endowments',    href: '/endowments' },

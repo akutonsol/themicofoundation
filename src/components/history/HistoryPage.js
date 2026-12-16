@@ -171,7 +171,7 @@ export default function HistoryPage() {
           </motion.p>
 
           <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.05 }}
-            className="max-w-[1250px] bg-[#EEE6D9] px-1 text-[34px] font-normal leading-[1.05] tracking-[-0.03em] text-[#24180A] sm:text-[44px] lg:text-[56px]" style={inter}>
+            className="w-fit max-w-full bg-[#EEE6D9] px-3 py-1 text-[34px] font-normal leading-[1.05] tracking-[-0.03em] text-[#24180A] sm:text-[44px] lg:text-[56px]" style={inter}>
             {headingLines.map((line, i) => (
               <span key={i}>{line}{i < headingLines.length - 1 && <br />}</span>
             ))}
@@ -226,7 +226,7 @@ export default function HistoryPage() {
       <section className="px-6 py-24 sm:px-10 lg:px-20">
         <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 rounded-[36px] bg-[#F3AF19] p-10 sm:p-14 lg:flex-row lg:items-center">
           <h2 className="max-w-[850px] text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#24180A] sm:text-[36px] lg:text-[44px]" style={inter}>{content.ctaHeading}</h2>
-          <a href={content.ctaButtonLink} className="inline-flex items-center gap-3 rounded-[18px] bg-[#24180A] px-8 py-5 text-[17px] font-semibold text-white" style={inter}>
+          <a href={content.ctaButtonLink} className="inline-flex items-center gap-3 rounded-[18px] bg-[#0B1B36] px-8 py-5 text-[17px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#163061]" style={inter}>
             {content.ctaButtonText}
             <ArrowRight className="h-5 w-5" />
           </a>
