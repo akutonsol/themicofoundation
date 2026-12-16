@@ -18,7 +18,7 @@ export const getUpcomingEvent = cache(slug => safe(client.fetch(
 )).then(d => d && { ...d, imageUrl: cropUrl(d.image) }))
 
 export const getAnnouncement = cache(slug => safe(client.fetch(
-  `*[_type == "announcement" && slug.current == $slug][0]{title, excerpt, date, "image": featuredImage.asset->url, _updatedAt}`, { slug }
+  `*[_type == "newsEvent" && type == "announcement" && approved == true && slug.current == $slug][0]{title, excerpt, date, "image": featuredImage.asset->url, _updatedAt}`, { slug }
 )).then(d => d && { ...d, imageUrl: cropUrl(d.image) }))
 
 export const getMessage = cache(slug => safe(client.fetch(
@@ -32,7 +32,7 @@ export const getProject = cache(slug => safe(client.fetch(
 export const sitemapEntries = () => safe(client.fetch(`{
   "projects": *[_type == "project" && approved == true && defined(slug.current)]{ "slug": slug.current, _updatedAt },
   "campaigns": *[_type == "project" && approved == true && blockCampaign.enabled == true && defined(slug.current)]{ "slug": slug.current, _updatedAt },
-  "news": *[_type == "newsEvent" && approved == true && defined(slug.current)]{ "slug": slug.current, type, _updatedAt },
-  "announcements": *[_type == "announcement" && defined(slug.current)]{ "slug": slug.current, _updatedAt },
+  "news": *[_type == "newsEvent" && type != "announcement" && approved == true && defined(slug.current)]{ "slug": slug.current, type, _updatedAt },
+  "announcements": *[_type == "newsEvent" && type == "announcement" && approved == true && defined(slug.current)]{ "slug": slug.current, _updatedAt },
   "messages": *[_type == "teamMessage" && approved == true && defined(slug.current)]{ "slug": slug.current, _updatedAt }
 }`))

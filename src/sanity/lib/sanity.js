@@ -265,7 +265,7 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true && a
   }`,
 
 
-  announcementBySlug: `*[_type == "announcement" && slug.current == $slug][0] {
+  announcementBySlug: `*[_type == "newsEvent" && type == "announcement" && approved == true && slug.current == $slug][0] {
     _id,
     title,
     "slug": slug.current,
@@ -277,7 +277,7 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true && a
   }`,
  
   // Get all announcements for prev/next navigation
-  allAnnouncements: `*[_type == "announcement" && isActive == true] | order(date desc) {
+  allAnnouncements: `*[_type == "newsEvent" && type == "announcement" && approved == true && isActive == true] | order(date desc) {
     _id,
     title,
     "slug": slug.current,
