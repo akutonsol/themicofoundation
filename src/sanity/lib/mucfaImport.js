@@ -195,7 +195,8 @@ export function buildDocs(rows, { projectId, price, batch }) {
       key = `${base}|${n}`
     }
     const doc = {
-      _id: `mucfa-${pid}-${hash(key)}`,
+      // "private." keeps donor emails/phones unreadable without logging in (see src/lib/privateId.js).
+      _id: `private.mucfa-${pid}-${hash(key)}`,
       _type: 'mucfaDonation',
       project: { _type: 'reference', _ref: projectId, _weak: true },
       donorName,

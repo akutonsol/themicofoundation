@@ -13,7 +13,7 @@ const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.c
 
 export async function POST(request) {
   try {
-    const blocked = await blockBots()
+    const blocked = await blockBots({ strict: true })
     if (blocked) return blocked
 
     let {
