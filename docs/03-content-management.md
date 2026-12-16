@@ -112,6 +112,8 @@ Settings → Site Email (`donationEmailSettings`, field `contactEmail`) is the s
 
 If it is empty or invalid the code uses `donations@themicofoundation.org`.
 
+The same Settings document holds the **Tax / charity registration number** printed on donation receipts. Leave it empty to keep it off the receipt.
+
 ## Singletons
 
 Some types are meant to have exactly one document. The menu opens them by fixed ID:

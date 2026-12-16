@@ -192,7 +192,7 @@ export default function ControlCenter() {
           <div style={{ background: "#0B0F1A", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 14, overflow: "hidden" }}>
             {history.length === 0 ? (
               <p style={{ ...inter, fontSize: 14, color: "rgba(255,255,255,0.45)", padding: "20px 20px", margin: 0 }}>
-                No scheduled runs recorded yet. The cron writes a record every 6 hours; the first one appears after it fires (or trigger it manually — see notes below).
+                No scheduled runs recorded yet. The cron writes a record once a day; the first one appears after it fires (or trigger it manually — see notes below).
               </p>
             ) : history.map((h, i) => {
               const hs = statusOf(h.status);
@@ -210,7 +210,7 @@ export default function ControlCenter() {
         </section>
 
         <p style={{ ...inter, fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 28, lineHeight: 1.7 }}>
-          Automated monitoring runs on a schedule via Vercel Cron (<code>/api/health/cron</code>, every 6 hours) and stores each run in the CMS.
+          Automated monitoring runs on a schedule via Vercel Cron (<code>/api/health/cron</code>, daily at 6 a.m. Jamaica time) and stores each run in the CMS.
           &quot;Run check now&quot; performs a live check without recording it. Set <code>CRON_SECRET</code> to secure the scheduled endpoint and <code>CONTROLCENTER_KEY</code> to require a passcode here.
         </p>
       </div>

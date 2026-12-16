@@ -30,17 +30,15 @@ The checks themselves are in `src/lib/health.js`. Results:
 
 `/api/health/cron` runs the same checks, saves them as a `healthCheck` document and deletes records older than 30 days. It expects `Authorization: Bearer <CRON_SECRET>`.
 
-**There is currently no schedule calling it.** The old `vercel.json` cron was removed because the Hobby plan limits cron jobs. To restore daily checks, set `CRON_SECRET` in Vercel and add a schedule:
-
-`vercel.json` in the project root:
+`vercel.json` schedules it once a day at 11:00 UTC (6 a.m. in Jamaica):
 
 ```json
 { "crons": [{ "path": "/api/health/cron", "schedule": "0 11 * * *" }] }
 ```
 
-`0 11 * * *` is 11:00 UTC, which is 6 a.m. in Jamaica.
-
-Vercel sends the `CRON_SECRET` header automatically for cron calls. The control center text still says "every 6 hours"; update it to match whatever schedule you choose.
+- Vercel only runs crons on production deployments, and it sends the `CRON_SECRET` header automatically.
+- Without `CRON_SECRET` set for Production, the endpoint refuses every call and no runs are recorded.
+- The Hobby plan allows one run per day. Do not schedule it more often unless the project is on Pro, or deploys will fail.
 
 ## Logs
 

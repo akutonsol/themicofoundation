@@ -26,7 +26,7 @@ const dropdownCols = [
   ],
   [
     { label: 'Contact Us', href: '/contact' },
-    { label: 'History', href: 'history' },
+    { label: 'History', href: '/history' },
   ],
 ]
 

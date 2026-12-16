@@ -3,6 +3,7 @@ import { createClient } from '@sanity/client'
 import { donationId } from '@/lib/completePayment'
 import { isValidReceiptSignature } from '@/lib/receiptLink'
 import { getContactEmail } from '@/lib/contactEmail'
+import { SITE_URL } from '@/lib/siteUrl'
 
 const sanity = createClient({
   projectId:  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
@@ -18,7 +19,7 @@ const fmtDate = iso => {
   catch(_) { return new Date().toLocaleDateString() }
 }
 
-async function generateReceiptPDF(data, contactEmail) {
+async function generateReceiptPDF(data, contactEmail, taxId) {
   const {
     donorName = '', donorEmail = '', amount = 0, orderId = '',
     transactionId = '', authCode = '', cardBrand = '',
@@ -117,7 +118,7 @@ async function generateReceiptPDF(data, contactEmail) {
   page.drawText('All donations',  { x:60, y:curY-33, size:7, font:reg,  color:rgb(0.7,0.7,0.7) })
   page.drawText('over $2 qualify',{ x:57, y:curY-44, size:7, font:reg,  color:rgb(0.7,0.7,0.7) })
   page.drawText('All donations over $2 are tax deductible. Please keep this receipt', { x:160, y:curY-20, size:7.5, font:reg, color:GRAY, maxWidth:W-220 })
-  page.drawText('for your tax records. Our Tax ID: XX-XXXXXXX', { x:160, y:curY-31, size:7.5, font:reg, color:GRAY })
+  page.drawText('for your tax records.' + (taxId ? ' Our Tax ID: ' + taxId : ''), { x:160, y:curY-31, size:7.5, font:reg, color:GRAY })
 
   // Footer
   const footerY = 68
@@ -128,7 +129,7 @@ async function generateReceiptPDF(data, contactEmail) {
   const addr = '1A Marescaux Road, Kingston 5, Jamaica'
   const addrW = reg.widthOfTextAtSize(addr, 8)
   page.drawText(addr, { x:(W-addrW)/2, y:footerY+12, size:8, font:reg, color:GRAY })
-  const contact = 'Email: ' + contactEmail + '  |  Website: themicofoundation.org'
+  const contact = 'Email: ' + contactEmail + '  |  Website: ' + SITE_URL.replace(/^https?:\/\//, '')
   const contactW = reg.widthOfTextAtSize(contact, 7.5)
   page.drawText(contact, { x:(W-contactW)/2, y:footerY+1, size:7.5, font:reg, color:GRAY })
   const disc = 'This is an official tax receipt. For questions please contact us at the email above.'
@@ -139,7 +140,7 @@ async function generateReceiptPDF(data, contactEmail) {
   return Buffer.from(pdfBytes)
 }
 
-// ── GET /api/receipt?data=<base64-json> ───────────────────────────────────────
+// ── GET /api/receipt?oid=<orderId>&sig=<signature> ───────────────────────────────────────
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url)
@@ -159,7 +160,9 @@ export async function GET(request) {
 
     // Empty database fields come back as null; the PDF expects them omitted.
     const clean = Object.fromEntries(Object.entries(receiptData).filter(([, v]) => v !== null))
-    const pdfBuffer = await generateReceiptPDF(clean, await getContactEmail(sanity))
+    // Tax / charity number is set in the Studio (Settings → Site Email). Left off the receipt until it is filled in.
+    const taxId = String(await sanity.fetch('*[_id == "donationEmailSettings"][0].taxId').catch(() => '') || '').trim().slice(0, 40)
+    const pdfBuffer = await generateReceiptPDF(clean, await getContactEmail(sanity), taxId)
     const filename = 'Mico-Foundation-Receipt-' + String(clean.transactionId || orderId).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf'
 
     return new Response(new Uint8Array(pdfBuffer), {

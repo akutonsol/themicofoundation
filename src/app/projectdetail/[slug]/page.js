@@ -7,6 +7,7 @@ import { getCampaignPageData } from "@/lib/blockCampaign";
 import LiveFeedPanel from "@/components/live/LiveFeedPanel";
 import { pageMeta, clip, SITE_NAME } from "@/lib/seo";
 import { getProject } from "@/lib/seoData";
+import { notFound } from "next/navigation";
 
 export const revalidate = 60;
 
@@ -22,6 +23,8 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { slug } = await params;
+  // null = no such project; undefined = the CMS could not be reached, so still render.
+  if ((await getProject(slug)) === null) notFound();
   // Projects running a block campaign get a banner linking to the campaign page.
   const campaign = await getCampaignPageData(slug).catch(() => null);
   return (

@@ -76,7 +76,8 @@ The donor email's reply-to is the site email from Settings. All donor-supplied t
 - The signature is an HMAC of the order ID using `RECEIPT_SECRET` (`src/lib/receiptLink.js`). A wrong signature returns 403.
 - The PDF is generated on request with `pdf-lib` in `src/app/api/receipt/route.js`. It is not stored anywhere.
 - Only `completed` donations produce a receipt.
-- The receipt footer, the "tax deductible" line and the tax ID text are in that route file. The tax ID is still a placeholder (`XX-XXXXXXX`) and must be replaced with the Foundation's real number.
+- The tax / charity number printed on receipts comes from Studio → Settings → Site Email. If it is empty, the line is left off.
+- The footer shows the site email and the site address (`SITE_URL`). The "tax deductible" wording is in the route file.
 
 ## Live donor feed
 
