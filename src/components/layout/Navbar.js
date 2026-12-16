@@ -33,7 +33,7 @@ const dropdownCols = [
 const navLinks = [
   { label: 'Home',          href: '/' },
   { label: 'About Us',      href: '/about', dropdown: true },
-  { label: 'Projects',      href: '/project-overview' },
+  { label: 'Projects',      href: '/project-overview', also: ['/projects', '/projectdetail'] },
   { label: 'News & Events', href: '/news' },
   { label: 'Endowments',    href: '/endowments' },
   { label: 'Pledge',        href: '/pledge' },
@@ -76,6 +76,7 @@ export default function Navbar() {
 
   // Active when the path matches (exact for Home, prefix for the rest)
   const isActive = href => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  const linkActive = link => isActive(link.href) || (link.also || []).some(p => pathname.startsWith(p))
 
   return (
     <>
@@ -84,7 +85,7 @@ export default function Navbar() {
           font-family: 'Manrope', sans-serif;
           font-size: 16px;
           font-weight: 600;
-          color: rgba(255,255,255,0.82);
+          color: #0B1B36;
           text-decoration: none;
           display: inline-flex;
           align-items: center;
@@ -111,18 +112,18 @@ export default function Navbar() {
         }
         .nav-link:hover { color: ${GOLD}; }
         .nav-link:hover::after { transform: scaleX(1); }
-        .nav-link.active { color: ${GOLD}; }
+        .nav-link.active { color: #0B1B36; font-weight: 700; }
         .nav-link.active::after { transform: scaleX(1); }
 
         .donate-btn {
           font-family: 'Manrope', sans-serif;
           font-size: 15px;
           font-weight: 700;
-          color: #040617;
-          background-color: #FFF7CC;
-          border-radius: 12px;
-          height: 44px;
-          padding: 0 24px;
+          color: #0B1B36;
+          background-color: ${GOLD};
+          border-radius: 999px;
+          height: 48px;
+          padding: 0 28px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -131,11 +132,12 @@ export default function Navbar() {
           white-space: nowrap;
           border: none;
           cursor: pointer;
-          transition: background-color 0.2s;
+          transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 8px 20px rgba(243,175,25,0.28);
           flex-shrink: 0;
           letter-spacing: -0.1px;
         }
-        .donate-btn:hover { background-color: #FFD900; }
+        .donate-btn:hover { background-color: #FFC53D; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(243,175,25,0.38); }
 
         .dropdown-panel {
           position: absolute;
@@ -166,17 +168,14 @@ export default function Navbar() {
         .hamburger.open span:nth-child(2) { opacity: 0; }
         .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-        /* Black pill bar holding the links + donate button */
+        /* Links + donate button, on the white bar */
         .mico-bar {
           flex: 1;
-          background: #050608;
-          border-radius: 16px;
           height: 68px;
           display: flex;
           align-items: center;
-          gap: 24px;
-          padding: 0 14px 0 36px;
-          box-shadow: 0 10px 30px rgba(4,6,23,0.18);
+          gap: 40px;
+          padding: 0 0 0 24px;
         }
 
         /* Logo — floats above and below the bar */
@@ -242,19 +241,19 @@ export default function Navbar() {
             <img src={imgLogo} alt="The Mico Foundation" className="logo-float" />
           </a>
 
-          {/* Black bar — desktop links + donate */}
+          {/* Desktop links + donate */}
           <div className="mico-bar">
             <div className="desktop-nav" style={{
               flex: 1,
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '24px',
+              justifyContent: 'center',
+              gap: 'clamp(20px, 2.6vw, 44px)',
             }}>
               {navLinks.map(link =>
                 link.dropdown ? (
                   <button key={link.label} type="button"
-                    className={`nav-link${isActive(link.href) ? ' active' : ''}`}
+                    className={`nav-link${linkActive(link) ? ' active' : ''}`}
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
                     onClick={() => setDropdownOpen(!dropdownOpen)}>
@@ -263,12 +262,11 @@ export default function Navbar() {
                       width: '12px', height: '12px',
                       transform: dropdownOpen ? 'scaleY(1)' : 'scaleY(-1)',
                       opacity: 0.7, flexShrink: 0, transition: 'transform 0.2s',
-                      filter: 'brightness(0) invert(1)',
                     }} />
                   </button>
                 ) : (
                   <a key={link.label} href={link.href}
-                    className={`nav-link${isActive(link.href) ? ' active' : ''}`}>
+                    className={`nav-link${linkActive(link) ? ' active' : ''}`}>
                     {link.label}
                   </a>
                 )
@@ -325,8 +323,8 @@ export default function Navbar() {
                         ...inter, width:'100%', textAlign:'left',
                         display:'flex', alignItems:'center', justifyContent:'space-between',
                         padding:'16px 24px', background:'none', border:'none', cursor:'pointer',
-                        fontSize:'18px', fontWeight: isActive(link.href) ? 700 : 500,
-                        color: isActive(link.href) ? GOLD : '#6F7181',
+                        fontSize:'18px', fontWeight: linkActive(link) ? 700 : 500,
+                        color: linkActive(link) ? GOLD : '#6F7181',
                         borderBottom:'1px solid rgba(225,225,225,0.2)',
                       }}>
                       {link.label}
@@ -361,8 +359,8 @@ export default function Navbar() {
                     style={{
                       ...inter, display:'flex', alignItems:'center',
                       padding:'16px 24px', fontSize:'18px',
-                      fontWeight: isActive(link.href) ? 700 : 500,
-                      color: isActive(link.href) ? GOLD : '#6F7181',
+                      fontWeight: linkActive(link) ? 700 : 500,
+                      color: linkActive(link) ? GOLD : '#6F7181',
                       textDecoration:'none',
                       borderBottom: i < navLinks.length - 1 ? '1px solid rgba(225,225,225,0.2)' : 'none',
                     }}>

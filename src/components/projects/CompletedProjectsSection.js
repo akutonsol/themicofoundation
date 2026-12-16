@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { client } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
-const ACCENTS = ["#FFD900", "#5EDA71", "#F5C542", "#C9A227"];
+const ACCENTS = ["#F3AF19"];
 
 const galleryVariants = {
   initial: { opacity: 0, x: 24 },
@@ -191,15 +191,15 @@ export default function CompletedProjectsSection() {
 
   return (
     <>
-      <section style={{ background: 'linear-gradient(160deg, #020C1B 0%, #001A2E 50%, #020C1B 100%)', padding: 'clamp(80px,10vw,120px) clamp(20px,5vw,72px)', position: 'relative', overflow: 'hidden' }}>
+      <section style={{ background: 'linear-gradient(165deg, #0E2244 0%, #0B1B36 45%, #081429 100%)', padding: 'clamp(80px,10vw,120px) clamp(20px,5vw,72px)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize: '40px 40px', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: '20%', left: '40%', width: '600px', height: '500px', background: `radial-gradient(circle, ${activeProject.accent}10 0%, transparent 70%)`, pointerEvents: 'none', borderRadius: '50%', transition: 'background 0.6s ease' }} />
 
         <div style={{ maxWidth: '1800px', margin: '0 auto', position: 'relative' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'clamp(40px,6vw,64px)', flexWrap: 'wrap', gap: '24px' }}>
             <div>
-              <p style={{ ...inter, fontSize: '12px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#FFD900', margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ display: 'block', width: '24px', height: '1px', background: '#FFD900' }} />
+              <p style={{ ...inter, fontSize: '12px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#F3AF19', margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span style={{ display: 'block', width: '24px', height: '1px', background: '#F3AF19' }} />
                 Project Gallery
               </p>
               <p style={{ ...inter, fontSize: 'clamp(14px,1.4vw,17px)', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.04em', margin: '0 0 10px' }}>

@@ -21,13 +21,16 @@ const staticProjects = [
   { id: 4, title: "Community Outreach", description: "Expanding educational access and community-centered initiatives across Jamaica and the wider Caribbean.", image: null },
 ];
 
+const GOLD = "#F3AF19";
+const NAVY = "#0B1B36";
+
 function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave }) {
   return (
-    <div className="relative border-b border-white/10" onMouseEnter={onHover} onMouseLeave={onLeave}>
-      <button type="button" onClick={onToggle} className="w-full py-8 text-left">
-        <div className="grid grid-cols-[1fr_60px] items-start gap-8">
+    <div className={`fpa-item relative border-b border-[#0B1B36]/10${isOpen ? " is-open" : ""}`} onMouseEnter={onHover} onMouseLeave={onLeave}>
+      <button type="button" onClick={onToggle} aria-expanded={isOpen} className="fpa-btn w-full py-7 text-left sm:py-8">
+        <div className="grid grid-cols-[1fr_52px] items-center gap-6 sm:gap-8">
           <div>
-            <h3 className="text-[42px] font-semibold leading-[1] tracking-[-0.05em] text-[#FFD900] sm:text-[54px]" style={inter}>
+            <h3 className="fpa-title text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[32px] lg:text-[38px]" style={inter}>
               {project.title}
             </h3>
             <AnimatePresence initial={false}>
@@ -37,7 +40,7 @@ function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave 
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-5 max-w-[760px] overflow-hidden text-[22px] leading-[1.6] text-white/75"
+                  className="mt-4 max-w-[760px] overflow-hidden text-[17px] leading-[1.7] text-[#4A4D5E] sm:text-[19px]"
                   style={inter}
                 >
                   {project.description}
@@ -48,8 +51,9 @@ function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave 
           <motion.div
             animate={{ rotate: isOpen ? 45 : 0 }}
             transition={{ duration: 0.2 }}
-            className="flex h-14 w-14 items-center justify-center text-[38px] font-light text-[#FFD900]"
+            className="fpa-plus flex h-[52px] w-[52px] items-center justify-center rounded-full border text-[30px] font-light leading-none"
             style={inter}
+            aria-hidden="true"
           >
             +
           </motion.div>
@@ -63,11 +67,11 @@ function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave 
             exit={{ opacity: 0, scale: 0.96, x: 24 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 lg:block"
-            style={{ width: "360px", right: "40px" }}
+            style={{ width: "340px", right: "96px" }}
           >
-            <div className="relative aspect-[1.15/1] overflow-hidden rounded-[14px] border border-[#FFD900]/25" style={{ boxShadow: 'var(--shadow-dark-3)' }}>
+            <div className="relative aspect-[1.15/1] overflow-hidden rounded-[14px] border border-[#F3AF19]/40" style={{ boxShadow: "0 24px 50px rgba(11,27,54,0.25)" }}>
               <img src={project.image} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
             </div>
           </motion.div>
         )}
@@ -100,34 +104,31 @@ export default function ProjectSponsorsSection() {
   const toggleItem = (id) => setOpenId(openId === id ? null : id);
 
   return (
-    <section
-      className="relative w-full overflow-hidden px-6 py-24 sm:px-10 md:px-16 lg:px-20 lg:py-32"
-      style={{ background: "linear-gradient(160deg, #020C1B 0%, #001A2E 50%, #020C1B 100%)" }}
-    >
-      <div className="pointer-events-none absolute inset-0 opacity-[0.08]">
-        <div className="grid h-full w-full grid-cols-12 grid-rows-8">
-          {Array.from({ length: 96 }).map((_, i) => (
-            <div key={i} className="border border-[#FFFDF7]" style={{ borderRadius: "18px" }} />
-          ))}
-        </div>
-      </div>
-      <div className="absolute left-[5%] top-[10%] text-[42px] text-[#FFD900]">✦</div>
-      <div className="absolute right-[7%] top-[16%] text-[42px] text-[#FFD900]">✦</div>
-      <div className="absolute left-[10%] bottom-[14%] text-[42px] text-[#FFD900]">✦</div>
-      <div className="relative mx-auto max-w-[1750px]">
-        <div className="mb-20 max-w-[980px]">
-          <p style={{ ...inter, fontSize: "12px", letterSpacing: "0.22em", textTransform: "uppercase", color: "#FFD900", margin: "0 0 20px", display: "flex", alignItems: "center", gap: "10px" }}>
-            <span style={{ display: "block", width: "24px", height: "1px", background: "#FFD900" }} />
+    <section className="relative w-full overflow-hidden bg-[#FAF8F3] px-6 py-20 sm:px-10 md:px-16 lg:px-20 lg:py-28">
+      <style>{`
+        .fpa-title { color: ${NAVY}; transition: color 0.2s; }
+        .fpa-btn:hover .fpa-title, .fpa-item.is-open .fpa-title { color: #C98A06; }
+        .fpa-plus { color: ${GOLD}; border-color: rgba(243,175,25,0.55); transition: background 0.2s, color 0.2s; }
+        .fpa-btn:hover .fpa-plus, .fpa-item.is-open .fpa-plus { background: ${GOLD}; color: ${NAVY}; }
+        .fpa-btn:focus-visible { outline: 2px solid ${GOLD}; outline-offset: 4px; border-radius: 8px; }
+      `}</style>
+      {/* Faint campus photo on the right, as in the design */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] md:block"
+        style={{ backgroundImage: "url(/images/home-static/mico-frontgate.jpg)", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.07, filter: "grayscale(100%)", maskImage: "linear-gradient(to left, black 30%, transparent)", WebkitMaskImage: "linear-gradient(to left, black 30%, transparent)" }} />
+      <div className="relative mx-auto max-w-[1500px]">
+        <div className="mb-12 max-w-[900px] lg:mb-16">
+          <p style={{ ...inter, fontSize: "13px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C98A06", margin: "0 0 18px", display: "flex", alignItems: "center", gap: "12px" }}>
+            <span style={{ display: "block", width: "32px", height: "2px", background: GOLD }} />
             All Projects
           </p>
-          <h2 className="text-[76px] font-semibold leading-[0.9] tracking-[-0.08em] text-[#FFFDF7] sm:text-[110px]" style={inter}>
+          <h2 className="text-[36px] font-bold leading-[1.05] tracking-[-0.04em] text-[#0B1B36] sm:text-[48px] lg:text-[60px]" style={inter}>
             Foundation Projects
           </h2>
-          <p className="mt-6 max-w-[760px] text-[26px] leading-[1.5] text-white/70" style={inter}>
+          <p className="mt-5 max-w-[720px] text-[17px] leading-[1.7] text-[#6F7181] sm:text-[19px]" style={inter}>
             Explore the educational, restoration, and community-centered initiatives helping shape the future of The Mico Foundation.
           </p>
         </div>
-        <div className="border-t border-white/10">
+        <div className="border-t border-[#0B1B36]/10">
           {projects.map((project) => (
             <AccordionItem
               key={project.id}

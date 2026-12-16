@@ -27,6 +27,25 @@ const socials = [
 ];
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
+const GOLD = "#F3AF19";
+
+// Small line icons for the contact list (gold on a gold-tinted circle).
+const icons = {
+  phone: <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />,
+  mail: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></>,
+  pin: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></>,
+  clock: <><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>,
+};
+
+function ContactIcon({ name }) {
+  return (
+    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#F3AF19]/40 bg-[#F3AF19]/10">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {icons[name]}
+      </svg>
+    </div>
+  );
+}
 
 const exploreLinks = [
   { label: "Home",            href: "/" },
@@ -126,33 +145,40 @@ export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="relative overflow-hidden bg-[#1A1600]">
+    <footer className="relative overflow-hidden bg-[#0B1B36]">
 
       {/* TOP BADGES */}
-      <div className="border-b border-black/5 bg-[#EEF2F2] py-10">
-        <div className="mx-auto flex max-w-[2000px] flex-wrap items-center justify-center gap-10 px-6 lg:px-10">
+      <div className="bg-white pb-6 pt-10">
+        <div className="mx-auto flex max-w-[2000px] flex-wrap items-center justify-center gap-x-8 gap-y-6 px-6 md:gap-x-10 lg:px-10">
           <a
             href="/donate"
-            className="inline-flex items-center justify-center gap-3 rounded-[18px] bg-[#FFD900] px-8 py-5 text-[17px] font-semibold text-[#040617] transition hover:scale-[1.02] shadow-[var(--shadow-3)]"
+            className="inline-flex items-center justify-center gap-3 rounded-full bg-[#F3AF19] px-9 py-4 text-[17px] font-bold text-[#0B1B36] shadow-[0_10px_24px_rgba(243,175,25,0.3)] transition hover:-translate-y-0.5 hover:bg-[#FFC53D]"
             style={inter}
           >
             Donate Now
           </a>
+          <span aria-hidden="true" className="hidden h-12 w-px bg-[#0B1B36]/15 md:block" />
           {badges.map((badge, i) => (
             <img
               key={i}
               src={badge.img}
               alt={badge.alt}
-              className="w-auto object-contain transition-all duration-300 hover:grayscale-0 hover:opacity-100"
+              className="h-[38px] w-auto object-contain transition-all duration-300 hover:grayscale-0 hover:opacity-100 md:h-[52px] lg:h-auto"
               style={{ filter:"grayscale(100%)", opacity:0.7 }}
             />
           ))}
         </div>
       </div>
 
+      {/* Gold wave from the white strip into the navy footer */}
+      <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" className="block h-[44px] w-full bg-white md:h-[70px]">
+        <path d="M0 40 C 300 90, 620 0, 940 34 C 1160 58, 1320 70, 1440 38 L1440 90 L0 90 Z" fill="#0B1B36" />
+        <path d="M0 40 C 300 90, 620 0, 940 34 C 1160 58, 1320 70, 1440 38" fill="none" stroke={GOLD} strokeWidth="3" />
+      </svg>
+
       {/* MAIN FOOTER */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.08]">
+      <div className="relative -mt-px overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.06]">
           <img src="/images/home-static/mico-frontgate.jpg" alt="" className="h-full w-full object-cover" />
         </div>
 
@@ -161,7 +187,7 @@ export default function Footer() {
 
             {/* ABOUT */}
             <div>
-              <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white" style={inter}>About</h3>
+              <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#F3AF19]" style={inter}>About</h3>
               <p className="max-w-[520px] text-[18px] leading-[1.8] text-white/75" style={inter}>
                 The Mico Foundation supports educational advancement, restoration initiatives,
                 scholarships, and community-centered development projects across Jamaica and
@@ -175,11 +201,11 @@ export default function Footer() {
             {/* EXPLORE */}
             <div className="grid grid-cols-2 gap-12">
               <div>
-                <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white" style={inter}>Explore</h3>
+                <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#F3AF19]" style={inter}>Explore</h3>
                 <div className="space-y-4">
                   {exploreLinks.map(item => (
                     <a key={item.label} href={item.href}
-                      className="block text-[18px] text-white/75 no-underline transition hover:text-[#FFD900]"
+                      className="block text-[18px] text-white/75 no-underline transition hover:text-[#F3AF19]"
                       style={inter}>
                       {item.label}
                     </a>
@@ -190,7 +216,7 @@ export default function Footer() {
                 <div className="space-y-4">
                   {legalLinks.map(item => (
                     <a key={item.label} href={item.href}
-                      className="block text-[18px] text-white/75 no-underline transition hover:text-[#FFD900]"
+                      className="block text-[18px] text-white/75 no-underline transition hover:text-[#F3AF19]"
                       style={inter}>
                       {item.label}
                     </a>
@@ -201,41 +227,38 @@ export default function Footer() {
 
             {/* CONTACT */}
             <div>
-              <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white" style={inter}>Contact</h3>
-              <div className="space-y-10">
+              <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#F3AF19]" style={inter}>Contact</h3>
+              <div className="space-y-8">
                 <div className="flex gap-5 border-b border-white/10 pb-8">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#FFD900]/25 bg-[#FFD900]/10">
-                    <span className="text-[22px] text-[#FFD900]">+</span>
-                  </div>
+                  <ContactIcon name="phone" />
                   <div>
-                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/45" style={inter}>Call Anytime</p>
+                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/55" style={inter}>Call Anytime</p>
                     <p className="text-[18px] font-medium text-white" style={inter}>+1-876-984-5005</p>
                     <p className="text-[18px] font-medium text-white" style={inter}>+1-876-618-0141</p>
                     <p className="text-[18px] font-medium text-white" style={inter}>+1-876-907-3656</p>
                   </div>
                 </div>
                 <div className="flex gap-5 border-b border-white/10 pb-8">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#FFD900]/25 bg-[#FFD900]/10">
-                    <span className="text-[22px] text-[#FFD900]">@</span>
-                  </div>
+                  <ContactIcon name="mail" />
                   <div>
-                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/45" style={inter}>Send Email</p>
+                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/55" style={inter}>Send Email</p>
                     <a href={`mailto:${siteEmail}`} className="text-[18px] font-medium text-white break-all hover:underline" style={inter}>{siteEmail}</a>
                   </div>
                 </div>
-                <div className="flex gap-5">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#FFD900]/25 bg-[#FFD900]/10">
-                    <span className="text-[22px] text-[#FFD900]">*</span>
-                  </div>
+                <div className="flex gap-5 border-b border-white/10 pb-8">
+                  <ContactIcon name="pin" />
                   <div>
-                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/45" style={inter}>Main Office</p>
+                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/55" style={inter}>Main Office</p>
                     <p className="text-[18px] font-medium text-white" style={inter}>1A Marescaux Road</p>
                     <p className="text-[18px] font-medium text-white" style={inter}>Kingston, Jamaica</p>
-                    <div className="mt-5">
-                      <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/45" style={inter}>Opening Hours</p>
-                      <p className="text-[17px] text-white" style={inter}>Monday - Friday: 8:00 am - 4:00 pm</p>
-                      <p className="text-[17px] text-white" style={inter}>Saturday, Sunday: Closed</p>
-                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-5">
+                  <ContactIcon name="clock" />
+                  <div>
+                    <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/55" style={inter}>Opening Hours</p>
+                    <p className="text-[17px] text-white" style={inter}>Monday - Friday: 8:00 am - 4:00 pm</p>
+                    <p className="text-[17px] text-white" style={inter}>Saturday, Sunday: Closed</p>
                   </div>
                 </div>
               </div>
@@ -251,13 +274,13 @@ export default function Footer() {
                 {socials.map((social) => social.href ? (
                   <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1A1600] text-black transition hover:scale-[1.08]">
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:scale-[1.08] hover:border-[#F3AF19] hover:bg-[#F3AF19]/15">
                     <img src={social.img} alt="" className="h-5 w-5" />
                   </a>
                 ) : (
                   <span key={social.name} role="img" aria-disabled="true"
                     aria-label={`${social.name} coming soon`} title={`${social.name} coming soon`}
-                    className="flex h-11 w-11 cursor-not-allowed select-none items-center justify-center rounded-full bg-[#1A1600] opacity-35">
+                    className="flex h-11 w-11 cursor-not-allowed select-none items-center justify-center rounded-full border border-white/15 bg-white/5 opacity-35">
                     <img src={social.img} alt="" className="h-5 w-5" />
                   </span>
                 ))}
@@ -273,7 +296,7 @@ export default function Footer() {
               <p className="text-[15px] text-white/45" style={inter}>
                 Website Designed &amp; Developed by{" "}
                 <a href="https://akutonsolutions.com/" target="_blank" rel="noopener noreferrer"
-                  className="text-[#FFD900] hover:underline">
+                  className="font-semibold text-[#F3AF19] hover:underline">
                   Akuton Solutions
                 </a>
               </p>
@@ -285,7 +308,7 @@ export default function Footer() {
       {/* SCROLL TO TOP */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 z-[1000] flex h-16 w-16 items-center justify-center rounded-full bg-[#FFD900] text-[#040617] shadow-[var(--shadow-4)] transition hover:-translate-y-1"
+        className="fixed bottom-8 right-8 z-[1000] flex h-16 w-16 items-center justify-center rounded-full bg-[#F3AF19] text-[#0B1B36] shadow-[var(--shadow-4)] transition hover:-translate-y-1"
       >
         <span className="text-[26px]">^</span>
       </button>
