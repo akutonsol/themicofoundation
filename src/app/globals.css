@@ -16,7 +16,8 @@ body {
   color: var(--foreground);
   font-family: 'Manrope', Arial, Helvetica, sans-serif;
   width: 100%;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns <body> into a scroll container and breaks position: sticky */
+  overflow-x: clip;
 }
 
 * {
