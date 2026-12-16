@@ -42,3 +42,5 @@ yarn-error.log*
 Thumbs.db
 EOF
  
+# Local editor/tool settings
+.claude/
