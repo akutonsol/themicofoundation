@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
 
@@ -15,30 +15,9 @@ function ArrowIcon({ size = 24, color = "#040617" }) {
   )
 }
 
-function useCountUp(target, duration = 2500, start = false) {
-  const [count, setCount] = useState(0)
-  useEffect(() => {
-    if (!start || !target) return
-    const numTarget = Number(target)
-    if (isNaN(numTarget) || numTarget <= 0) return
-    let startTime = null
-    const step = (timestamp) => {
-      if (!startTime) startTime = timestamp
-      const progress = Math.min((timestamp - startTime) / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setCount(Math.floor(eased * numTarget))
-      if (progress < 1) requestAnimationFrame(step)
-    }
-    requestAnimationFrame(step)
-  }, [start, target, duration])
-  return count
-}
-
 export default function CommunityImpact() {
   const [communityData, setCommunityData] = useState(null)
   const [loading,       setLoading]       = useState(true)
-  const [hasStarted,    setHasStarted]    = useState(false)
-  const ref = useRef(null)
 
   useEffect(() => {
     async function fetchCommunityImpact() {
@@ -53,21 +32,6 @@ export default function CommunityImpact() {
     }
     fetchCommunityImpact()
   }, [])
-
-  useEffect(() => {
-    if (!communityData) return
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setHasStarted(true); observer.disconnect() } },
-      { threshold: 0.05 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [communityData])
-
-  const target = Number(communityData?.counterTarget) || 0
-  const count  = useCountUp(target, 2500, hasStarted)
 
   if (loading) return (
     <section style={{ backgroundColor:'#FFFDF9', padding:'80px 0', minHeight:'760px', display:'flex', alignItems:'center', justifyContent:'center' }}>
@@ -87,7 +51,7 @@ export default function CommunityImpact() {
   const photoRightBottom = urlFor(communityData.photoRightBottom).width(750).url()
 
   return (
-    <section ref={ref} style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
+    <section style={{ backgroundColor:'#FFFDF9', position:'relative', overflow:'hidden' }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
         .comm-desktop { display: flex; padding: 80px 0; min-height: 760px; }
@@ -121,13 +85,7 @@ export default function CommunityImpact() {
           <p style={{ ...inter, fontSize:'24px', fontWeight:600, color:'#040617', letterSpacing:'-0.2px', lineHeight:'34px', textAlign:'center', margin:0 }}>
             {communityData.headline}
           </p>
-          <p style={{ ...inter, fontSize:'clamp(64px, 7vw, 112px)', fontWeight:400, color:'#040617', letterSpacing:'1.5px', lineHeight:1.221, margin:0, textAlign:'center' }}>
-            {count.toLocaleString()}+
-          </p>
           <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'24px', width:'300px' }}>
-            <p style={{ ...inter, fontSize:'19px', fontWeight:400, color:'#040617', letterSpacing:'0.1px', lineHeight:'30px', textAlign:'center', margin:0 }}>
-              {communityData.counterLabel}
-            </p>
             <a href={communityData.buttonLink}
               style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'12px', backgroundColor:'#FFD900', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'100%' }}>
               {communityData.buttonText}
@@ -156,18 +114,9 @@ export default function CommunityImpact() {
           {communityData.headline}
         </motion.p>
 
-        <motion.p
-          initial={{ opacity:0, scale:0.9 }} whileInView={{ opacity:1, scale:1 }} viewport={{ once:true }} transition={{ duration:0.6, delay:0.1 }}
-          style={{ ...inter, fontSize:'64px', fontWeight:400, color:'#040617', letterSpacing:'-1.68px', lineHeight:1.221, margin:0, textAlign:'center', width:'100%' }}>
-          {count.toLocaleString()}+
-        </motion.p>
-
         <motion.div
           initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6, delay:0.2 }}
           style={{ display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', width:'100%' }}>
-          <p style={{ ...inter, fontSize:'18px', fontWeight:400, color:'#040617', letterSpacing:'0.1px', lineHeight:'28px', textAlign:'center', margin:0 }}>
-            {communityData.counterLabel}
-          </p>
           <a href={communityData.buttonLink}
             style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'12px', backgroundColor:'#FFD900', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'100%' }}>
             {communityData.buttonText}

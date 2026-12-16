@@ -12,19 +12,19 @@ export default defineType({
       description: 'Main headline text (e.g., "Join our community for donating...")',
       validation: Rule => Rule.required()
     },
+    // The counter is no longer shown on the site. These fields are hidden but kept,
+    // so the stored values survive if the counter is brought back.
     {
       name: 'counterTarget',
       title: 'Counter Target Number',
       type: 'number',
-      description: 'Target number for animated counter (e.g., 98765)',
-      validation: Rule => Rule.required().min(0)
+      hidden: true,
     },
     {
       name: 'counterLabel',
       title: 'Counter Label',
       type: 'string',
-      description: 'Label below counter (e.g., "People already joined")',
-      validation: Rule => Rule.required()
+      hidden: true,
     },
     {
       name: 'buttonText',
@@ -72,15 +72,7 @@ export default defineType({
   preview: {
     select: {
       title: 'headline',
-      counter: 'counterTarget',
-      label: 'counterLabel'
-    },
-    prepare(selection) {
-      const { title, counter, label } = selection
-      return {
-        title: title,
-        subtitle: `${counter?.toLocaleString()}+ ${label || ''}`
-      }
+      subtitle: 'buttonText'
     }
   }
 })

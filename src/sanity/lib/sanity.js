@@ -117,8 +117,6 @@ export const queries = {
 
   communityImpact: `*[_type == "communityImpact"][0]{
     headline,
-    counterTarget,
-    counterLabel,
     buttonText,
     buttonLink,
     photoLeftTop,
