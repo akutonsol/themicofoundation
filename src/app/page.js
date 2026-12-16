@@ -2,10 +2,9 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Hero from '@/components/home/Hero'
 import TrustedBy from '@/components/home/TrustedBy'
-import Mission from '@/components/home/Mission'
-import LegacyImpactSection from "@/components/home/LegacyImpactSection";
+import FoundationStory from '@/components/home/FoundationStory'
+import CoreValues from '@/components/home/CoreValues'
 import Projects from '@/components/home/Projects'
-import Community from '@/components/home/Community'
 import MarqueeLines from '@/components/home/MarqueeLines'
     import Messages from "@/components/messages/Messages";
 import PeopleImpact from '@/components/home/PeopleImpact'
@@ -27,11 +26,10 @@ export default function Home() {
         <Hero />
         <TrustedBy />
         <FeaturedMessage />
-        <div className="tight-top"><Mission /></div>
-        <LegacyImpactSection />
+        <div className="tight-top"><FoundationStory /></div>
+        <CoreValues />
         <Projects />
         {/*   <Messages />  */}
-        <Community />
         <div className="no-gap"><MarqueeLines /></div>
         <WaysToDonate />
         {/*    <DonationForm showTitle={false} compact={true} /> */}

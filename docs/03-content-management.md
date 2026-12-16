@@ -28,10 +28,10 @@ Only Sanity users with the **Administrator** role can change it. Staff accounts 
 |---|---|---|---|
 | Home | Hero | `hero` | Home page top section, the totals and progress bar |
 | | Trusted By | `trustedBy` | Logo strip |
-| | Mission & Vision | `mission` | Home mission section |
-| | Legacy Impact | `legacyImpact` | Home legacy section |
+| | Mission & Vision | `mission` | Home foundation section: Mission and Vision statements |
+| | Legacy Impact | `legacyImpact` | Home foundation section: headline, milestones, closing quote and the "What is The Mico Foundation?" pop-up |
 | | Projects | `project` | Home, Projects, Project Overview, project pages, donate form, Pledge page, campaigns |
-| | Community Impact | `communityImpact` | Home community section |
+| | Community Impact | `communityImpact` | Home foundation section: supporting line, Join the Community button and the four photos |
 | | Messages Section Settings | `messagesSection` | Headings for messages on Home and `/messages` |
 | | Team Messages / Archived Messages | `teamMessage` | Home, `/messages`, `/messages/archived`, `/messagesdetail/...` |
 | | People Impact | `peopleImpact` | Home quotes |

@@ -71,7 +71,7 @@ A few routes do their data work on the server instead. They matter for SEO and f
 
 | URL | Component(s) | Notes |
 |---|---|---|
-| `/` | `home/*` (Hero, TrustedBy, FeaturedMessage, Mission, LegacyImpactSection, Projects, Community, WaysToDonate, PeopleImpact, NewsEvents, Newsletter, FAQ) | |
+| `/` | `home/*` (Hero, TrustedBy, FeaturedMessage, FoundationStory, CoreValues, Projects, WaysToDonate, PeopleImpact, NewsEvents, Newsletter, FAQ) | |
 | `/about` | `about/AboutUs`, FoundationVideo, Chairmen, SecretaryManager, MagazineSection | |
 | `/history` | `history/HistoryPage` | |
 | `/year1981` | `shared/Year1981Page` | |
