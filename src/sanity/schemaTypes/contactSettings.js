@@ -7,7 +7,7 @@ export default defineType({
   fields: [
     { name: 'heading', title: 'Page Heading', type: 'string', initialValue: 'Contact Form' },
     { name: 'address', title: 'Address', type: 'string', initialValue: '1A Marescaux Road, Kingston 5.' },
-    { name: 'email', title: 'Email', type: 'string', initialValue: 'micofoundation@yahoo.com' },
+    { name: 'email', title: 'Email', type: 'string', description: 'Leave empty to show the site email from Settings → Site Email.' },
     {
       name: 'phones',
       title: 'Phone Numbers',

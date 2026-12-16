@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSiteEmail from "@/lib/useSiteEmail";
 
 const imgLogo = "/images/home/mico-logo-footer.png";
 
@@ -119,6 +120,7 @@ function VisitorCounter() {
 }
 
 export default function Footer() {
+  const siteEmail = useSiteEmail();
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
@@ -216,8 +218,7 @@ export default function Footer() {
                   </div>
                   <div>
                     <p className="mb-2 text-[14px] uppercase tracking-[0.12em] text-white/45" style={inter}>Send Email</p>
-                    <p className="text-[18px] font-medium text-white" style={inter}>info@micofoundation.org</p>
-                    <p className="text-[18px] font-medium text-white" style={inter}>support@micofoundation.org</p>
+                    <a href={`mailto:${siteEmail}`} className="text-[18px] font-medium text-white break-all hover:underline" style={inter}>{siteEmail}</a>
                   </div>
                 </div>
                 <div className="flex gap-5">

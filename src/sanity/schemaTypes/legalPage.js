@@ -31,7 +31,7 @@ export default {
         fields: [
           { name: 'heading', title: 'Heading', type: 'string', validation: Rule => Rule.required() },
           { name: 'body', title: 'Text', type: 'text', rows: 10,
-            description: 'Blank line between paragraphs. Start a line with "- " for a bullet point.' },
+            description: 'Blank line between paragraphs. Start a line with "- " for a bullet point. Type {email} to show the site email from Settings → Site Email.' },
         ],
         preview: { select: { title: 'heading' } },
       }],

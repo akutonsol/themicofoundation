@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSiteEmail from "@/lib/useSiteEmail";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Bell, Calendar, Tag } from "lucide-react";
@@ -40,6 +41,7 @@ function BackgroundGrid() {
 }
 
 export default function AnnouncementDetailPage({ slug }) {
+  const siteEmail = useSiteEmail();
 
   const [announcement, setAnnouncement] = useState(null);
   const [allAnnouncements, setAllAnnouncements] = useState([]);
@@ -279,7 +281,7 @@ export default function AnnouncementDetailPage({ slug }) {
                 Reach out to the MICO Foundation team for more information about this announcement.
               </p>
               <a
-                href="mailto:info@micofoundation.org"
+                href={`mailto:${siteEmail}`}
                 className="mt-7 inline-flex w-full items-center justify-center rounded-[18px] bg-black px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01]"
                 style={inter}
               >

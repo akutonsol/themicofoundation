@@ -4,13 +4,14 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { client, queries } from "@/sanity/lib/sanity";
+import useSiteEmail from "@/lib/useSiteEmail";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticSettings = {
   heading: "Contact Form",
   address: "1A Marescaux Road, Kingston 5.",
-  email: "micofoundation@yahoo.com",
+  email: "",
   phones: ["(876) 929-5260-9", "(876) 665-7788"],
   mapEmbedUrl: "https://maps.google.com/maps?width=100%25&height=600&hl=en&q=1A%20Marescaux%20Road,%20Kingston%205,%20Jamaica&t=&z=16&ie=UTF8&iwloc=B&output=embed",
 };
@@ -42,6 +43,7 @@ function Field({ label, placeholder, textarea = false, value, onChange, error })
 }
 
 export default function ContactUs() {
+  const siteEmail = useSiteEmail();
   const [settings, setSettings] = useState(staticSettings);
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
@@ -142,7 +144,7 @@ export default function ContactUs() {
             </p>
             <p style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: "0 0 14px" }}>
               <Mail size={24} color="#040617" />
-              {settings.email}
+              {settings.email || siteEmail}
             </p>
             <p style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: 0 }}>
               <Phone size={24} color="#040617" />

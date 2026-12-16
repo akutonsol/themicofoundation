@@ -1,12 +1,17 @@
-const DEFAULT_CONTACT_EMAIL = 'donations@themicofoundation.org'
+export const DEFAULT_CONTACT_EMAIL = 'donations@themicofoundation.org'
+export const SITE_EMAIL_QUERY = '*[_id == "donationEmailSettings"][0].contactEmail'
 const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
 
-// The donor-facing contact address, editable in the CMS (Settings → Donation Emails).
-// Falls back to the default so a payment or receipt never fails over this setting.
+export function cleanEmail(value) {
+  const v = String(value || '').trim()
+  return EMAIL.test(v) ? v : DEFAULT_CONTACT_EMAIL
+}
+
+// The site email, editable in the CMS (Settings → Site Email). It is shown everywhere on the site,
+// in thank-you emails and on receipts. Falls back to the default so nothing fails over this setting.
 export async function getContactEmail(sanity) {
   try {
-    const value = String(await sanity.fetch('*[_id == "donationEmailSettings"][0].contactEmail') || '').trim()
-    return EMAIL.test(value) ? value : DEFAULT_CONTACT_EMAIL
+    return cleanEmail(await sanity.fetch(SITE_EMAIL_QUERY))
   } catch (err) {
     console.error('[getContactEmail]', err.message)
     return DEFAULT_CONTACT_EMAIL

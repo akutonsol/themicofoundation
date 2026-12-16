@@ -3,6 +3,7 @@ import { Confetti, ShareGift } from "./Celebrate";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
+import useSiteEmail from "@/lib/useSiteEmail";
 import BlockSelectorCard from "@/components/campaign/BlockSelectorCard";
 
 const imgLocation = "/images/home-static/location-pin.svg";
@@ -487,6 +488,7 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
 }
 
 function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardNumber, cardExpiry, setCardExpiry, cardCvv, setCardCvv, error, loading, isProcessing, paymentSuccess, paymentResult, donationLabel, projectTitle, contributionPct, receiptUrl, onBack, onSubmit, mobile, block, share }) {
+  const siteEmail = useSiteEmail();
   const [tab, setTab] = useState("card");
   const expiryRef = useRef(null);
   const cvvRef = useRef(null);
@@ -734,7 +736,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
               {[
                 ["Location","The Mico University College, Kingston, Jamaica"],
                 ["Office Hours","Monday - Friday, 8:00 AM - 4:00 PM"],
-                ["Email","info@themicofoundationja.org"],
+                ["Email",siteEmail],
               ].map(([k,v]) => (
                 <div key={k} style={{display:"flex",gap:"12px",alignItems:"flex-start",marginBottom:"10px"}}>
                   <span style={{...inter,fontSize:"14px",color:"#6F7181",minWidth:"100px",flexShrink:0}}>{k}</span>

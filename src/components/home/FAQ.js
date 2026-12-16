@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import useSiteEmail from '@/lib/useSiteEmail'
 import { motion, AnimatePresence } from 'framer-motion'
 import { client, queries } from '@/sanity/lib/sanity'
 
@@ -16,6 +17,7 @@ const staticFaqs = [
 ]
 
 export default function FAQ() {
+  const siteEmail = useSiteEmail()
   const [openId, setOpenId] = useState(null)
   const [faqs, setFaqs] = useState(staticFaqs)
 
@@ -67,7 +69,7 @@ export default function FAQ() {
           </h2>
           <p style={{ ...inter }} className="text-base md:text-[24px] text-[#6F7181] tracking-[0.24px] leading-relaxed md:leading-[38px] m-0">
             Have another question? Email us at{' '}
-            <a href="mailto:Mico.help@gmail.com" className="text-[#040617] underline">Mico.help@gmail.com</a>
+            <a href={`mailto:${siteEmail}`} className="text-[#040617] underline">{siteEmail}</a>
           </p>
         </div>
 
