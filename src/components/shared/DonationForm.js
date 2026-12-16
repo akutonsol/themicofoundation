@@ -590,10 +590,13 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
   return (
     <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
       <div style={{display:"flex",borderBottom:"1px solid #E5E6EB"}}>
-        {(block ? [["card","Card"]] : [["card","Card"],["paypal","PayPal"],["inperson","In Person"]]).map(([m,label]) => (
-          <button key={m} onClick={() => setTab(m)}
-            style={{...inter,flex:1,padding:"16px 10px",background:"none",border:"none",borderBottom:tab===m?"2px solid #FFD900":"2px solid transparent",fontSize:mobile?"18px":"22px",color:"#040617",cursor:"pointer",opacity:tab===m?1:0.6,fontWeight:tab===m?600:400,transition:"all 0.2s"}}>
+        {/* PayPal is shown but can't be clicked until the Foundation has its own PayPal donation link. */}
+        {(block ? [["card","Card"]] : [["card","Card"],["paypal","PayPal",true],["inperson","In Person"]]).map(([m,label,off]) => (
+          <button key={m} type="button" disabled={off} aria-disabled={off || undefined} title={off ? "PayPal coming soon" : undefined}
+            onClick={off ? undefined : () => setTab(m)}
+            style={{...inter,flex:1,padding:"16px 10px",background:"none",border:"none",borderBottom:tab===m?"2px solid #FFD900":"2px solid transparent",fontSize:mobile?"18px":"22px",color:"#040617",cursor:off?"not-allowed":"pointer",opacity:off?0.35:(tab===m?1:0.6),fontWeight:tab===m?600:400,transition:"all 0.2s",display:"flex",flexDirection:"column",alignItems:"center",gap:"2px"}}>
             {label}
+            {off && <span style={{fontSize:"11px",fontWeight:500,letterSpacing:"0.04em",textTransform:"uppercase"}}>Coming soon</span>}
           </button>
         ))}
       </div>
@@ -703,6 +706,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
           </div>
         )}
 
+        {/* Not reachable while the PayPal tab is disabled (the old link went to PayPal's general page). */}
         {tab === "paypal" && (
           <div style={{textAlign:"center",padding:"20px 0",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
             <div style={{width:"72px",height:"72px",borderRadius:"50%",backgroundColor:"#EEF4FF",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"32px",fontWeight:700,color:"#003087",fontFamily:"Arial,sans-serif"}}>P</div>
