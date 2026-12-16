@@ -161,7 +161,7 @@ export default function Footer() {
 
             {/* ABOUT */}
             <div>
-              <h3 className="mb-8 text-[44px] font-semibold leading-[0.95] tracking-[-0.05em] text-white" style={inter}>About</h3>
+              <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white" style={inter}>About</h3>
               <p className="max-w-[520px] text-[18px] leading-[1.8] text-white/75" style={inter}>
                 The Mico Foundation supports educational advancement, restoration initiatives,
                 scholarships, and community-centered development projects across Jamaica and
@@ -175,7 +175,7 @@ export default function Footer() {
             {/* EXPLORE */}
             <div className="grid grid-cols-2 gap-12">
               <div>
-                <h3 className="mb-8 text-[44px] font-semibold leading-[0.95] tracking-[-0.05em] text-white" style={inter}>Explore</h3>
+                <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white" style={inter}>Explore</h3>
                 <div className="space-y-4">
                   {exploreLinks.map(item => (
                     <a key={item.label} href={item.href}
@@ -186,7 +186,7 @@ export default function Footer() {
                   ))}
                 </div>
               </div>
-              <div className="pt-[74px]">
+              <div className="pt-[55px]">
                 <div className="space-y-4">
                   {legalLinks.map(item => (
                     <a key={item.label} href={item.href}
@@ -201,7 +201,7 @@ export default function Footer() {
 
             {/* CONTACT */}
             <div>
-              <h3 className="mb-8 text-[44px] font-semibold leading-[0.95] tracking-[-0.05em] text-white" style={inter}>Contact</h3>
+              <h3 className="mb-6 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-white" style={inter}>Contact</h3>
               <div className="space-y-10">
                 <div className="flex gap-5 border-b border-white/10 pb-8">
                   <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#FFD900]/25 bg-[#FFD900]/10">
