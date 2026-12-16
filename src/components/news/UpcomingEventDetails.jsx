@@ -16,29 +16,6 @@ import { client, queries } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-// Fallback static data — slug is a plain string
-const staticEvents = [
-  {
-    id: 1,
-    slug: "mico-future-forward-forum-upcoming",
-    title: "Mico Future Forward Forum",
-    date: "04 July 2025",
-    time: "11 AM UTC",
-    location: "Jamaica, Kingston",
-    contactName: "Mico Foundation Events Team",
-    email: "events@micofoundation.org",
-    phone: "+1 (876) 000-0000",
-    image: "",
-    description: "Join us for an inspiring day of talks, workshops, and networking focused on the future of education in the Caribbean.",
-    details: [
-      "Keynote presentations from education and community leaders.",
-      "Panel discussions focused on innovation, access, and student success.",
-      "Networking opportunities with alumni, partners, sponsors, and stakeholders.",
-      "Opportunities to learn how to support future Mico Foundation initiatives.",
-    ],
-  },
-];
-
 function BackgroundGrid() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -89,7 +66,7 @@ export default function UpcomingEventDetails({ slug }) {
           });
           console.log('✅ Loaded event from CMS:', eventData.title);
         } else {
-          setEvent(staticEvents[0]);
+          setEvent(null);
           console.log('ℹ️ Using static event data');
         }
 
@@ -98,7 +75,7 @@ export default function UpcomingEventDetails({ slug }) {
         }
       } catch (error) {
         console.error('Error fetching event:', error);
-        setEvent(staticEvents[0]);
+        setEvent(null);
       } finally {
         setLoading(false);
       }
@@ -107,7 +84,7 @@ export default function UpcomingEventDetails({ slug }) {
     if (slug) {
       fetchEvent();
     } else {
-      setEvent(staticEvents[0]);
+      setEvent(null);
       setLoading(false);
     }
   }, [slug]);

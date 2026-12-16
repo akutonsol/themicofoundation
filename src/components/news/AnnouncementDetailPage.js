@@ -8,20 +8,6 @@ import { client, queries } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-// Fallback static data
-const staticAnnouncements = [
-  {
-    id: 1,
-    slug: "mico-foundation-annual-scholarship-2025",
-    title: "MICO Foundation Opens Annual Scholarship Applications for 2025",
-    category: "Scholarship",
-    date: "24 May 2025",
-    excerpt: "The MICO Foundation is pleased to announce the opening of applications for its 2025 Annual Scholarship Programme.",
-    content: `The MICO Foundation is pleased to announce the opening of applications for its 2025 Annual Scholarship Programme. This initiative supports outstanding Jamaican students pursuing careers in education, community development, and the social sciences.\n\nEligible applicants must be Jamaican nationals currently enrolled in or accepted to an accredited tertiary institution. Preference will be given to students demonstrating strong academic achievement, community involvement, and financial need.\n\nApplications are open from June 1st through August 31st, 2025. Successful recipients will be notified by October 2025 and will receive support for the 2025–2026 academic year.\n\nFor full eligibility criteria and application instructions, contact the MICO Foundation office or visit our official website.`,
-    image: "",
-  },
-];
-
 function BackgroundGrid() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -78,7 +64,7 @@ export default function AnnouncementDetailPage({ slug }) {
           });
           console.log("✅ Loaded announcement from CMS:", announcementData.title);
         } else {
-          setAnnouncement(staticAnnouncements[0]);
+          setAnnouncement(null);
           console.log("ℹ️ Using static announcement data");
         }
 
@@ -87,7 +73,7 @@ export default function AnnouncementDetailPage({ slug }) {
         }
       } catch (error) {
         console.error("Error fetching announcement:", error);
-        setAnnouncement(staticAnnouncements[0]);
+        setAnnouncement(null);
       } finally {
         setLoading(false);
       }
@@ -96,7 +82,7 @@ export default function AnnouncementDetailPage({ slug }) {
     if (slug) {
       fetchAnnouncement();
     } else {
-      setAnnouncement(staticAnnouncements[0]);
+      setAnnouncement(null);
       setLoading(false);
     }
   }, [slug]);

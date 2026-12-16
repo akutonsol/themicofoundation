@@ -8,19 +8,6 @@ import { client, queries } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-const staticNewsItems = [
-  {
-    id: 1,
-    slug: "lady-mico-charity-breaks-historical-barrier",
-    title: "The Lady Mico Charity – Breaks Its Historical Barrier",
-    excerpt: "The Lady Mico Charity made a significant historical change in 1984 when it invited a Jamaican citizen into the membership of its 300 year old Charity.",
-    content: `The Lady Mico Charity, now the Lady Mico Trust, made a significant historical change in 1984 when it invited to the membership of its 300 year old Charity a Jamaican citizen and Principal of its only surviving Caribbean education institution, Professor, the Honourable Errol Lawrence Miller.\n\nThis appointment made by the then chairman Mr. Henry Buxton was unprecedented as no member other than the descendants of Sir Thomas Fowell Buxton, the first chair of the Charity or persons external to the United Kingdom, were made trustees of the Lady Mico Charity.`,
-    date: "04 July 2025",
-    location: "Jamaica, Kingston",
-    image: "",
-  },
-];
-
 function BackgroundGrid() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -65,7 +52,7 @@ export default function NewsDetailPage({ slug }) {
           });
           console.log('✅ Loaded article from CMS:', articleData.title);
         } else {
-          setArticle(staticNewsItems[0]);
+          setArticle(null);
           console.log('ℹ️ Using static article data');
         }
 
@@ -74,7 +61,7 @@ export default function NewsDetailPage({ slug }) {
         }
       } catch (error) {
         console.error('Error fetching article:', error);
-        setArticle(staticNewsItems[0]);
+        setArticle(null);
       } finally {
         setLoading(false);
       }
@@ -83,7 +70,7 @@ export default function NewsDetailPage({ slug }) {
     if (slug) {
       fetchArticle();
     } else {
-      setArticle(staticNewsItems[0]);
+      setArticle(null);
       setLoading(false);
     }
   }, [slug]);

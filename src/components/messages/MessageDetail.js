@@ -9,43 +9,6 @@ import PortraitPlaceholder from "@/components/shared/PortraitPlaceholder";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-const staticMessages = [
-  {
-    slug: "burchell-duhaney-message",
-    role: "Secretary Manager",
-    name: "Mr. Burchell Duhaney J.P.",
-    image: "",
-    intro: "I am indeed happy to lead the management team of The Mico Foundation at this time when The Mico University College is on the verge of changing its status to full university.",
-    body: [
-      "The Mico Foundation continues to play a vital role in safeguarding the legacy, mission, and future development of The Mico University College.",
-      "As we continue this journey, we remain focused on strengthening our institutional partnerships, supporting strategic projects, and ensuring that future generations inherit an educational environment that reflects excellence, resilience, and opportunity.",
-      "We are grateful to our donors, alumni, trustees, partners, and friends who continue to support the Foundation's work.",
-    ],
-  },
-  {
-    slug: "karl-james-message",
-    role: "Trustee",
-    name: "Dr. R. Karl James CD.",
-    image: "",
-    intro: "The work of The Mico Foundation is deeply connected to educational stewardship, legacy, and service.",
-    body: [
-      "Our responsibility is to protect the mission entrusted to us while supporting the continued development of one of the Caribbean's most important educational institutions.",
-      "Through thoughtful leadership and sustained support, we aim to strengthen opportunities for students, educators, and the wider community.",
-    ],
-  },
-  {
-    slug: "sylvester-tulloch-message",
-    role: "Chairman",
-    name: "Dr. Sylvester Tulloch, CD.",
-    image: "",
-    intro: "Leadership, service, and education remain at the center of our work as a Foundation.",
-    body: [
-      "The Mico Foundation stands on a proud legacy of educational impact. Our goal is to ensure that legacy continues with strength, vision, and accountability.",
-      "We invite our community to continue walking with us as we support meaningful projects and institutional advancement.",
-    ],
-  },
-];
-
 export default function MessageDetail({ slug }) {
   const [message,     setMessage]     = useState(null);
   const [allMessages, setAllMessages] = useState([]);
@@ -74,20 +37,20 @@ export default function MessageDetail({ slug }) {
               : [],
           });
         } else {
-          setMessage(staticMessages.find(m => m.slug === slug) || staticMessages[0]);
+          setMessage(null);
         }
-        setAllMessages(allData?.length ? allData : staticMessages.map(m => ({ slug: m.slug, name: m.name })));
+        setAllMessages(allData?.length ? allData : []);
       } catch {
-        setMessage(staticMessages.find(m => m.slug === slug) || staticMessages[0]);
-        setAllMessages(staticMessages.map(m => ({ slug: m.slug, name: m.name })));
+        setMessage(null);
+        setAllMessages([]);
       } finally {
         setLoading(false);
       }
     }
     if (slug) fetchMessage();
     else {
-      setMessage(staticMessages[0]);
-      setAllMessages(staticMessages.map(m => ({ slug: m.slug, name: m.name })));
+      setMessage(null);
+      setAllMessages([]);
       setLoading(false);
     }
   }, [slug]);
