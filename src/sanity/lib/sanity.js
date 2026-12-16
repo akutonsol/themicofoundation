@@ -157,7 +157,7 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true && a
     order
   }`,
 
-  messageBySlug: (slug) => `*[_type == "teamMessage" && slug.current == "${slug}" && approved == true][0] {
+  messageBySlug: `*[_type == "teamMessage" && slug.current == $slug && approved == true][0] {
     _id,
     name,
     role,
@@ -220,7 +220,7 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true && a
   }`,
 
   // FIX: slug returned as plain string
-  newsArticleBySlug: (slug) => `*[_type == "newsEvent" && slug.current == "${slug}" && approved == true][0] {
+  newsArticleBySlug: `*[_type == "newsEvent" && slug.current == $slug && approved == true][0] {
     _id,
     title,
     "slug": slug.current,
@@ -241,7 +241,7 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true && a
     date
   }`,
 
-  upcomingEventBySlug: (slug) => `*[_type == "newsEvent" && slug.current == "${slug}" && type == "upcoming" && approved == true][0] {
+  upcomingEventBySlug: `*[_type == "newsEvent" && slug.current == $slug && type == "upcoming" && approved == true][0] {
     _id,
     title,
     "slug": slug.current,
@@ -265,7 +265,7 @@ messages: `*[_type == "teamMessage" && isActive == true && approved == true && a
   }`,
 
 
-  announcementBySlug: (slug) => `*[_type == "announcement" && slug.current == "${slug}"][0] {
+  announcementBySlug: `*[_type == "announcement" && slug.current == $slug][0] {
     _id,
     title,
     "slug": slug.current,

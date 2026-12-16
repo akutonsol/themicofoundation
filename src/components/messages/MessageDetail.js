@@ -54,7 +54,7 @@ export default function MessageDetail({ slug }) {
   useEffect(() => {
     async function fetchMessage() {
       try {
-        const messageData = await client.fetch(queries.messageBySlug(slug));
+        const messageData = await client.fetch(queries.messageBySlug, { slug });
         // Prev/next navigation stays within the same list (current or archived)
         const allData = await client.fetch(
           messageData?.archived ? queries.allArchivedMessages : queries.allMessages

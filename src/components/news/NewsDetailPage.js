@@ -52,7 +52,7 @@ export default function NewsDetailPage({ slug }) {
     async function fetchArticle() {
       try {
         const [articleData, articlesData] = await Promise.all([
-          client.fetch(queries.newsArticleBySlug(slug)),
+          client.fetch(queries.newsArticleBySlug, { slug }),
           client.fetch(queries.allNewsArticles)
         ]);
 

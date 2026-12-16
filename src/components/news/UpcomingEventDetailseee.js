@@ -75,7 +75,7 @@ export default function UpcomingEventDetails({ slug }) {
     async function fetchEvent() {
       try {
         const [eventData, eventsData] = await Promise.all([
-          client.fetch(queries.upcomingEventBySlug(slug)),
+          client.fetch(queries.upcomingEventBySlug, { slug }),
           client.fetch(queries.allUpcomingEvents)
         ]);
 
