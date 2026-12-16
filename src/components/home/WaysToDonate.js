@@ -198,7 +198,7 @@ export default function WaysToDonate() {
           <motion.div className="mwg-panel" style={{ background: C.ivory }}
             initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, delay: 0.08 }}>
             <div className="mwg-scroll">
-              <h2 style={{ ...sans, fontWeight: 300, fontSize: 'clamp(38px, 3.3vw, 50px)', lineHeight: 1.16, color: C.ink, margin: '0 0 30px', letterSpacing: '-0.8px' }}>
+              <h2 style={{ ...sans, fontWeight: 300, fontSize: 'clamp(30px, 2.8vw, 42px)', lineHeight: 1.16, color: C.ink, margin: '0 0 30px', letterSpacing: '-0.8px' }}>
                 Give by bank deposit or in person
               </h2>
               <div style={{ height: '1.5px', background: C.ink }} />

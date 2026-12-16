@@ -140,7 +140,7 @@ export default function FoundationStory() {
         .fs-brand-rule { width: 1px; align-self: stretch; background: rgba(255,255,255,0.28); }
         .fs-heritage { margin: 0; max-width: 190px; font-size: 14px; font-weight: 700; letter-spacing: 0.28em; line-height: 1.75; text-transform: uppercase; }
         .fs-heritage::after { content: ''; display: block; width: 96px; height: 3px; margin-top: 12px; background: var(--fs-gold); border-radius: 2px; }
-        .fs-headline { margin: 0; color: #FFFFFF; font-weight: 700; font-size: clamp(38px, 3.05vw, 58px); line-height: 1.08; letter-spacing: -0.5px; }
+        .fs-headline { margin: 0; color: #FFFFFF; font-weight: 700; font-size: clamp(32px, 2.6vw, 46px); line-height: 1.08; letter-spacing: -0.5px; }
         .fs-gold { color: var(--fs-gold); }
         .fs-intro { margin: 0; max-width: 560px; font-size: clamp(17px, 1.25vw, 21px); line-height: 1.6; color: rgba(255,255,255,0.86); }
         .fs-cta { display: inline-flex; align-items: center; gap: 14px; width: fit-content; padding: 17px 34px; border-radius: 999px; text-decoration: none; font-size: 17px; font-weight: 700; color: var(--fs-ink);

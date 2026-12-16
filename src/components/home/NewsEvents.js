@@ -128,7 +128,7 @@ export default function NewsEvents() {
         <img src={imgSparkle} alt="" style={{ position:'absolute', top:'713px', left:'-22px', width:'523px', pointerEvents:'none', opacity:0.3, zIndex:0 }} />
 
         <motion.h2 initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6 }}
-          style={{ ...inter, fontSize:'clamp(2.25rem,3.8vw,3.5rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'96.93%', textAlign:'center', margin:'0 0 60px', textTransform:'capitalize', position:'relative', zIndex:1 }}>
+          style={{ ...inter, fontSize:'clamp(1.9rem,3vw,2.625rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'96.93%', textAlign:'center', margin:'0 0 60px', textTransform:'capitalize', position:'relative', zIndex:1 }}>
           Live News &amp; Events
         </motion.h2>
 
@@ -198,7 +198,7 @@ export default function NewsEvents() {
 
       {/* ── MOBILE ──────────────────────────────────────────────────────────── */}
       <div className="news-mobile" style={{ flexDirection:'column', gap:'18px', alignItems:'center', padding:'48px 24px 60px', position:'relative', zIndex:1 }}>
-        <h2 style={{ ...inter, fontSize:'40px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'46px', textAlign:'center', margin:0, width:'100%' }}>
+        <h2 style={{ ...inter, fontSize:'32px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', textAlign:'center', margin:0, width:'100%' }}>
           Live News &amp; Events
         </h2>
 

@@ -207,7 +207,7 @@ export default function FeaturedMessage() {
           </div>
 
           {/* Heading */}
-          <h2 style={{ ...inter, fontSize:'clamp(2.8rem,4.5vw,5rem)', fontWeight:800, color:'#040617', letterSpacing:'-2px', lineHeight:'0.95', margin:'0 0 40px' }}>
+          <h2 style={{ ...inter, fontSize:'clamp(2rem,3.2vw,2.75rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'0.95', margin:'0 0 40px' }}>
             Message from<br />
             <span style={{ color:'#FFD900' }}>the Foundation</span>
           </h2>
@@ -273,7 +273,7 @@ export default function FeaturedMessage() {
           <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(255,217,0,0.1)', border:'1px solid rgba(255,217,0,0.25)', padding:'6px 14px', borderRadius:'100px', letterSpacing:'0.12em', textTransform:'uppercase', display:'inline-block', marginBottom:'20px' }}>
             Message from Chairman of the Board
           </span>
-          <h2 style={{ ...inter, fontSize:'40px', fontWeight:800, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
+          <h2 style={{ ...inter, fontSize:'32px', fontWeight:800, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
             Message from<br />
             <span style={{ color:'#FFD900' }}>the Foundation</span>
           </h2>
