@@ -4,14 +4,15 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 import LeadershipNarrative from "./LeadershipNarrative";
+import PortraitPlaceholder from "@/components/shared/PortraitPlaceholder";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticChairmen = [
-  { id: 1, years: "1981 - 1986", name: "Colonel Lemuel Lindo, OD, JP.", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
-  { id: 2, years: "1989 - 1994", name: "Major Neil Dwyer", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
-  { id: 3, years: "1999 - 2015", name: "Professor Neville Ying, CD.", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
-  { id: 4, years: "2015 - Present", name: "Dr. Sylvester Tulloch, CD", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
+  { id: 1, years: "1981 - 1986", name: "Colonel Lemuel Lindo, OD, JP.", image: null },
+  { id: 2, years: "1989 - 1994", name: "Major Neil Dwyer", image: null },
+  { id: 3, years: "1999 - 2015", name: "Professor Neville Ying, CD.", image: null },
+  { id: 4, years: "2015 - Present", name: "Dr. Sylvester Tulloch, CD", image: null },
 ];
 
 function BackgroundGrid() {
@@ -45,7 +46,7 @@ export default function Chairmen() {
             id: p._id,
             years: p.years,
             name: p.name,
-            image: p.photo ? urlFor(p.photo).width(600).url() : staticChairmen[0].image,
+            image: p.photo ? urlFor(p.photo).width(600).url() : null,
           })));
         }
       } catch (error) {
@@ -75,7 +76,11 @@ export default function Chairmen() {
               viewport={{ once: true }} transition={{ duration: 0.55, delay: index * 0.08 }}
             >
               <div className="overflow-hidden rounded-[18px] border border-[rgba(4,6,23,0.07)] bg-white" style={{ boxShadow: "var(--shadow-2)" }}>
-                <img src={person.image} alt={person.name} className="aspect-[4/5] w-full object-cover object-top" />
+                {person.image ? (
+                  <img src={person.image} alt={person.name} className="aspect-[4/5] w-full object-cover object-top" />
+                ) : (
+                  <PortraitPlaceholder name={person.name} className="aspect-[4/5] w-full" />
+                )}
               </div>
               <p className="mt-4 text-[15px] leading-[1.2] text-[#7A7D8B]" style={inter}>{person.years}</p>
               <h3 className="mt-1 text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#040617] lg:text-[20px]" style={inter}>{person.name}</h3>

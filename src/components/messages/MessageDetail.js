@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
+import PortraitPlaceholder from "@/components/shared/PortraitPlaceholder";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
@@ -13,7 +14,7 @@ const staticMessages = [
     slug: "burchell-duhaney-message",
     role: "Secretary Manager",
     name: "Mr. Burchell Duhaney J.P.",
-    image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg",
+    image: "",
     intro: "I am indeed happy to lead the management team of The Mico Foundation at this time when The Mico University College is on the verge of changing its status to full university.",
     body: [
       "The Mico Foundation continues to play a vital role in safeguarding the legacy, mission, and future development of The Mico University College.",
@@ -36,7 +37,7 @@ const staticMessages = [
     slug: "sylvester-tulloch-message",
     role: "Chairman",
     name: "Dr. Sylvester Tulloch, CD.",
-    image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg",
+    image: "",
     intro: "Leadership, service, and education remain at the center of our work as a Foundation.",
     body: [
       "The Mico Foundation stands on a proud legacy of educational impact. Our goal is to ensure that legacy continues with strength, vision, and accountability.",
@@ -178,8 +179,12 @@ export default function MessageDetail({ slug }) {
                 <div style={{ width:"4px", borderRadius:"4px", backgroundColor:"#FFD900", flexShrink:0, alignSelf:"stretch" }} />
                 <div style={{ flex:1 }}>
                   <div style={{ borderRadius:"0 20px 0 0", overflow:"hidden" }}>
-                    <img src={message.panelImage || message.image || "/images/home/holness.jpg"} alt={message.name}
-                      style={{ width:"100%", height:"500px", objectFit:"cover", objectPosition:"top", display:"block" }} />
+                    {message.panelImage || message.image ? (
+                      <img src={message.panelImage || message.image} alt={message.name}
+                        style={{ width:"100%", height:"500px", objectFit:"cover", objectPosition:"top", display:"block" }} />
+                    ) : (
+                      <PortraitPlaceholder name={message.name} style={{ width:"100%", height:"500px", fontSize:"6rem" }} />
+                    )}
                   </div>
                   <div style={{ backgroundColor:"#040617", padding:"22px 26px", borderRadius:"0 0 20px 0" }}>
                     <h3 style={{ ...inter, fontSize:"24px", fontWeight:700, color:"white", letterSpacing:"-0.3px", lineHeight:1.2, margin:"0 0 6px" }}>

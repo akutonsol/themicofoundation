@@ -4,13 +4,14 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { client, urlFor, queries } from "@/sanity/lib/sanity";
 import LeadershipNarrative from "./LeadershipNarrative";
+import PortraitPlaceholder from "@/components/shared/PortraitPlaceholder";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
 const staticManagers = [
-  { id: 1, years: "1987 - 2000", name: "Mr. Irvin Montague", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
-  { id: 2, years: "2001 - 2018", name: "Laban Roomes", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
-  { id: 3, years: "2018 - Present", name: "Burchell Duhaney", image: "https://www.micofoundation.org/wp-content/uploads/2023/09/Dr.-Sylvester-Tulloch-CD.jpg" },
+  { id: 1, years: "1987 - 2000", name: "Mr. Irvin Montague", image: null },
+  { id: 2, years: "2001 - 2018", name: "Laban Roomes", image: null },
+  { id: 3, years: "2018 - Present", name: "Burchell Duhaney", image: null },
 ];
 
 function BackgroundGrid() {
@@ -45,7 +46,7 @@ export default function SecretaryManager() {
             id: p._id,
             years: p.years,
             name: p.name,
-            image: p.photo ? urlFor(p.photo).width(600).url() : staticManagers[0].image,
+            image: p.photo ? urlFor(p.photo).width(600).url() : null,
           })));
         }
       } catch (error) {
@@ -76,7 +77,11 @@ export default function SecretaryManager() {
               className="max-w-[280px]"
             >
               <div className="overflow-hidden rounded-[18px] border border-[rgba(4,6,23,0.07)] bg-white" style={{ boxShadow: "var(--shadow-2)" }}>
-                <img src={person.image} alt={person.name} className="h-[300px] w-full object-cover object-top" />
+                {person.image ? (
+                  <img src={person.image} alt={person.name} className="h-[300px] w-full object-cover object-top" />
+                ) : (
+                  <PortraitPlaceholder name={person.name} className="h-[300px] w-full" />
+                )}
               </div>
               <p className="mt-4 text-[15px] leading-[1.2] text-[#7A7D8B]" style={inter}>{person.years}</p>
               <h3 className="mt-1 text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#040617] lg:text-[20px]" style={inter}>{person.name}</h3>
