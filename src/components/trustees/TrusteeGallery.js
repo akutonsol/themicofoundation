@@ -41,7 +41,7 @@ export default function TrusteeGallery() {
         .tg-body { padding:18px 20px 22px; }
         .tg-card-title { font-size:20px; font-weight:600; letter-spacing:-.02em; color:#040617; margin:0; }
         .tg-card-desc { margin:8px 0 0; font-size:15px; line-height:1.6; color:#6F7181; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-        .tg-lb { position:fixed; inset:0; z-index:200; background:rgba(4,6,23,.88); display:flex; align-items:center; justify-content:center; padding:24px; }
+        .tg-lb { position:fixed; inset:0; z-index:200; background:rgba(11,27,54,.92); display:flex; align-items:center; justify-content:center; padding:24px; }
         .tg-lb-box { max-width:min(1100px,100%); max-height:100%; overflow:auto; background:#fff; border-radius:18px; position:relative; }
         .tg-lb-img { width:100%; max-height:70vh; object-fit:contain; background:#040617; display:block; }
         .tg-lb-body { padding:20px 28px 26px; }

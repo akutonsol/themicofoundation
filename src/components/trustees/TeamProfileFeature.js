@@ -34,12 +34,13 @@ function TrusteeCard({ member, index, onOpen }) {
 
 function ProfileModal({ member, onClose }) {
   useEffect(() => {
+    if (!member) return;
     const onKey = e => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
-  }, [onClose]);
+  }, [member, onClose]);
 
   return (
     <AnimatePresence>
@@ -135,7 +136,7 @@ export default function TeamProfileFeature() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
-        .ct-section { position: relative; overflow: hidden; background: #05121F; padding: clamp(64px,8vw,110px) clamp(24px,5vw,80px); }
+        .ct-section { position: relative; overflow: hidden; background: #0B1B36; padding: clamp(64px,8vw,110px) clamp(24px,5vw,80px); }
         .ct-section::before { content:''; position:absolute; top:-180px; right:-140px; width:520px; height:520px; border-radius:50%; background: radial-gradient(circle, rgba(243,175,25,0.10) 0%, rgba(243,175,25,0) 70%); pointer-events:none; }
         .ct-inner { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; }
 
@@ -159,22 +160,22 @@ export default function TeamProfileFeature() {
         @media (max-width: 640px)  { .ct-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
         .ct-card { display:flex; flex-direction:column; text-align:left; padding:0; background:none; border:none; cursor:pointer; }
-        .ct-img-wrap { position:relative; width:100%; aspect-ratio: 4/5; border-radius:18px; overflow:hidden; background:#0d1b2e; border:1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-dark-2); transition: box-shadow var(--dur-base) var(--ease-emphasized); }
+        .ct-img-wrap { position:relative; width:100%; aspect-ratio: 4/5; border-radius:18px; overflow:hidden; background:#102445; border:1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-dark-2); transition: box-shadow var(--dur-base) var(--ease-emphasized); }
         .ct-card:hover .ct-img-wrap { box-shadow: var(--shadow-dark-4), var(--glow-gold-soft); }
         .ct-img { width:100%; height:100%; object-fit:cover; object-position: top center; transition: transform .5s ease, filter .4s ease; filter: grayscale(0.15); }
         .ct-card:hover .ct-img { transform: scale(1.05); filter: grayscale(0); }
         .ct-img-wrap::after { content:''; position:absolute; inset:0; border-radius:18px; box-shadow: inset 0 0 0 0 rgba(243,175,25,0); transition: box-shadow .3s ease; pointer-events:none; }
         .ct-card:hover .ct-img-wrap::after { box-shadow: inset 0 0 0 2px rgba(243,175,25,0.85); }
-        .ct-view { position:absolute; left:0; right:0; bottom:0; padding:34px 16px 14px; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; color:#F3AF19; background:linear-gradient(to top, rgba(11,27,54,0.9), rgba(4,6,23,0)); opacity:0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+        .ct-view { position:absolute; left:0; right:0; bottom:0; padding:34px 16px 14px; font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em; color:#F3AF19; background:linear-gradient(to top, rgba(11,27,54,0.9), rgba(11,27,54,0)); opacity:0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
         .ct-card:hover .ct-view { opacity:1; transform: translateY(0); }
         .ct-meta { padding: 14px 2px 0; }
         .ct-name { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.1vw,18px); font-weight:700; letter-spacing:-0.02em; line-height:1.2; color:#fff; margin:0; }
         .ct-role { font-family:'Manrope',sans-serif; font-size:13px; font-weight:500; color:rgba(255,255,255,0.5); margin:4px 0 0; }
 
-        .ct-overlay { position:fixed; inset:0; background:rgba(3,6,15,0.72); backdrop-filter:blur(5px); z-index:4000; }
+        .ct-overlay { position:fixed; inset:0; background:rgba(11,27,54,0.72); backdrop-filter:blur(5px); z-index:4000; }
         .ct-modal-wrap { position:fixed; inset:0; z-index:4001; display:flex; align-items:center; justify-content:center; padding: clamp(16px,4vw,48px); }
-        .ct-modal { position:relative; width:100%; max-width:880px; max-height:88vh; overflow:hidden; background:#0A1728; border:1px solid rgba(243,175,25,0.22); border-radius:24px; display:grid; grid-template-columns: 0.9fr 1.1fr; box-shadow:0 40px 100px rgba(0,0,0,0.6); }
-        .ct-modal-img { background:#0d1b2e; }
+        .ct-modal { position:relative; width:100%; max-width:880px; max-height:88vh; overflow:hidden; background:#102445; border:1px solid rgba(243,175,25,0.22); border-radius:24px; display:grid; grid-template-columns: 0.9fr 1.1fr; box-shadow:0 40px 100px rgba(0,0,0,0.6); }
+        .ct-modal-img { background:#102445; }
         .ct-modal-img img { width:100%; height:100%; object-fit:cover; object-position: top center; display:block; }
         .ct-modal-body { padding: clamp(32px,4vw,48px); overflow-y:auto; }
         .ct-modal-eyebrow { font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#F3AF19; margin:0 0 12px; }
@@ -183,7 +184,7 @@ export default function TeamProfileFeature() {
         .ct-modal-divider { height:1px; background:rgba(255,255,255,0.1); margin: clamp(22px,3vw,30px) 0; }
         .ct-modal-bio { font-size: clamp(15px,1.3vw,17px); line-height:1.75; color:rgba(255,255,255,0.72); margin:0; }
         .ct-modal-email { display:inline-block; margin-top:26px; font-size:14px; font-weight:600; color:#F3AF19; text-decoration:none; border-bottom:1px solid rgba(243,175,25,0.4); padding-bottom:2px; }
-        .ct-close { position:absolute; top:16px; right:16px; z-index:2; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.18); background:rgba(10,23,40,0.7); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: background .2s; }
+        .ct-close { position:absolute; top:16px; right:16px; z-index:2; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.18); background:rgba(11,27,54,0.7); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: background .2s; }
         .ct-close:hover { background:rgba(255,255,255,0.14); }
         .ct-close svg { width:20px; height:20px; }
         @media (max-width: 720px) {
