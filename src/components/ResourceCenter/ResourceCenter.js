@@ -28,13 +28,15 @@ const staticCategories = [
 ]
 
 
+// "2026-05-20T06:18:00Z" -> "20 May 2026" (Jamaica time). Anything that is not a
+// valid date is shown as it was typed.
 function formatDate(dateStr) {
   if (!dateStr) return ''
-  try {
-    return new Date(dateStr).toLocaleDateString('en-GB', {
-      day: '2-digit', month: 'long', year: 'numeric'
-    })
-  } catch { return dateStr }
+  const d = new Date(dateStr)
+  if (isNaN(d)) return dateStr
+  return d.toLocaleDateString('en-GB', {
+    day: '2-digit', month: 'long', year: 'numeric', timeZone: 'America/Jamaica',
+  })
 }
 
 function Field({ label, children }) {
@@ -166,12 +168,12 @@ export default function ResourceCenter() {
             theme: cat.theme || 'yellow',
             topLabel: cat.topLabel,
             bottomLabel: cat.bottomLabel,
-            date: cat.date || '',
+            date: formatDate(cat.date),
             title: cat.title,
             desc: cat.description,
             files: (cat.files || []).map(f => ({
               title: f.title,
-              date: f.date || '',
+              date: formatDate(f.date),
               fileUrl: f.file?.asset?.url || '#',
             }))
           })))
