@@ -100,7 +100,7 @@ function NewsCard({ item }) {
               )}
             </div>
             <h3
-              className="mt-3 max-w-[900px] text-[28px] font-semibold leading-[1.05] tracking-[-0.05em] text-[#040617] sm:text-[34px] lg:text-[44px]"
+              className="mt-3 max-w-[900px] text-[28px] font-semibold leading-[1.05] tracking-[-0.05em] text-[#040617] sm:text-[34px]"
               style={inter}
             >
               {item.title}
