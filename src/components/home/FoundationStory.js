@@ -206,7 +206,7 @@ export default function FoundationStory() {
         @media (max-width: 768px) {
           .fs-brand img { width: 92px; }
           .fs-heritage { font-size: 12px; }
-          .fs-headline { font-size: 38px; }
+          .fs-headline { font-size: 32px; }
           .fs-cta { width: 100%; justify-content: center; }
           .fs-mv { grid-template-columns: 1fr; gap: 36px; }
           .fs-mv-rule { height: 1px; background: linear-gradient(90deg, rgba(243,175,25,0) 0%, var(--fs-gold) 20%, var(--fs-gold) 80%, rgba(243,175,25,0) 100%); }
