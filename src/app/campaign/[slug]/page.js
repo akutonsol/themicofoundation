@@ -7,6 +7,7 @@ import Brick, { BrickStyles } from "@/components/campaign/Brick";
 import LiveFeedPanel from "@/components/live/LiveFeedPanel";
 import { getCampaignPageData } from "@/lib/blockCampaign";
 import { urlFor } from "@/sanity/lib/sanity";
+import { pageMeta, clip } from "@/lib/seo";
 
 // Live counts (blocks claimed, raised) — refresh at most every 30 seconds.
 export const revalidate = 30;
@@ -17,10 +18,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const data = await getCampaignPageData(slug);
   if (!data) return {};
-  return {
+  const hero = data.project.image ? urlFor(data.project.image).width(1200).height(630).fit("crop").url() : undefined;
+  return pageMeta({
     title: data.content.headline,
-    description: data.content.intro || `Donate a block to ${data.project.title} and have your name engraved on the Wall of Honour.`,
-  };
+    description: clip(data.content.intro) || `Donate a block to ${data.project.title} and have your name engraved on the Wall of Honour.`,
+    path: `/campaign/${slug}`, image: hero,
+  });
 }
 
 export default async function CampaignPage({ params }) {

@@ -5,8 +5,20 @@ import DonationForm from "@/components/shared/DonationForm";
 import CampaignCallout from "@/components/campaign/CampaignCallout";
 import { getCampaignPageData } from "@/lib/blockCampaign";
 import LiveFeedPanel from "@/components/live/LiveFeedPanel";
+import { pageMeta, clip, SITE_NAME } from "@/lib/seo";
+import { getProject } from "@/lib/seoData";
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const p = await getProject(slug);
+  if (!p) return {};
+  return pageMeta({
+    title: p.title, description: clip(p.description) || `${p.title}, a project of ${SITE_NAME}.`,
+    path: `/projectdetail/${slug}`, image: p.imageUrl,
+  });
+}
 
 export default async function Page({ params }) {
   const { slug } = await params;

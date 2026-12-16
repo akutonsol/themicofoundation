@@ -17,6 +17,8 @@ import FAQ from '@/components/home/FAQ'
 import DonationForm from "@/components/shared/DonationForm";
 import FeaturedMessage from "@/components/home/FeaturedMessage";
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default function Home() {
   return (
     <main>

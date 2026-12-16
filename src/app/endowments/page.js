@@ -4,6 +4,9 @@ import EndowmentLegacy from '@/components/endowments/EndowmentLegacy';
 import EndowmentHero from '@/components/endowments/EndowmentHero';
 import MarqueeLines    from '@/components/home/MarqueeLines'  // ← reused directly
 import EndowmentTypes from '@/components/endowments/EndowmentTypes';
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({ title: 'Endowments', description: 'Endowments at The Mico Foundation: lasting ways to support The Mico University College and its students.', path: "/endowments" });
 
 export default function EndowmentPage() {
   return (
