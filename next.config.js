@@ -1,3 +1,25 @@
+// Report-only Content-Security-Policy: the browser does NOT block anything, it only
+// reports what this policy would have blocked (see /api/csp-report). Once the reports
+// stay clean it can be switched to a real Content-Security-Policy header.
+const preview = process.env.VERCEL_ENV === 'preview'
+const cspReportOnly = [
+  "default-src 'self'",
+  // Next.js adds small inline scripts, so 'unsafe-inline' is needed until nonces are used.
+  `script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com${preview ? ' https://vercel.live' : ''}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://images.unsplash.com https://images.pexels.com https://themico.edu.jm https://i.ytimg.com",
+  "media-src 'self' blob: https://cdn.sanity.io",
+  `connect-src 'self' https://*.sanity.io${preview ? ' https://vercel.live wss://ws-us3.pusher.com' : ''}`,
+  // https: because the cardholder's bank shows its own verification page in a frame.
+  'frame-src https:',
+  "object-src 'none'",
+  "base-uri 'self'",
+  // https: because the card-verification form is posted to the bank.
+  "form-action 'self' https:",
+  'report-uri /api/csp-report',
+].join('; ')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
@@ -20,6 +42,11 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
         ],
+      },
+      {
+        // Not applied to the Studio (needs a much wider policy), the embeddable wall, or the API.
+        source: '/((?!studio|embed|api).*)',
+        headers: [{ key: 'Content-Security-Policy-Report-Only', value: cspReportOnly }],
       },
       {
         // The Wall of Honour widget is a read-only public page made to be framed
