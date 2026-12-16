@@ -49,7 +49,7 @@ function AutoVideo({ src, poster, onRatio }) {
         style={{ width: '100%', height: '100%', display: 'block', objectFit: 'contain' }} />
       {muted && (
         <button type="button" onClick={unmute}
-          style={{ ...inter, position: 'absolute', right: '12px', bottom: '64px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '100px', border: '1px solid rgba(255,217,0,0.6)', background: 'rgba(4,6,23,0.85)', color: '#FFD900', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>
+          style={{ ...inter, position: 'absolute', right: '12px', bottom: '64px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '100px', border: '1px solid rgba(243,175,25,0.6)', background: 'rgba(4,6,23,0.85)', color: '#F3AF19', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
           Tap for sound
         </button>
@@ -130,7 +130,7 @@ export default function BlockCampaignPopup() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           onClick={() => setOpen(true)}
           aria-label={`Open: ${data.heading || 'Brick campaign'}`}
-          style={{ ...inter, position: 'fixed', right: 0, top: '38%', zIndex: 950, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '14px 9px', borderRadius: '16px 0 0 16px', border: '1px solid rgba(255,217,0,0.55)', borderRight: 'none', background: 'linear-gradient(180deg,#1B1D3A 0%,#040617 100%)', color: '#FFFDF9', cursor: 'pointer', boxShadow: '0 14px 34px rgba(4,6,23,0.35)' }}
+          style={{ ...inter, position: 'fixed', right: 0, top: '38%', zIndex: 950, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '14px 9px', borderRadius: '16px 0 0 16px', border: '1px solid rgba(243,175,25,0.55)', borderRight: 'none', background: 'linear-gradient(180deg,#163061 0%,#040617 100%)', color: '#FFFDF9', cursor: 'pointer', boxShadow: '0 14px 34px rgba(4,6,23,0.35)' }}
         >
           <img src="/images/campaign/brick.webp" alt="" style={{ width: '30px', height: 'auto', display: 'block' }} />
           <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '13px', fontWeight: 800, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
@@ -159,12 +159,12 @@ export default function BlockCampaignPopup() {
             style={{
               position: 'relative', width: '100%', maxWidth: side ? 'min(1040px, 100%)' : 'min(760px, 100%)', maxHeight: '94vh', overflowY: 'auto',
               borderRadius: '26px', textAlign: 'center',
-              background: 'radial-gradient(120% 90% at 50% 0%, #1B1D3A 0%, #0A0B1E 48%, #040617 100%)',
-              border: '1px solid rgba(255,217,0,0.35)',
-              boxShadow: '0 50px 130px rgba(0,0,0,0.75), 0 0 0 6px rgba(255,217,0,0.06), inset 0 1px 0 rgba(255,255,255,0.08)',
+              background: 'radial-gradient(120% 90% at 50% 0%, #163061 0%, #0E2244 48%, #0B1B36 100%)',
+              border: '1px solid rgba(243,175,25,0.35)',
+              boxShadow: '0 50px 130px rgba(0,0,0,0.75), 0 0 0 6px rgba(243,175,25,0.06), inset 0 1px 0 rgba(255,255,255,0.08)',
             }}
           >
-            <div aria-hidden="true" style={{ height: '4px', background: 'linear-gradient(90deg, transparent, #FFD900 30%, #FFF0A8 50%, #FFD900 70%, transparent)' }} />
+            <div aria-hidden="true" style={{ height: '4px', background: 'linear-gradient(90deg, transparent, #F3AF19 30%, #FFF0A8 50%, #F3AF19 70%, transparent)' }} />
 
             <button onClick={close} aria-label="Close"
               style={{ position: 'absolute', top: '18px', right: '18px', width: '36px', height: '36px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.85)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -173,7 +173,7 @@ export default function BlockCampaignPopup() {
 
             {side ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '36px', padding: '24px 40px 24px 24px' }}>
-                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(255,217,0,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
+                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
                   {data.videoUrl ? (
                     <AutoVideo src={data.videoUrl} poster={data.posterUrl} onRatio={setRatio} />
                   ) : (
@@ -182,7 +182,7 @@ export default function BlockCampaignPopup() {
                   )}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ ...inter, fontSize: '12px', fontWeight: 800, color: '#FFD900', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 40px 10px' }}>
+                  <p style={{ ...inter, fontSize: '12px', fontWeight: 800, color: '#F3AF19', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 40px 10px' }}>
                     {data.eyebrow || 'The Buxton Brick Campaign'}
                   </p>
                   <h2 style={{ ...inter, fontSize: 'clamp(24px,3.4vw,36px)', fontWeight: 800, letterSpacing: '-0.6px', lineHeight: 1.12, color: '#FFFDF9', margin: '0 0 10px' }}>
@@ -192,10 +192,10 @@ export default function BlockCampaignPopup() {
                     {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Wall of Honour.'}
                   </p>
                   <a href={href} onClick={close} className="cta-donate"
-                    style={{ ...inter, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: 'min(360px, 100%)', boxSizing: 'border-box', marginTop: '24px', padding: '17px 32px', borderRadius: '100px', background: 'linear-gradient(180deg,#FFE545 0%,#FFD900 100%)', color: '#040617', fontSize: '17px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 14px 34px rgba(255,217,0,0.28)' }}>
+                    style={{ ...inter, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: 'min(360px, 100%)', boxSizing: 'border-box', marginTop: '24px', padding: '17px 32px', borderRadius: '100px', background: 'linear-gradient(180deg,#FFE545 0%,#F3AF19 100%)', color: '#040617', fontSize: '17px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 14px 34px rgba(243,175,25,0.28)' }}>
                     {data.buttonText || 'Donate a Brick'} <span aria-hidden="true" className="cta-arrow">→</span>
                   </a>
-                  <p style={{ ...inter, display: 'table', fontSize: '15px', fontWeight: 700, color: '#FFF0A8', background: 'rgba(255,217,0,0.12)', border: '1px solid rgba(255,217,0,0.45)', borderRadius: '100px', padding: '9px 18px', margin: '24px auto 0' }}>
+                  <p style={{ ...inter, display: 'table', fontSize: '15px', fontWeight: 700, color: '#FFF0A8', background: 'rgba(243,175,25,0.12)', border: '1px solid rgba(243,175,25,0.45)', borderRadius: '100px', padding: '9px 18px', margin: '24px auto 0' }}>
                     ${price.toLocaleString()} per brick · Secure card donation
                   </p>
                   <button onClick={close}
@@ -206,7 +206,7 @@ export default function BlockCampaignPopup() {
               </div>
             ) : (
               <div style={{ padding: 'clamp(28px,4vw,40px) clamp(18px,4vw,44px) clamp(24px,3vw,32px)' }}>
-                <p style={{ ...inter, fontSize: '12px', fontWeight: 800, color: '#FFD900', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 40px 10px' }}>
+                <p style={{ ...inter, fontSize: '12px', fontWeight: 800, color: '#F3AF19', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 40px 10px' }}>
                   {data.eyebrow || 'The Buxton Brick Campaign'}
                 </p>
                 <h2 style={{ ...inter, fontSize: 'clamp(24px,3.4vw,36px)', fontWeight: 800, letterSpacing: '-0.6px', lineHeight: 1.12, color: '#FFFDF9', margin: '0 0 10px' }}>
@@ -215,7 +215,7 @@ export default function BlockCampaignPopup() {
                 <p style={{ ...inter, fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.65, color: 'rgba(255,253,249,0.72)', maxWidth: '540px', margin: '0 auto 22px' }}>
                   {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Wall of Honour.'}
                 </p>
-                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(255,217,0,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
+                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
                   {data.videoUrl ? (
                     <AutoVideo src={data.videoUrl} poster={data.posterUrl} onRatio={setRatio} />
                   ) : (
@@ -224,10 +224,10 @@ export default function BlockCampaignPopup() {
                   )}
                 </div>
                 <a href={href} onClick={close} className="cta-donate"
-                  style={{ ...inter, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: 'min(360px, 100%)', boxSizing: 'border-box', marginTop: '24px', padding: '17px 32px', borderRadius: '100px', background: 'linear-gradient(180deg,#FFE545 0%,#FFD900 100%)', color: '#040617', fontSize: '17px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 14px 34px rgba(255,217,0,0.28)' }}>
+                  style={{ ...inter, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: 'min(360px, 100%)', boxSizing: 'border-box', marginTop: '24px', padding: '17px 32px', borderRadius: '100px', background: 'linear-gradient(180deg,#FFE545 0%,#F3AF19 100%)', color: '#040617', fontSize: '17px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 14px 34px rgba(243,175,25,0.28)' }}>
                   {data.buttonText || 'Donate a Brick'} <span aria-hidden="true" className="cta-arrow">→</span>
                 </a>
-                <p style={{ ...inter, display: 'table', fontSize: '15px', fontWeight: 700, color: '#FFF0A8', background: 'rgba(255,217,0,0.12)', border: '1px solid rgba(255,217,0,0.45)', borderRadius: '100px', padding: '9px 18px', margin: '24px auto 0' }}>
+                <p style={{ ...inter, display: 'table', fontSize: '15px', fontWeight: 700, color: '#FFF0A8', background: 'rgba(243,175,25,0.12)', border: '1px solid rgba(243,175,25,0.45)', borderRadius: '100px', padding: '9px 18px', margin: '24px auto 0' }}>
                   ${price.toLocaleString()} per brick · Secure card donation
                 </p>
                 <button onClick={close}

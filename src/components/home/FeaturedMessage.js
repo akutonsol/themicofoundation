@@ -73,7 +73,7 @@ export default function FeaturedMessage() {
         /* Creative colour splash behind the message text */
         .fm-splash { position: absolute; inset: -80px -70px; z-index: -1; pointer-events: none; }
         .fm-splash span { position: absolute; display: block; border-radius: 50%; filter: blur(40px); }
-        .fm-splash-a { top: -4%;  left: -12%;  width: 480px; height: 480px; background: radial-gradient(circle at 35% 35%, rgba(255,217,0,0.72), rgba(255,217,0,0) 68%); }
+        .fm-splash-a { top: -4%;  left: -12%;  width: 480px; height: 480px; background: radial-gradient(circle at 35% 35%, rgba(243,175,25,0.72), rgba(243,175,25,0) 68%); }
         .fm-splash-b { bottom: -6%; right: -10%; width: 420px; height: 420px; background: radial-gradient(circle, rgba(26,140,74,0.40), rgba(26,140,74,0) 68%); }
         .fm-splash-c { top: 34%; right: 14%; width: 340px; height: 340px; background: radial-gradient(circle, rgba(243,175,25,0.52), rgba(243,175,25,0) 70%); }
 
@@ -89,7 +89,7 @@ export default function FeaturedMessage() {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          background: #FFD900;
+          background: #F3AF19;
           color: #040617;
           font-size: 14px;
           font-weight: 700;
@@ -165,8 +165,8 @@ export default function FeaturedMessage() {
               {/* Name overlay */}
               <div style={{ position:'absolute', bottom:'28px', left:'28px', right:'28px' }}>
                 <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'8px' }}>
-                  <div style={{ width:'24px', height:'2px', backgroundColor:'#FFD900' }} />
-                  <p style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#FFD900', letterSpacing:'0.18em', margin:0, textTransform:'uppercase' }}>
+                  <div style={{ width:'24px', height:'2px', backgroundColor:'#F3AF19' }} />
+                  <p style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#F3AF19', letterSpacing:'0.18em', margin:0, textTransform:'uppercase' }}>
                     {featured.role}
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export default function FeaturedMessage() {
 
           {/* Eyebrow label below image */}
           <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
-            <div style={{ width:'32px', height:'1px', backgroundColor:'rgba(255,217,0,0.6)' }} />
+            <div style={{ width:'32px', height:'1px', backgroundColor:'rgba(243,175,25,0.6)' }} />
             <span style={{ ...inter, fontSize:'11px', fontWeight:600, color:'#9CA3AF', letterSpacing:'0.18em', textTransform:'uppercase' }}>
               Featured Leadership
             </span>
@@ -201,7 +201,7 @@ export default function FeaturedMessage() {
 
           {/* Badge */}
           <div style={{ marginBottom:'28px' }}>
-            <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(255,217,0,0.1)', border:'1px solid rgba(255,217,0,0.25)', padding:'6px 16px', borderRadius:'100px', letterSpacing:'0.14em', textTransform:'uppercase' }}>
+            <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(243,175,25,0.1)', border:'1px solid rgba(243,175,25,0.25)', padding:'6px 16px', borderRadius:'100px', letterSpacing:'0.14em', textTransform:'uppercase' }}>
               Message from Chairman of the Board
             </span>
           </div>
@@ -209,16 +209,16 @@ export default function FeaturedMessage() {
           {/* Heading */}
           <h2 style={{ ...inter, fontSize:'clamp(2rem,3.2vw,2.75rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'0.95', margin:'0 0 40px' }}>
             Message from<br />
-            <span style={{ color:'#FFD900' }}>the Foundation</span>
+            <span style={{ color:'#F3AF19' }}>the Foundation</span>
           </h2>
 
           {/* Large quote */}
           <div style={{ position:'relative', marginBottom:'36px' }}>
             {/* Giant quote mark */}
-            <div style={{ fontSize:'120px', lineHeight:1, color:'#FFD900', opacity:0.12, fontFamily:'Georgia, serif', position:'absolute', top:'-20px', left:'-10px', pointerEvents:'none', userSelect:'none' }}>
+            <div style={{ fontSize:'120px', lineHeight:1, color:'#F3AF19', opacity:0.12, fontFamily:'Georgia, serif', position:'absolute', top:'-20px', left:'-10px', pointerEvents:'none', userSelect:'none' }}>
               "
             </div>
-            <blockquote style={{ ...inter, fontSize:'26px', fontWeight:400, color:'#040617', lineHeight:'1.8', margin:0, paddingLeft:'20px', borderLeft:'3px solid #FFD900', fontStyle:'italic' }}>
+            <blockquote style={{ ...inter, fontSize:'26px', fontWeight:400, color:'#040617', lineHeight:'1.8', margin:0, paddingLeft:'20px', borderLeft:'3px solid #F3AF19', fontStyle:'italic' }}>
               {excerpt}
             </blockquote>
           </div>
@@ -242,7 +242,7 @@ export default function FeaturedMessage() {
 
           {/* Author signature */}
           <div style={{ display:'flex', alignItems:'center', gap:'16px' }}>
-            <div style={{ width:'52px', height:'52px', borderRadius:'50%', overflow:'hidden', border:'2px solid #FFD900', flexShrink:0 }}>
+            <div style={{ width:'52px', height:'52px', borderRadius:'50%', overflow:'hidden', border:'2px solid #F3AF19', flexShrink:0 }}>
               {featured.photo ? (
                 <img src={featured.photo} alt={featured.name} style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top' }} />
               ) : (
@@ -270,12 +270,12 @@ export default function FeaturedMessage() {
         {/* Badge + heading */}
         <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6 }}
           style={{ textAlign:'center' }}>
-          <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(255,217,0,0.1)', border:'1px solid rgba(255,217,0,0.25)', padding:'6px 14px', borderRadius:'100px', letterSpacing:'0.12em', textTransform:'uppercase', display:'inline-block', marginBottom:'20px' }}>
+          <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(243,175,25,0.1)', border:'1px solid rgba(243,175,25,0.25)', padding:'6px 14px', borderRadius:'100px', letterSpacing:'0.12em', textTransform:'uppercase', display:'inline-block', marginBottom:'20px' }}>
             Message from Chairman of the Board
           </span>
           <h2 style={{ ...inter, fontSize:'32px', fontWeight:800, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
             Message from<br />
-            <span style={{ color:'#FFD900' }}>the Foundation</span>
+            <span style={{ color:'#F3AF19' }}>the Foundation</span>
           </h2>
         </motion.div>
 
@@ -292,8 +292,8 @@ export default function FeaturedMessage() {
           <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(4,6,23,0.85) 0%, rgba(4,6,23,0) 50%)' }} />
           <div style={{ position:'absolute', bottom:'20px', left:'20px', right:'20px' }}>
             <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'6px' }}>
-              <div style={{ width:'18px', height:'2px', backgroundColor:'#FFD900' }} />
-              <p style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#FFD900', letterSpacing:'0.16em', margin:0, textTransform:'uppercase' }}>{featured.role}</p>
+              <div style={{ width:'18px', height:'2px', backgroundColor:'#F3AF19' }} />
+              <p style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#F3AF19', letterSpacing:'0.16em', margin:0, textTransform:'uppercase' }}>{featured.role}</p>
             </div>
             <h3 style={{ ...inter, fontSize:'28px', fontWeight:700, color:'#FFFFFF', letterSpacing:'-0.4px', margin:0, textTransform:'capitalize' }}>{featured.name}</h3>
           </div>
@@ -301,7 +301,7 @@ export default function FeaturedMessage() {
 
         {/* Quote */}
         <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6, delay:0.2 }}>
-          <blockquote style={{ ...inter, fontSize:'22px', color:'#040617', lineHeight:'1.8', margin:0, paddingLeft:'20px', borderLeft:'3px solid #FFD900', fontStyle:'italic' }}>
+          <blockquote style={{ ...inter, fontSize:'22px', color:'#040617', lineHeight:'1.8', margin:0, paddingLeft:'20px', borderLeft:'3px solid #F3AF19', fontStyle:'italic' }}>
             {excerpt}
           </blockquote>
         </motion.div>

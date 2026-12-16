@@ -25,7 +25,7 @@ const items = [
 
 // Foundation palette: navy ink and gold, alternating card to card
 const ACCENTS = {
-  ink:  { ring: 'rgba(4,6,23,0.55)',  badgeBg: 'linear-gradient(135deg, #1B2040 0%, #040617 100%)', badgeIcon: '#FFD900', glow: 'rgba(4,6,23,0.08)' },
+  ink:  { ring: 'rgba(4,6,23,0.55)',  badgeBg: 'linear-gradient(135deg, #163061 0%, #0B1B36 100%)', badgeIcon: '#F3AF19', glow: 'rgba(4,6,23,0.08)' },
   gold: { ring: 'rgba(243,175,25,0.75)', badgeBg: 'linear-gradient(135deg, #FFE36B 0%, #F3AF19 100%)', badgeIcon: '#040617', glow: 'rgba(243,175,25,0.16)' },
 }
 
@@ -141,7 +141,7 @@ export default function CoreValues() {
         .cv-number { position: absolute; top: 7%; left: 50%; transform: translateX(-50%); font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: rgba(4,6,23,0.3); }
         .cv-logo { background: #FFFFFF; border: 3px solid #F3AF19; padding: 12%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-3); }
         .cv-progress { width: min(360px, 60vw); height: 4px; border-radius: 4px; background: rgba(4,6,23,0.08); margin: 0 auto; overflow: hidden; }
-        .cv-progress > span { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, #F3AF19 0%, #FFD900 100%); }
+        .cv-progress > span { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, #F3AF19 0%, #F3AF19 100%); }
         .cv-hint { text-align: center; margin: 10px 0 0; font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8C99; }
         @media (max-width: 768px) {
           .cv-slot { width: 290px; }

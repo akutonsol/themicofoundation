@@ -97,7 +97,7 @@ export default function BoardOfDirectorsSection() {
       <section>
         <div className="mb-10 grid gap-8 lg:grid-cols-[1fr_280px_460px] lg:items-stretch">
           <div className="flex items-center justify-center text-center">
-            <h1 className="whitespace-nowrap text-[44px] font-semibold leading-[0.95] tracking-[-0.05em] text-[#040617] sm:text-[56px] lg:text-[70px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
+            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[36px] lg:text-[44px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               Board of Directors
             </h1>
           </div>

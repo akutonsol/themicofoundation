@@ -58,7 +58,7 @@ export default async function EmbedWallPage({ params, searchParams }) {
 
         {campaignOpen && !hideButton && (
           <div style={{ textAlign: "center", marginTop: "24px" }}>
-            <a href={campaignHref} target="_top" style={{ ...font, display: "inline-block", padding: "14px 26px", borderRadius: "100px", background: "#FFD900", color: "#040617", fontWeight: 700, textDecoration: "none" }}>
+            <a href={campaignHref} target="_top" style={{ ...font, display: "inline-block", padding: "14px 26px", borderRadius: "100px", background: "#F3AF19", color: "#040617", fontWeight: 700, textDecoration: "none" }}>
               Add your name — ${settings.price.toLocaleString()} per brick →
             </a>
           </div>

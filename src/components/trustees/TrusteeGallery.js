@@ -32,7 +32,7 @@ export default function TrusteeGallery() {
       <style>{`
         .tg-section { background:#FFFDF9; padding: clamp(64px,8vw,110px) clamp(24px,5vw,80px); }
         .tg-inner { max-width:1650px; margin:0 auto; }
-        .tg-title { font-size:clamp(34px,4.4vw,64px); font-weight:600; letter-spacing:-.04em; line-height:1; color:#040617; margin:0; }
+        .tg-title { font-size:clamp(30px, 3vw, 44px); font-weight:600; letter-spacing:-.04em; line-height:1; color:#040617; margin:0; }
         .tg-intro { margin:16px 0 0; max-width:720px; font-size:18px; line-height:1.7; color:#6F7181; }
         .tg-grid { margin-top:48px; display:grid; gap:28px; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); }
         .tg-card { text-align:left; background:#fff; border:1px solid rgba(4,6,23,.07); border-radius:18px; overflow:hidden; cursor:pointer; padding:0; box-shadow:0 8px 24px rgba(4,6,23,.06); transition:transform .2s, box-shadow .2s; }

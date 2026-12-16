@@ -21,7 +21,7 @@ export default function PortraitPlaceholder({ name, className = "", style = {} }
         alignItems: "center",
         justifyContent: "center",
         background: "linear-gradient(160deg,#1a2236,#0b1020)",
-        color: "#FFD900",
+        color: "#F3AF19",
         fontFamily: "'Cormorant Garamond', serif",
         fontSize: "3.5rem",
         letterSpacing: "0.04em",

@@ -65,8 +65,8 @@ export default async function CampaignPage({ params }) {
           {/* Left: title and description */}
           <div>
             <p style={{ ...inter, fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A6D1F", margin: "0 0 14px" }}>What your block represents</p>
-            <h2 style={{ ...inter, fontSize: "clamp(34px, 3.6vw, 52px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.02, color: "#040617", margin: "0 0 22px" }}>
-              A real building, rebuilt by real people<span style={{ color: "#FFD900" }}>.</span>
+            <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.02, color: "#040617", margin: "0 0 22px" }}>
+              A real building, rebuilt by real people<span style={{ color: "#F3AF19" }}>.</span>
             </h2>
             {storyParas.map((p, i) => (
               <p key={i} style={{ ...inter, fontSize: "18px", lineHeight: 1.7, color: "#4B4D5C", margin: i === storyParas.length - 1 ? 0 : "0 0 16px" }}>{p}</p>
@@ -82,7 +82,7 @@ export default async function CampaignPage({ params }) {
                 : "Tick to have your full name engraved on your bricks once approved — otherwise they show as Anonymous.",
             ].map((t, i) => (
               <li key={i} style={{ display: "flex", gap: "16px", alignItems: "flex-start", fontSize: "18px", color: "#040617", lineHeight: 1.55 }}>
-                <span style={{ flexShrink: 0, width: "34px", height: "34px", borderRadius: "50%", background: "#040617", color: "#FFD900", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: 700 }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: "34px", height: "34px", borderRadius: "50%", background: "#0B1B36", color: "#F3AF19", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: 700 }}>{i + 1}</span>
                 <span style={{ paddingTop: "3px" }}>{t}</span>
               </li>
             ))}
@@ -114,7 +114,7 @@ export default async function CampaignPage({ params }) {
                   : `Thank you to everyone who helped restore the ${project.title}. You can still support the project with a general donation.`}
               </p>
               <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-                <a href={wallHref} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", background: "#040617", color: "#FFD900", fontWeight: 700, textDecoration: "none" }}>View the Wall of Honour</a>
+                <a href={wallHref} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", background: "#0B1B36", color: "#F3AF19", fontWeight: 700, textDecoration: "none" }}>View the Wall of Honour</a>
                 {status !== "upcoming" && (
                   <a href={`/projectdetail/${project.slug}`} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", border: "1px solid #040617", color: "#040617", fontWeight: 600, textDecoration: "none" }}>Support the project</a>
                 )}

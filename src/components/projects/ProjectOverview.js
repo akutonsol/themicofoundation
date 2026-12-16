@@ -46,7 +46,7 @@ export default function ProjectOverview({ overview, projects = [] }) {
         .po { background: #FFFDF9; }
 
         /* ── HERO ── */
-        .po-hero { position: relative; background: #050608; }
+        .po-hero { position: relative; background: #0B1B36; }
         .po-hero-img { width: 100%; font-size: 0; line-height: 0; }
         .po-hero-img img { width: 100%; height: auto; display: block; object-fit: contain; }
         .po-hero-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgba(5,6,8,0.94) 0%, rgba(5,6,8,0.80) 28%, rgba(5,6,8,0.38) 52%, rgba(5,6,8,0) 76%); }
@@ -56,7 +56,7 @@ export default function ProjectOverview({ overview, projects = [] }) {
           .po-hero-inner { position: static; transform: none; left: auto; top: auto; margin: 0 auto; padding: clamp(32px,7vw,48px) clamp(24px,5vw,40px); }
         }
         .po-eyebrow { display:inline-flex; align-items:center; gap:12px; font-family:'Manrope',sans-serif; font-size:13px; font-weight:800; letter-spacing:0.24em; text-transform:uppercase; color:${GOLD}; margin:0 0 22px; }
-        .po-hero-title { font-family:'Manrope',sans-serif; font-size: clamp(40px,6vw,74px); font-weight:800; letter-spacing:-0.035em; line-height:1.02; color:#fff; margin:0; max-width:720px; }
+        .po-hero-title { font-family:'Manrope',sans-serif; font-size: clamp(34px, 4.2vw, 56px); font-weight:800; letter-spacing:-0.035em; line-height:1.02; color:#fff; margin:0; max-width:720px; }
         .po-hero-rule { width:88px; height:4px; border-radius:4px; background:${GOLD}; margin: clamp(24px,3vw,34px) 0; }
         .po-hero-sub { font-family:'Manrope',sans-serif; font-size: clamp(16px,1.4vw,19px); line-height:1.6; color:rgba(255,255,255,0.72); margin:0; max-width:520px; }
 
@@ -64,7 +64,7 @@ export default function ProjectOverview({ overview, projects = [] }) {
         .po-intro { background:#F5F3EC; padding: clamp(60px,8vw,110px) clamp(24px,5vw,80px); }
         .po-intro-inner { max-width:940px; margin:0 auto; text-align:center; }
         .po-intro-eyebrow { font-family:'Manrope',sans-serif; font-size:12px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:#B8860B; margin:0 0 18px; }
-        .po-intro-title { font-family:'Manrope',sans-serif; font-size: clamp(30px,3.6vw,48px); font-weight:800; letter-spacing:-0.035em; line-height:1.1; color:#0A0A0A; margin:0; }
+        .po-intro-title { font-family:'Manrope',sans-serif; font-size: clamp(30px, 3vw, 44px); font-weight:800; letter-spacing:-0.035em; line-height:1.1; color:#0A0A0A; margin:0; }
         .po-intro-title .dot { color:${GOLD}; }
         .po-intro-divider { width:64px; height:3px; border-radius:3px; background:${GOLD}; margin: clamp(24px,3vw,32px) auto; }
         .po-intro-body { max-width:760px; margin:0 auto; }
@@ -76,7 +76,7 @@ export default function ProjectOverview({ overview, projects = [] }) {
         .po-action-inner { max-width:1320px; margin:0 auto; }
         .po-action-head { text-align:center; margin:0 auto clamp(40px,5vw,56px); }
         .po-action-eyebrow { display:inline-block; font-family:'Manrope',sans-serif; font-size:12px; font-weight:800; letter-spacing:0.22em; text-transform:uppercase; color:#B8860B; margin:0 0 14px; }
-        .po-action-title { font-family:'Manrope',sans-serif; font-size: clamp(30px,4vw,52px); font-weight:800; letter-spacing:-0.035em; line-height:1.05; color:#0A0A0A; margin:0; }
+        .po-action-title { font-family:'Manrope',sans-serif; font-size: clamp(30px, 3vw, 44px); font-weight:800; letter-spacing:-0.035em; line-height:1.05; color:#0A0A0A; margin:0; }
         .po-action-rule { width:70px; height:4px; border-radius:4px; background:${GOLD}; margin:20px auto 0; }
 
         .po-collage { display:grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(0, 1fr); gap: clamp(12px,1.6vw,20px); height: clamp(560px, 60vw, 760px); }
@@ -111,7 +111,7 @@ export default function ProjectOverview({ overview, projects = [] }) {
         .po-cta-title { font-family:'Manrope',sans-serif; font-size: clamp(26px,3.4vw,44px); font-weight:800; letter-spacing:-0.03em; line-height:1.08; color:#fff; margin:0 0 14px; }
         .po-cta-sub { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.3vw,17px); line-height:1.6; color:rgba(255,255,255,0.6); margin:0 auto 26px; max-width:520px; }
         .po-cta-btn { display:inline-flex; align-items:center; gap:12px; background:${GOLD}; color:#0A0A0A; font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; letter-spacing:0.02em; padding:16px 30px; border-radius:100px; text-decoration:none; transition: background .2s, transform .2s; }
-        .po-cta-btn:hover { background:#FFD900; transform: translateY(-2px); }
+        .po-cta-btn:hover { background:#FFC53D; transform: translateY(-2px); }
         .po-cta-btn svg { width:18px; height:18px; transition: transform .2s; }
         .po-cta-btn:hover svg { transform: translateX(3px); }
         @media (max-width: 760px) {

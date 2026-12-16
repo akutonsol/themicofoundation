@@ -107,11 +107,11 @@ export default function MarqueeLines() {
       <div className="marquee-desktop" style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         {/* Green strip — behind, -5.3deg, scrolls left */}
         <motion.div style={{ x: greenX, position: 'absolute', top: '20px', left: 0, right: 0, zIndex: 1 }}>
-          <MarqueeStrip bg="#040617" rotation={-5.3} direction="left"  imgStar={imgStarGreen}  speed={55} textColor="#f3af19" />
+          <MarqueeStrip bg="#0B1B36" rotation={-5.3} direction="left"  imgStar={imgStarGreen}  speed={55} textColor="#f3af19" />
         </motion.div>
         {/* Yellow strip — front, +4deg, scrolls right */}
         <motion.div style={{ x: yellowX, position: 'absolute', top: '80px', left: 0, right: 0, zIndex: 2 }}>
-          <MarqueeStrip bg="#FFD900" rotation={4}    direction="right" imgStar={imgStarYellow} speed={50} />
+          <MarqueeStrip bg="#F3AF19" rotation={4}    direction="right" imgStar={imgStarYellow} speed={50} />
         </motion.div>
       </div>
 
@@ -129,7 +129,7 @@ export default function MarqueeLines() {
         {/* Green strip — behind, -5.3deg */}
         <motion.div style={{ x: greenX, position: 'absolute', top: '10px', left: 0, right: 0, zIndex: 1 }}>
           <MarqueeStrip
-            bg="#040617"
+            bg="#0B1B36"
             rotation={-5.3}
             direction="left"
             imgStar={imgMobileStarGreen}
@@ -144,7 +144,7 @@ export default function MarqueeLines() {
         {/* Yellow strip — front, +4deg */}
         <motion.div style={{ x: yellowX, position: 'absolute', top: '50px', left: 0, right: 0, zIndex: 2 }}>
           <MarqueeStrip
-            bg="#FFD900"
+            bg="#F3AF19"
             rotation={4}
             direction="right"
             imgStar={imgMobileStarYellow}

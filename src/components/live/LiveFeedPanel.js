@@ -45,7 +45,7 @@ export default function LiveFeedPanel({ projectId, slug, title = "Recent support
               const d = describe(it);
               return (
                 <motion.li key={it.id} layout
-                  initial={{ opacity: 0, y: -12, backgroundColor: "rgba(255,217,0,0.35)" }}
+                  initial={{ opacity: 0, y: -12, backgroundColor: "rgba(243,175,25,0.35)" }}
                   animate={{ opacity: 1, y: 0, backgroundColor: c.row }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, backgroundColor: { duration: 2.5 } }}

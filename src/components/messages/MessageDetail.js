@@ -58,13 +58,13 @@ export default function MessageDetail({ slug }) {
   }, [slug]);
 
   if (loading) return (
-    <section style={{ backgroundColor:"#040617", minHeight:"60vh", display:"flex", alignItems:"center", justifyContent:"center" }}>
+    <section style={{ backgroundColor:"#0B1B36", minHeight:"60vh", display:"flex", alignItems:"center", justifyContent:"center" }}>
       <p style={{ ...inter, fontSize:"20px", color:"rgba(255,255,255,0.6)" }}>Loading message...</p>
     </section>
   );
 
   if (!message) return (
-    <section style={{ backgroundColor:"#040617", minHeight:"60vh", display:"flex", alignItems:"center", justifyContent:"center" }}>
+    <section style={{ backgroundColor:"#0B1B36", minHeight:"60vh", display:"flex", alignItems:"center", justifyContent:"center" }}>
       <p style={{ ...inter, fontSize:"20px", color:"rgba(255,255,255,0.6)" }}>Message not found</p>
     </section>
   );
@@ -76,7 +76,7 @@ export default function MessageDetail({ slug }) {
   const title        = isChairman ? "Chairman Message" : "Message from the Foundation";
 
   return (
-    <main style={{ backgroundColor:"#040617", position:"relative", overflow:"hidden" }}>
+    <main style={{ backgroundColor:"#0B1B36", position:"relative", overflow:"hidden" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap');
 
@@ -96,11 +96,11 @@ export default function MessageDetail({ slug }) {
           text-decoration: none; transition: background 0.2s, color 0.2s;
           flex-shrink: 0;
         }
-        .md-nav-arrow:hover { background: #FFD900; color: #040617; }
+        .md-nav-arrow:hover { background: #F3AF19; color: #040617; }
 
         .md-read-btn {
           display: inline-flex; align-items: center; gap: 10px;
-          background: #FFD900; color: #040617;
+          background: #F3AF19; color: #040617;
           font-size: 15px; font-weight: 700;
           padding: 16px 32px; border-radius: 12px;
           border: none; cursor: pointer;
@@ -131,7 +131,7 @@ export default function MessageDetail({ slug }) {
           <motion.h1
             initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6 }}
             className="md-heading"
-            style={{ ...inter, fontSize:"clamp(2.4rem,4vw,3.8rem)", fontWeight:800, color:"#FFFFFF", lineHeight:"1.05", letterSpacing:"-2px", margin:"0 0 44px" }}>
+            style={{ ...inter, fontSize:"clamp(34px, 4.2vw, 56px)", fontWeight:800, color:"#FFFFFF", lineHeight:"1.05", letterSpacing:"-0.03em", margin:"0 0 44px" }}>
             {title}
           </motion.h1>
 
@@ -141,7 +141,7 @@ export default function MessageDetail({ slug }) {
           >
             <div className="md-left" style={{ float:"left", width:"400px", marginRight:"48px", marginBottom:"28px" }}>
               <div style={{ display:"flex", gap:"0" }}>
-                <div style={{ width:"4px", borderRadius:"4px", backgroundColor:"#FFD900", flexShrink:0, alignSelf:"stretch" }} />
+                <div style={{ width:"4px", borderRadius:"4px", backgroundColor:"#F3AF19", flexShrink:0, alignSelf:"stretch" }} />
                 <div style={{ flex:1 }}>
                   <div style={{ borderRadius:"0 20px 0 0", overflow:"hidden" }}>
                     {message.panelImage || message.image ? (
@@ -151,7 +151,7 @@ export default function MessageDetail({ slug }) {
                       <PortraitPlaceholder name={message.name} style={{ width:"100%", height:"500px", fontSize:"6rem" }} />
                     )}
                   </div>
-                  <div style={{ backgroundColor:"#040617", padding:"22px 26px", borderRadius:"0 0 20px 0" }}>
+                  <div style={{ backgroundColor:"#0B1B36", padding:"22px 26px", borderRadius:"0 0 20px 0" }}>
                     <h3 style={{ ...inter, fontSize:"24px", fontWeight:700, color:"white", letterSpacing:"-0.3px", lineHeight:1.2, margin:"0 0 6px" }}>
                       {message.name}
                     </h3>

@@ -187,7 +187,7 @@ export default function HeroHeading() {
                 height: "48px",
                 border: "none",
                 borderRadius: "12px",
-                backgroundColor: "#FFD900",
+                backgroundColor: "#F3AF19",
                 color: "#040617",
                 fontSize: "16px",
                 fontWeight: 600,

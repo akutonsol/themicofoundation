@@ -50,14 +50,14 @@ export default function AnniversaryPage() {
               style={{ width: 'clamp(220px,40vw,340px)', height: 'auto', objectFit: 'contain', margin: '0 auto 28px', display: 'block' }} />
           ) : (
             <div style={{ margin: '0 auto 28px', width: 'fit-content' }}>
-              <p style={{ ...inter, fontSize: '90px', fontWeight: 800, color: '#FFD900', lineHeight: 1, margin: 0 }}>190</p>
-              <p style={{ ...inter, fontSize: '22px', fontWeight: 700, color: '#FFD900', letterSpacing: '0.2em', margin: '4px 0 0' }}>YEARS</p>
+              <p style={{ ...inter, fontSize: '90px', fontWeight: 800, color: '#F3AF19', lineHeight: 1, margin: 0 }}>190</p>
+              <p style={{ ...inter, fontSize: '22px', fontWeight: 700, color: '#F3AF19', letterSpacing: '0.2em', margin: '4px 0 0' }}>YEARS</p>
             </div>
           )}
           <p style={{ ...inter, fontSize: '13px', fontWeight: 700, color: '#F5B700', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 0 16px' }}>
             {eyebrow}
           </p>
-          <h1 style={{ ...inter, fontSize: 'clamp(38px,6vw,72px)', fontWeight: 800, color: '#fff', letterSpacing: '-1.5px', lineHeight: 1.05, margin: 0 }}>
+          <h1 style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 800, color: '#fff', letterSpacing: '-1.5px', lineHeight: 1.05, margin: 0 }}>
             {heading}
           </h1>
         </motion.div>
@@ -83,7 +83,7 @@ export default function AnniversaryPage() {
 
         {/* CTA */}
         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '40px' }}>
-          <a href="/donate" style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#FFD900', color: '#040617', fontSize: '15px', fontWeight: 700, padding: '15px 32px', borderRadius: '12px', textDecoration: 'none' }}>
+          <a href="/donate" style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '15px', fontWeight: 700, padding: '15px 32px', borderRadius: '12px', textDecoration: 'none' }}>
             Support The Mico
           </a>
           <a href="/" style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.7)', fontSize: '15px', fontWeight: 600, padding: '15px 26px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.18)', textDecoration: 'none' }}>

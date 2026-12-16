@@ -51,7 +51,7 @@ function ImageLightbox({ image, onClose }) {
             exit={{ scale: 0.92, opacity: 0, y: 20 }} transition={{ duration: 0.28 }}
             onClick={e => e.stopPropagation()}>
             <button onClick={onClose}
-              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black transition hover:bg-[#FFD900]">
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black transition hover:bg-[#FFC53D]">
               <X className="h-6 w-6" />
             </button>
             <img src={image} alt="Event gallery" className="max-h-[90vh] w-full object-contain" />
@@ -141,7 +141,7 @@ export default function EventDetailPage() {
       <section className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
         <div className="text-center">
           <p className="text-[20px] text-[#8A8E9D]" style={inter}>Event not found.</p>
-          <Link href="/news" className="mt-4 inline-block text-[#FFD900] underline" style={inter}>Back to Events</Link>
+          <Link href="/news" className="mt-4 inline-block text-[#F3AF19] underline" style={inter}>Back to Events</Link>
         </div>
       </section>
     );
@@ -156,7 +156,7 @@ export default function EventDetailPage() {
       <BackgroundGrid />
       <div className="relative mx-auto max-w-[1500px]">
         <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
-          className="max-w-[1320px] text-[56px] font-semibold leading-[0.95] tracking-[-0.065em] text-[#040617] sm:text-[82px] lg:text-[112px]" style={inter}>
+          className="max-w-[1320px] text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-[#040617] sm:text-[44px] lg:text-[56px]" style={inter}>
           {event.title}
         </motion.h1>
 
@@ -184,7 +184,7 @@ export default function EventDetailPage() {
           <div>
             {prevEvent ? (
               <Link href={`/pasteventdetails?slug=${prevEvent.slug}`} className="inline-flex items-center gap-4">
-                <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFD900]">
+                <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFC53D]">
                   <ArrowLeft className="h-6 w-6" />
                 </span>
                 <div>
@@ -199,7 +199,7 @@ export default function EventDetailPage() {
           <div>
             {nextEvent ? (
               <Link href={`/pasteventdetails?slug=${nextEvent.slug}`} className="inline-flex items-center gap-4">
-                <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFD900]">
+                <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFC53D]">
                   <ArrowRight className="h-6 w-6" />
                 </span>
                 <div>

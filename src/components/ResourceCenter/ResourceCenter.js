@@ -15,10 +15,10 @@ const imgSparkle      = "/images/home-static/sparkle-pub.png"
 
 // Theme map — keeps CMS simple (user picks a theme name)
 const THEMES = {
-  dark:   { bg: '#040617', textColor: '#E5E6EB', bannerBg: '#6F7181', bannerText: '#5EDA71', cornerBg: '#4a4c5d', star: imgStarDark },
-  yellow: { bg: '#FFF7CC', textColor: '#332B00', bannerBg: '#FFD900', bannerText: '#040617', cornerBg: '#CCAD00', star: imgStarLight },
+  dark:   { bg: '#0B1B36', textColor: '#E5E6EB', bannerBg: '#6F7181', bannerText: '#5EDA71', cornerBg: '#4a4c5d', star: imgStarDark },
+  yellow: { bg: '#FFF7CC', textColor: '#332B00', bannerBg: '#F3AF19', bannerText: '#040617', cornerBg: '#CCAD00', star: imgStarLight },
   green:  { bg: '#D6F5DA', textColor: '#0A290E', bannerBg: '#5EDA71', bannerText: '#040617', cornerBg: '#26A639', star: imgStarLight },
-  grey:   { bg: '#6F7181', textColor: '#E5E6EB', bannerBg: '#040617', bannerText: '#FFD900', cornerBg: '#4a4c5d', star: imgStarDark },
+  grey:   { bg: '#6F7181', textColor: '#E5E6EB', bannerBg: '#0B1B36', bannerText: '#F3AF19', cornerBg: '#4a4c5d', star: imgStarDark },
 }
 
 const staticCategories = [
@@ -81,7 +81,7 @@ function DownloadRow({ file }) {
         download
         target="_blank"
         rel="noopener noreferrer"
-        style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#FFD900', color: '#040617', fontSize: '13px', fontWeight: 600, height: '38px', padding: '0 16px', borderRadius: '10px', textDecoration: 'none', flexShrink: 0 }}
+        style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '13px', fontWeight: 600, height: '38px', padding: '0 16px', borderRadius: '10px', textDecoration: 'none', flexShrink: 0 }}
       >
         Download
         <img src={imgDownloadIcon} alt="" style={{ width: '16px', height: '16px', objectFit: 'contain' }} />
@@ -117,7 +117,7 @@ function CategoryCard({ pub, index }) {
           {/* No documents yet: nothing to expand, so no button */}
           {pub.files.length > 0 && (
           <button type="button" onClick={() => setOpen(!open)}
-            style={{ ...inter, width: '46px', height: '46px', borderRadius: '14px', border: 'none', backgroundColor: open ? '#040617' : '#FFD900', color: open ? '#FFFFFF' : '#040617', fontSize: '24px', lineHeight: 1, fontWeight: 500, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}>
+            style={{ ...inter, width: '46px', height: '46px', borderRadius: '14px', border: 'none', backgroundColor: open ? '#0B1B36' : '#F3AF19', color: open ? '#FFFFFF' : '#040617', fontSize: '24px', lineHeight: 1, fontWeight: 500, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}>
             {open ? '−' : '+'}
           </button>
           )}
@@ -227,7 +227,7 @@ export default function ResourceCenter() {
             <motion.h1
               initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.65 }}
-              style={{ ...inter, fontSize: '104px', fontWeight: 600, lineHeight: '0.95', letterSpacing: '-0.075em', color: '#040617', margin: 0 }}
+              style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 600, lineHeight: '1.05', letterSpacing: '-0.03em', color: '#040617', margin: 0 }}
             >
               Resource Center
             </motion.h1>
@@ -299,7 +299,7 @@ export default function ResourceCenter() {
               </Field>
 
               <button type="button" onClick={() => { setTypeOpen(false); setSortOpen(false) }}
-                style={{ ...inter, height: '48px', border: 'none', borderRadius: '12px', backgroundColor: '#FFD900', color: '#040617', fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', cursor: 'pointer' }}>
+                style={{ ...inter, height: '48px', border: 'none', borderRadius: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', cursor: 'pointer' }}>
                 <Search size={24} />
                 Search
               </button>

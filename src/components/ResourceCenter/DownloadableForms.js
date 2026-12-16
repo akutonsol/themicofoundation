@@ -33,7 +33,7 @@ const categories = [
   {
     id: 'annual-report',
     bg: '#FFF7CC', textColor: '#332B00',
-    bannerBg: '#FFD900', bannerText: '#040617', cornerBg: '#CCAD00',
+    bannerBg: '#F3AF19', bannerText: '#040617', cornerBg: '#CCAD00',
     topLabel: 'ANNUAL', bottomLabel: 'REPORT',
     topSize: '75px', bottomSize: '84px', star: imgStarLight,
     date: '08 July 2025 12:21',
@@ -102,7 +102,7 @@ function DownloadRow({ file }) {
         <p style={{ ...inter, fontSize: '18px', fontWeight: 600, color: '#040617', margin: 0 }}>{file.title}</p>
         <p style={{ ...inter, fontSize: '15px', color: '#6F7181', margin: '4px 0 0' }}>{file.date}</p>
       </div>
-      <a href={file.fileUrl} download style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#FFD900', color: '#040617', fontSize: '13px', fontWeight: 600, height: '38px', padding: '0 16px', borderRadius: '10px', textDecoration: 'none', flexShrink: 0 }}>
+      <a href={file.fileUrl} download style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '13px', fontWeight: 600, height: '38px', padding: '0 16px', borderRadius: '10px', textDecoration: 'none', flexShrink: 0 }}>
         Download
         <img src={imgDownloadIcon} alt="" style={{ width: '16px', height: '16px', objectFit: 'contain' }} />
       </a>
@@ -135,7 +135,7 @@ function CategoryCard({ pub, index }) {
             </div>
           </div>
           <button type="button" onClick={() => setOpen(!open)}
-            style={{ ...inter, width: '46px', height: '46px', borderRadius: '14px', border: 'none', backgroundColor: open ? '#040617' : '#FFD900', color: open ? '#FFFFFF' : '#040617', fontSize: '24px', lineHeight: 1, fontWeight: 500, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}>
+            style={{ ...inter, width: '46px', height: '46px', borderRadius: '14px', border: 'none', backgroundColor: open ? '#0B1B36' : '#F3AF19', color: open ? '#FFFFFF' : '#040617', fontSize: '24px', lineHeight: 1, fontWeight: 500, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}>
             {open ? '−' : '+'}
           </button>
         </div>
@@ -192,7 +192,7 @@ export default function ResourceCenter() {
             <motion.h1
               initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.65 }}
-              style={{ ...inter, fontSize: '104px', fontWeight: 600, lineHeight: '0.95', letterSpacing: '-0.075em', color: '#040617', margin: 0 }}
+              style={{ ...inter, fontSize: 'clamp(30px, 3vw, 44px)', fontWeight: 600, lineHeight: '1.1', letterSpacing: '-0.03em', color: '#040617', margin: 0 }}
             >
               Resource Center
             </motion.h1>
@@ -235,7 +235,7 @@ export default function ResourceCenter() {
                   <ChevronDown size={20} color="#7A7D8B" />
                 </div>
               </Field>
-              <button type="button" style={{ ...inter, height: '48px', border: 'none', borderRadius: '12px', backgroundColor: '#FFD900', color: '#040617', fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', cursor: 'pointer' }}>
+              <button type="button" style={{ ...inter, height: '48px', border: 'none', borderRadius: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', cursor: 'pointer' }}>
                 <Search size={24} />
                 Search
               </button>

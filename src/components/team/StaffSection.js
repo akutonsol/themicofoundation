@@ -96,7 +96,7 @@ export default function StaffSection() {
       <section className="mt-24">
         <div className="mb-10 grid gap-8 lg:grid-cols-[1fr_520px] lg:items-start">
           <div>
-            <h1 className="text-[56px] font-semibold leading-[0.95] tracking-[-0.06em] text-[#040617] sm:text-[78px] lg:text-[88px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
+            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[36px] lg:text-[44px]" style={{ fontFamily: "'Manrope', sans-serif" }}>
               Staff
             </h1>
             <p className="mt-3 text-[18px] font-normal leading-[1.4] text-[#040617] sm:text-[20px]" style={{ fontFamily: "'Manrope', sans-serif" }}>

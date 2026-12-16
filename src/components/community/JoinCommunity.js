@@ -101,7 +101,7 @@ export default function JoinCommunity() {
         .jc-points { border:1px solid rgba(4,6,23,.1); border-radius:14px; background:#fff; padding:6px 18px; }
         .jc-point { display:flex; gap:14px; align-items:flex-start; padding:14px 0; }
         .jc-point + .jc-point { border-top:1px solid rgba(243,175,25,.5); }
-        .jc-ic { flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:#040617; color:#FFD900; display:flex; align-items:center; justify-content:center; box-shadow: inset 0 0 0 2px #f3af19; }
+        .jc-ic { flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:#0B1B36; color:#F3AF19; display:flex; align-items:center; justify-content:center; box-shadow: inset 0 0 0 2px #f3af19; }
         .jc-point p { margin:0; font-size:15px; line-height:1.6; color:#3A3D4A; }
         .jc-form { margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
         .jc-full { grid-column: 1 / -1; }

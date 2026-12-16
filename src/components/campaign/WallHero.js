@@ -12,7 +12,7 @@ const CSS = `
   .wh-plaque { display:inline-block; margin:0 0 24px; padding:10px 24px; font-size:14px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
     color:#4A2616; background:linear-gradient(160deg,#F3E7CF,#D9C6A0); border-radius:4px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(90,60,30,.35), 0 6px 14px rgba(0,0,0,.35); }
-  .wh-title { font-size:clamp(44px,6vw,88px); font-weight:800; letter-spacing:-.02em; line-height:1; margin:0 0 20px;
+  .wh-title { font-size:clamp(34px, 4.2vw, 56px); font-weight:800; letter-spacing:-.02em; line-height:1; margin:0 0 20px;
     text-shadow:0 3px 0 rgba(60,20,8,.9), 0 10px 28px rgba(0,0,0,.55); }
   .wh-intro { font-size:18px; line-height:1.65; max-width:720px; margin:0 auto; color:rgba(255,244,232,.94); text-shadow:0 1px 8px rgba(0,0,0,.7); }
   .wh-stats { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:36px auto 30px; padding:8px; width:fit-content; max-width:100%;

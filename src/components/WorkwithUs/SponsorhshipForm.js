@@ -98,7 +98,7 @@ export default function SponsorshipForm() {
       `}</style>
 
       <Ribbon color="#58DE6E" offset={76} />
-      <Ribbon color="#FFD900" offset={0} />
+      <Ribbon color="#F3AF19" offset={0} />
 
       <div className="relative mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="pt-2">
@@ -158,7 +158,7 @@ export default function SponsorshipForm() {
                 {errors.submit && <p style={{ ...inter, fontSize: '14px', color: '#EF4444', marginTop: '8px' }}>{errors.submit}</p>}
                 <div className="mt-10 flex justify-end">
                   <button type="submit" disabled={loading}
-                    className="inline-flex min-w-[190px] items-center justify-center gap-3 rounded-[18px] bg-[#FFD900] px-7 py-4 text-[16px] font-semibold text-[#040617] transition hover:scale-[1.02] disabled:opacity-60"
+                    className="inline-flex min-w-[190px] items-center justify-center gap-3 rounded-[18px] bg-[#F3AF19] px-7 py-4 text-[16px] font-semibold text-[#040617] transition hover:scale-[1.02] disabled:opacity-60"
                     style={inter}
                   >
                     {loading ? 'Submitting...' : 'Submit'}

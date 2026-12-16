@@ -17,7 +17,7 @@ export default function NotFound() {
           The link may be old, or the page may have moved.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="rounded-full bg-[#040617] px-6 py-3 text-[15px] font-semibold text-white">Go to the home page</Link>
+          <Link href="/" className="rounded-full bg-[#0B1B36] px-6 py-3 text-[15px] font-semibold text-white">Go to the home page</Link>
           <Link href="/news" className="rounded-full border border-[#040617] px-6 py-3 text-[15px] font-semibold text-[#040617]">See news &amp; events</Link>
         </div>
       </section>

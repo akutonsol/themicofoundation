@@ -102,8 +102,8 @@ export default function EndowmentsHero() {
   const sparkles = [
     { left: '4%', top: '2%', color: '#B9BEC8' },
     { right: '4%', top: '2%', color: '#B9BEC8' },
-    { left: '8%', top: '48%', color: '#FFD900' },
-    { right: '16%', top: '48%', color: '#FFD900' },
+    { left: '8%', top: '48%', color: '#F3AF19' },
+    { right: '16%', top: '48%', color: '#F3AF19' },
     { left: '4%', bottom: '6%', color: '#B9BEC8' },
     { right: '4%', bottom: '6%', color: '#B9BEC8' },
   ]
@@ -166,7 +166,7 @@ export default function EndowmentsHero() {
           </div>
 
           <motion.a href={content.heroCtaLink} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.6 }}
-            style={{ ...sora, display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#FFD900', color: '#040617', fontSize: '17px', fontWeight: 600, padding: '18px 32px', borderRadius: '18px', textDecoration: 'none', transition: 'transform 0.2s ease' }}
+            style={{ ...sora, display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '17px', fontWeight: 600, padding: '18px 32px', borderRadius: '18px', textDecoration: 'none', transition: 'transform 0.2s ease' }}
             onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
             onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >

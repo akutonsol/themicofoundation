@@ -103,8 +103,8 @@ export default function AnniversaryPopup() {
               />
             ) : (
               <div style={{ margin: '0 auto 22px', width: 'fit-content' }}>
-                <p style={{ ...inter, fontSize: '64px', fontWeight: 800, color: '#FFD900', lineHeight: 1, margin: 0 }}>190</p>
-                <p style={{ ...inter, fontSize: '18px', fontWeight: 700, color: '#FFD900', letterSpacing: '0.2em', margin: '4px 0 0' }}>YEARS</p>
+                <p style={{ ...inter, fontSize: '64px', fontWeight: 800, color: '#F3AF19', lineHeight: 1, margin: 0 }}>190</p>
+                <p style={{ ...inter, fontSize: '18px', fontWeight: 700, color: '#F3AF19', letterSpacing: '0.2em', margin: '4px 0 0' }}>YEARS</p>
               </div>
             )}
 
@@ -118,7 +118,7 @@ export default function AnniversaryPopup() {
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <a href={buttonLink} onClick={close}
-                style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#FFD900', color: '#040617', fontSize: '15px', fontWeight: 700, padding: '14px 30px', borderRadius: '12px', textDecoration: 'none' }}>
+                style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '15px', fontWeight: 700, padding: '14px 30px', borderRadius: '12px', textDecoration: 'none' }}>
                 {buttonText}
               </a>
               <button onClick={close}

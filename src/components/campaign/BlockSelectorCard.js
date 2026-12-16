@@ -112,7 +112,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
           </StepButton>
           <input id="block-qty" type="text" inputMode="numeric" value={blocks} disabled={locked}
             onChange={e => set(e.target.value.replace(/\D/g, ""))}
-            style={{ ...inter, width: "84px", height: "52px", textAlign: "center", fontSize: "24px", fontWeight: 700, color: "#040617", border: "1.5px solid #FFD900", borderRadius: "14px", background: "#FFFBE6", outline: "none", boxSizing: "border-box" }} />
+            style={{ ...inter, width: "84px", height: "52px", textAlign: "center", fontSize: "24px", fontWeight: 700, color: "#040617", border: "1.5px solid #F3AF19", borderRadius: "14px", background: "#FFFBE6", outline: "none", boxSizing: "border-box" }} />
           <StepButton label="One more block" onClick={() => set(blocks + 1)} disabled={locked || blocks >= max}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
           </StepButton>
@@ -120,7 +120,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
             <div style={{ display: "flex", gap: "8px", marginLeft: "auto" }}>
               {picks.map(n => (
                 <button key={n} type="button" onClick={() => set(n)} disabled={locked}
-                  style={{ ...inter, padding: "8px 14px", borderRadius: "100px", border: "1px solid " + (blocks === n ? "#040617" : "#E5E6EB"), background: blocks === n ? "#040617" : "transparent", color: blocks === n ? "#FFD900" : "#040617", fontSize: "14px", fontWeight: 600, cursor: locked ? "not-allowed" : "pointer" }}>
+                  style={{ ...inter, padding: "8px 14px", borderRadius: "100px", border: "1px solid " + (blocks === n ? "#040617" : "#E5E6EB"), background: blocks === n ? "#040617" : "transparent", color: blocks === n ? "#F3AF19" : "#040617", fontSize: "14px", fontWeight: 600, cursor: locked ? "not-allowed" : "pointer" }}>
                   {n}
                 </button>
               ))}
@@ -137,15 +137,15 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
       </div>
 
       {/* Total */}
-      <div style={{ background: "#040617", borderRadius: "14px", padding: mobile ? "16px 18px" : "18px 22px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+      <div style={{ background: "#0B1B36", borderRadius: "14px", padding: mobile ? "16px 18px" : "18px 22px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
         <span style={{ ...inter, fontSize: "16px", color: "rgba(255,255,255,0.75)" }}>
           {blocks} block{blocks === 1 ? "" : "s"} × ${campaign.price.toLocaleString()}
         </span>
-        <span style={{ ...inter, fontSize: mobile ? "26px" : "30px", fontWeight: 700, color: "#FFD900" }}>${total.toLocaleString()}</span>
+        <span style={{ ...inter, fontSize: mobile ? "26px" : "30px", fontWeight: 700, color: "#F3AF19" }}>${total.toLocaleString()}</span>
       </div>
 
       {/* The name is shown only if the donor chooses it. */}
-      <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", cursor: locked ? "not-allowed" : "pointer", background: "#FFFBE6", border: "1.5px solid #FFD900", borderRadius: "14px", padding: "14px 16px" }}>
+      <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", cursor: locked ? "not-allowed" : "pointer", background: "#FFFBE6", border: "1.5px solid #F3AF19", borderRadius: "14px", padding: "14px 16px" }}>
         <input type="checkbox" checked={!anonymous} disabled={locked} onChange={e => setAnonymous(!e.target.checked)}
           style={{ width: "20px", height: "20px", accentColor: "#040617", marginTop: "2px", flexShrink: 0 }} />
         <span style={{ ...inter, fontSize: "15px", color: "#040617", lineHeight: 1.5 }}>

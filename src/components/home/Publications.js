@@ -31,7 +31,7 @@ const publications = [
   },
   {
     id: 1, bg: '#FFF7CC', textColor: '#332B00',
-    bannerBg: '#FFD900', bannerText: '#040617', cornerBg: '#CCAD00',
+    bannerBg: '#F3AF19', bannerText: '#040617', cornerBg: '#CCAD00',
     topLabel: 'ANNUAL', bottomLabel: 'REPORT',
     topSize: '75px', bottomSize: '84px', star: imgStarLight,
     date: '08 July 2025 12:21', title: 'The 31st Annual General Report 2025',
@@ -47,7 +47,7 @@ const publications = [
   },
   {
     id: 3, bg: '#6F7181', textColor: '#E5E6EB',
-    bannerBg: '#040617', bannerText: '#FFD900', cornerBg: '#4a4c5d',
+    bannerBg: '#040617', bannerText: '#F3AF19', cornerBg: '#4a4c5d',
     topLabel: 'LOAN', bottomLabel: 'APPLICATION',
     topSize: '80px', bottomSize: '49px', star: imgStarDark,
     date: '04 July 2025 12:13', title: 'Loan Application Form',
@@ -59,7 +59,7 @@ const publications = [
 const mobilePubs = [
   {
     id: 0, bg: '#FFF7CC', textColor: '#332B00',
-    bannerBg: '#FFD900', bannerText: '#040617', cornerBg: '#CCAD00',
+    bannerBg: '#F3AF19', bannerText: '#040617', cornerBg: '#CCAD00',
     topLabel: 'ANNUAL', topSize: '62px',
     bottomLabel: 'REPORT', bottomSize: '69px',
     star: imgMobileStarDark,
@@ -161,7 +161,7 @@ export default function Publications() {
                     <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>{pub.desc}</p>
                   </div>
                 </div>
-                <a href="#" style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', backgroundColor:'#FFD900', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'fit-content' }}>
+                <a href="#" style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'fit-content' }}>
                   Download
                   <img src={imgDownloadIcon} alt="" style={{ width:'24px', height:'24px' }} />
                 </a>
@@ -221,7 +221,7 @@ export default function Publications() {
                 </div>
 
                 {/* Full-width Download button */}
-                <a href="#" style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', backgroundColor:'#FFD900', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', borderRadius:'14px', textDecoration:'none', width:'100%' }}>
+                <a href="#" style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', borderRadius:'14px', textDecoration:'none', width:'100%' }}>
                   Download
                   <img src={imgMobileDownload} alt="" style={{ width:'24px', height:'24px' }} />
                 </a>

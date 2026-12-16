@@ -9,7 +9,7 @@ export default function DonateButton({ text = 'Donate Now', href = '/donate', wi
         fontSize: '16px',
         fontWeight: 600,
         color: '#040617',
-        backgroundColor: '#FFD900',
+        backgroundColor: '#F3AF19',
         borderRadius: '18px',
         padding: '16px 24px',
         display: 'inline-flex',
@@ -25,7 +25,7 @@ export default function DonateButton({ text = 'Donate Now', href = '/donate', wi
         ...style,
       }}
       onMouseEnter={e => e.currentTarget.style.backgroundColor = '#e6c200'}
-      onMouseLeave={e => e.currentTarget.style.backgroundColor = '#FFD900'}
+      onMouseLeave={e => e.currentTarget.style.backgroundColor = '#F3AF19'}
     >
       {text}
       {/* Icon container is 24px but arrow sits in inner 33% inset — render at true size */}

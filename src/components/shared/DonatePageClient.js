@@ -36,14 +36,14 @@ export default function DonatePageClient() {
         .dp-stage { position:relative; background:#FFFDF9; overflow:hidden; display:flex; flex-direction:column; }
         .dp-hero { min-height:0; }
         .dp-intro { text-align:center; padding: 28px 24px 36px; }
-        .dp-badge { ${""}font-size:14px; font-weight:600; color:#FFD900; background:#040617; display:inline-block; padding:4px 18px; border-radius:100px; margin:0 0 12px; letter-spacing:.05em; }
-        .dp-h2 { font-size:clamp(34px, min(5.2vw, 7vh), 75px); font-weight:800; color:#040617; letter-spacing:-.02em; line-height:1; margin:0 0 14px; }
+        .dp-badge { ${""}font-size:14px; font-weight:600; color:#F3AF19; background:#0B1B36; display:inline-block; padding:4px 18px; border-radius:100px; margin:0 0 12px; letter-spacing:.05em; }
+        .dp-h2 { font-size:clamp(30px, 3vw, 44px); font-weight:800; color:#040617; letter-spacing:-.02em; line-height:1; margin:0 0 14px; }
         .dp-p { font-size:clamp(15px, min(1.2vw, 2.2vh), 20px); color:#6F7181; line-height:1.6; max-width:680px; margin:0 auto; }
-        .dp-btn { margin-top:20px; display:inline-flex; align-items:center; justify-content:center; background:#FFD900; color:#040617; font-weight:600; font-size:16px; padding:14px 40px; border-radius:18px; border:0; cursor:pointer; transition:transform .15s; }
+        .dp-btn { margin-top:20px; display:inline-flex; align-items:center; justify-content:center; background:#F3AF19; color:#040617; font-weight:600; font-size:16px; padding:14px 40px; border-radius:18px; border:0; cursor:pointer; transition:transform .15s; }
         .dp-btn:hover { transform:translateY(-1px); }
         .dp-sheet { position:absolute; inset:0; z-index:40; background:#FFFDF9; overflow-y:auto; }
         .dp-close { position:sticky; top:16px; float:right; margin:16px 24px 0 0; z-index:5; width:44px; height:44px; border-radius:50%; border:1px solid #E5E6EB; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 14px rgba(4,6,23,.12); }
-        .dp-close:hover { background:#FFD900; border-color:#FFD900; }
+        .dp-close:hover { background:#F3AF19; border-color:#F3AF19; }
         @media (min-width: 768px) {
           .dp-stage { height: calc(100dvh - var(--dp-nav, 108px)); }
           .dp-hero { flex:1 1 0; }

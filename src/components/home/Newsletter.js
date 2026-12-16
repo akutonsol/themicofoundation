@@ -152,7 +152,7 @@ export default function Newsletter() {
                 type="submit"
                 disabled={loading}
                 className="nl-btn nl-sub"
-                style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', backgroundColor:'#FFD900', color:'#040617', fontSize:'16px', fontWeight:600, padding:'0 28px', borderRadius:'14px', border:'none', cursor:'pointer', height:'50px', transition:'background 0.2s, transform 0.1s', whiteSpace:'nowrap' }}
+                style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'0 28px', borderRadius:'14px', border:'none', cursor:'pointer', height:'50px', transition:'background 0.2s, transform 0.1s', whiteSpace:'nowrap' }}
               >
                 {loading ? 'Subscribing...' : 'Subscribe'}
               </button>

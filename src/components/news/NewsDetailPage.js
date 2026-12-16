@@ -121,7 +121,7 @@ export default function NewsDetailPage({ slug }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="max-w-[1450px] text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#040617] sm:text-[48px] lg:text-[64px]"
+          className="max-w-[1450px] text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[40px] lg:text-[52px]"
           style={inter}
         >
           {article.title}
@@ -162,7 +162,7 @@ export default function NewsDetailPage({ slug }) {
               className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
             >
               <div className="flex items-start gap-5">
-                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFD900]">
+                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowLeft className="h-7 w-7 text-[#040617]" />
                 </div>
                 <div>
@@ -185,7 +185,7 @@ export default function NewsDetailPage({ slug }) {
                     {nextArticle.title}
                   </h3>
                 </div>
-                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFD900]">
+                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowRight className="h-7 w-7 text-[#040617]" />
                 </div>
               </div>

@@ -62,7 +62,7 @@ function StatCounter({ value, label, prefix = "", suffix = "" }) {
   const [count, ref] = useCountUp(typeof value === "number" ? value : 0);
   return (
     <div ref={ref} style={{ textAlign: "center" }}>
-      <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px,3vw,50px)", fontWeight: 700, color: "#FFD900", margin: 0, lineHeight: 1.05, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>
+      <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px,3vw,50px)", fontWeight: 700, color: "#F3AF19", margin: 0, lineHeight: 1.05, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>
         {prefix}{typeof value === "number" ? count : value}{suffix}
       </p>
       <p style={{ fontFamily: "'Manrope', sans-serif", fontSize: "14px", color: "rgba(255,255,255,0.45)", textTransform: "uppercase", letterSpacing: "0.14em", margin: "10px 0 0", fontWeight: 500 }}>{label}</p>
@@ -168,7 +168,7 @@ export default function ProjectDetailPage({ slug }) {
   if (loading) return (
     <div style={{ minHeight: "100vh", background: "#05060F", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <style>{`@keyframes spin2{to{transform:rotate(360deg)}}`}</style>
-      <div style={{ width: "48px", height: "48px", border: "2px solid rgba(255,217,0,0.15)", borderTopColor: "#FFD900", borderRadius: "50%", animation: "spin2 0.7s linear infinite" }} />
+      <div style={{ width: "48px", height: "48px", border: "2px solid rgba(243,175,25,0.15)", borderTopColor: "#F3AF19", borderRadius: "50%", animation: "spin2 0.7s linear infinite" }} />
     </div>
   );
 
@@ -185,22 +185,22 @@ export default function ProjectDetailPage({ slug }) {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Manrope:wght@300;400;500;600&display=swap');
         .pd-back { font-family:'Manrope',sans-serif; display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,0.4); font-size:14px; text-decoration:none; transition:color 0.2s; font-weight:500; letter-spacing:0.04em; text-transform:uppercase; }
-        .pd-back:hover { color:#FFD900; }
+        .pd-back:hover { color:#F3AF19; }
         .pd-back svg { transition:transform 0.2s; }
         .pd-back:hover svg { transform:translateX(-3px); }
-        .pd-item:hover { background:rgba(255,217,0,0.06) !important; border-color:rgba(255,217,0,0.2) !important; }
-        .pd-next:hover { background:rgba(255,217,0,0.05) !important; transform:translateY(-5px); box-shadow:var(--shadow-dark-4), var(--glow-gold-soft); }
-        .pd-next:hover .pd-next-arrow { background:#FFD900 !important; }
+        .pd-item:hover { background:rgba(243,175,25,0.06) !important; border-color:rgba(243,175,25,0.2) !important; }
+        .pd-next:hover { background:rgba(243,175,25,0.05) !important; transform:translateY(-5px); box-shadow:var(--shadow-dark-4), var(--glow-gold-soft); }
+        .pd-next:hover .pd-next-arrow { background:#F3AF19 !important; }
 
         .pd-watch-btn { display:inline-flex; align-items:center; gap:12px; padding:11px 22px 11px 11px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:100px; color:#fff; font-family:'Manrope',sans-serif; font-size:14px; font-weight:600; letter-spacing:0.02em; cursor:pointer; transition:background 0.25s, border-color 0.25s, transform 0.2s; }
-        .pd-watch-btn:hover { background:rgba(255,217,0,0.12); border-color:rgba(255,217,0,0.4); transform:translateY(-2px); }
-        .pd-watch-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#FFD900; flex-shrink:0; transition:transform 0.2s; }
+        .pd-watch-btn:hover { background:rgba(243,175,25,0.12); border-color:rgba(243,175,25,0.4); transform:translateY(-2px); }
+        .pd-watch-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#F3AF19; flex-shrink:0; transition:transform 0.2s; }
         .pd-watch-btn:hover .pd-watch-icon { transform:scale(1.08); }
-        .pd-details-btn { display:inline-flex; align-items:center; gap:12px; padding:11px 22px 11px 11px; background:#FFD900; border:1px solid #FFD900; border-radius:100px; color:#040617; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; cursor:pointer; transition:background 0.25s, transform 0.2s, box-shadow 0.25s; }
+        .pd-details-btn { display:inline-flex; align-items:center; gap:12px; padding:11px 22px 11px 11px; background:#F3AF19; border:1px solid #F3AF19; border-radius:100px; color:#040617; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; cursor:pointer; transition:background 0.25s, transform 0.2s, box-shadow 0.25s; }
         .pd-details-btn:hover { background:#ffe24d; transform:translateY(-2px); box-shadow:var(--glow-gold-soft); }
         .pd-details-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:rgba(4,6,23,0.12); flex-shrink:0; }
-        .pd-pledge-btn { display:inline-flex; align-items:center; gap:9px; padding:14px 24px; background:transparent; border:1px solid rgba(255,217,0,0.45); border-radius:100px; color:#FFD900; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; text-decoration:none; cursor:pointer; transition:background 0.25s, color 0.25s, transform 0.2s; }
-        .pd-pledge-btn:hover { background:#FFD900; color:#040617; transform:translateY(-2px); }
+        .pd-pledge-btn { display:inline-flex; align-items:center; gap:9px; padding:14px 24px; background:transparent; border:1px solid rgba(243,175,25,0.45); border-radius:100px; color:#F3AF19; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; text-decoration:none; cursor:pointer; transition:background 0.25s, color 0.25s, transform 0.2s; }
+        .pd-pledge-btn:hover { background:#F3AF19; color:#040617; transform:translateY(-2px); }
         .pd-lb-close:hover { background:rgba(255,255,255,0.2) !important; }
 
         .pd-dm-modal { display:grid; grid-template-columns:0.95fr 1.05fr; }
@@ -296,7 +296,7 @@ export default function ProjectDetailPage({ slug }) {
                 {project.furtherBlocks?.length > 0 ? (
                   project.furtherBlocks.map((b, i) => (
                     <div key={i} style={{ marginBottom: i < project.furtherBlocks.length - 1 ? "28px" : 0 }}>
-                      {b.title && <h3 style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(18px,1.8vw,22px)", fontWeight: 700, letterSpacing: "-0.01em", color: "#FFD900", lineHeight: 1.25, margin: "0 0 10px" }}>{b.title}</h3>}
+                      {b.title && <h3 style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(18px,1.8vw,22px)", fontWeight: 700, letterSpacing: "-0.01em", color: "#F3AF19", lineHeight: 1.25, margin: "0 0 10px" }}>{b.title}</h3>}
                       {b.body && b.body.split(/\n{2,}/).map((para, j) => (
                         <p key={j} style={{ fontFamily: "'Manrope',sans-serif", fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.72)", margin: "0 0 12px", textAlign: "justify" }}>{para.trim()}</p>
                       ))}
@@ -304,7 +304,7 @@ export default function ProjectDetailPage({ slug }) {
                   ))
                 ) : (
                   <>
-                    <h3 style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(18px,1.8vw,22px)", fontWeight: 700, letterSpacing: "-0.01em", color: "#FFD900", lineHeight: 1.25, margin: "0 0 16px" }}>About This Project</h3>
+                    <h3 style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(18px,1.8vw,22px)", fontWeight: 700, letterSpacing: "-0.01em", color: "#F3AF19", lineHeight: 1.25, margin: "0 0 16px" }}>About This Project</h3>
                     {project.description.map((para, i) => (
                       <p key={i} style={{ fontFamily: "'Manrope',sans-serif", fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.72)", margin: "0 0 12px", textAlign: "justify" }}>{para}</p>
                     ))}
@@ -328,9 +328,9 @@ export default function ProjectDetailPage({ slug }) {
               <ArrowLeft size={14} />
               Back to Projects
             </Link>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", background: "rgba(255,217,0,0.1)", border: "1px solid rgba(255,217,0,0.2)", borderRadius: "100px", padding: "5px 14px" }}>
-              <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#FFD900" }} />
-              <span style={{ fontFamily: "'Manrope',sans-serif", fontSize: "12px", fontWeight: 600, color: "#FFD900", letterSpacing: "0.1em", textTransform: "uppercase" }}>{project.label || "Active"}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", background: "rgba(243,175,25,0.1)", border: "1px solid rgba(243,175,25,0.2)", borderRadius: "100px", padding: "5px 14px" }}>
+              <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#F3AF19" }} />
+              <span style={{ fontFamily: "'Manrope',sans-serif", fontSize: "12px", fontWeight: 600, color: "#F3AF19", letterSpacing: "0.1em", textTransform: "uppercase" }}>{project.label || "Active"}</span>
             </div>
           </div>
 
@@ -349,7 +349,7 @@ export default function ProjectDetailPage({ slug }) {
                 style={{ maxWidth: "min(360px, 74%)", height: "auto", display: "block" }} />
             ) : (
               <motion.h1 initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(40px,5vw,78px)", fontWeight: 900, color: "#FFFFFF", lineHeight: 0.92, letterSpacing: "-0.03em", margin: 0, maxWidth: "12ch" }}>
+                style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(34px, 4.2vw, 56px)", fontWeight: 900, color: "#FFFFFF", lineHeight: 1.02, letterSpacing: "-0.03em", margin: 0, maxWidth: "12ch" }}>
                 {project.title}
               </motion.h1>
             )}
@@ -386,7 +386,7 @@ export default function ProjectDetailPage({ slug }) {
             })()}
 
             <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 0.3 }}
-              style={{ height: "2px", width: logoHero ? "260px" : undefined, background: "linear-gradient(to right, #FFD900, transparent)", marginTop: "32px", transformOrigin: "left" }} />
+              style={{ height: "2px", width: logoHero ? "260px" : undefined, background: "linear-gradient(to right, #F3AF19, transparent)", marginTop: "32px", transformOrigin: "left" }} />
 
             {/* Watch Video + Further Details CTAs */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "32px", justifyContent: logoHero ? "center" : undefined }}>
@@ -428,18 +428,18 @@ export default function ProjectDetailPage({ slug }) {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "10px" }}>
               <span style={{ fontFamily: "'Manrope',sans-serif", fontSize: "13px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.06em" }}>PROGRESS</span>
-              <span style={{ fontFamily: "'Playfair Display',serif", fontSize: "20px", color: "#FFD900", fontWeight: 700 }}>{project.progress}%</span>
+              <span style={{ fontFamily: "'Playfair Display',serif", fontSize: "20px", color: "#F3AF19", fontWeight: 700 }}>{project.progress}%</span>
             </div>
             <div style={{ height: "3px", background: "rgba(255,255,255,0.08)", borderRadius: "100px", overflow: "hidden", marginBottom: "28px" }}>
               <motion.div initial={{ width: 0 }} animate={{ width: `${project.progress}%` }} transition={{ duration: 1.4, delay: 0.5, ease: "easeOut" }}
-                style={{ height: "100%", background: "linear-gradient(to right, #FFD900, #FFF3A0)", borderRadius: "100px" }} />
+                style={{ height: "100%", background: "linear-gradient(to right, #F3AF19, #FFF3A0)", borderRadius: "100px" }} />
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "rgba(255,255,255,0.06)", borderRadius: "16px", overflow: "hidden" }}>
               {[{ label: "Raised", value: project.raised, gold: true }, { label: "Goal", value: project.goal }].map((s, i) => (
                 <div key={i} style={{ padding: "20px 24px", background: "#05060F" }}>
                   <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 6px" }}>{s.label}</p>
-                  <p style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(28px,3vw,40px)", fontWeight: 700, color: s.gold ? "#FFD900" : "rgba(255,255,255,0.7)", margin: 0, lineHeight: 1 }}>{s.value}</p>
+                  <p style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(28px,3vw,40px)", fontWeight: 700, color: s.gold ? "#F3AF19" : "rgba(255,255,255,0.7)", margin: 0, lineHeight: 1 }}>{s.value}</p>
                 </div>
               ))}
             </div>
@@ -459,7 +459,7 @@ export default function ProjectDetailPage({ slug }) {
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
           <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
             style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "56px" }}>
-            <div style={{ width: "48px", height: "2px", background: "#040617" }} />
+            <div style={{ width: "48px", height: "2px", background: "#0B1B36" }} />
             <span style={{ fontFamily: "'Manrope',sans-serif", fontSize: "12px", fontWeight: 600, color: "#040617", textTransform: "uppercase", letterSpacing: "0.16em" }}>Project Story</span>
           </motion.div>
 
@@ -476,13 +476,13 @@ export default function ProjectDetailPage({ slug }) {
 
       {/* ── HOW YOUR DONATION IS USED ── */}
       <section style={{ background: "#08090F", padding: "clamp(80px,10vw,120px) clamp(24px,5vw,80px)", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontFamily: "'Playfair Display',serif", fontSize: "clamp(100px,18vw,280px)", fontWeight: 900, color: "rgba(255,217,0,0.025)", whiteSpace: "nowrap", pointerEvents: "none", lineHeight: 1, userSelect: "none" }}>BUILD</div>
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontFamily: "'Playfair Display',serif", fontSize: "clamp(100px,18vw,280px)", fontWeight: 900, color: "rgba(243,175,25,0.025)", whiteSpace: "nowrap", pointerEvents: "none", lineHeight: 1, userSelect: "none" }}>BUILD</div>
 
         <div style={{ maxWidth: "1400px", margin: "0 auto", position: "relative", zIndex: 1 }}>
           <div className="pd-used-head">
             <motion.h2 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}
-              style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(36px,5vw,72px)", fontWeight: 700, color: "#FFFFFF", margin: 0, lineHeight: 1.05, letterSpacing: "-0.02em" }}>
-              How Your<br /><em style={{ color: "#FFD900" }}>Donation</em><br />Is Used
+              style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 700, color: "#FFFFFF", margin: 0, lineHeight: 1.05, letterSpacing: "-0.02em" }}>
+              How Your<br /><em style={{ color: "#F3AF19" }}>Donation</em><br />Is Used
             </motion.h2>
             <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }}
               style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(16px,1.6vw,20px)", color: "rgba(255,255,255,0.4)", lineHeight: 1.7, margin: 0, fontWeight: 300, textAlign: "justify" }}>
@@ -494,9 +494,9 @@ export default function ProjectDetailPage({ slug }) {
             {project.donationItems.map((item, i) => (
               <motion.div key={i} className="pd-item" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
                 style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "18px", padding: "28px 24px", display: "flex", gap: "18px", alignItems: "flex-start", boxShadow: "var(--shadow-dark-3)", transition: "background 0.2s, border-color 0.2s", cursor: "default" }}>
-                <span style={{ fontFamily: "'Playfair Display',serif", fontSize: "13px", fontWeight: 700, color: "rgba(255,217,0,0.5)", minWidth: "28px", marginTop: "2px" }}>0{i + 1}</span>
+                <span style={{ fontFamily: "'Playfair Display',serif", fontSize: "13px", fontWeight: 700, color: "rgba(243,175,25,0.5)", minWidth: "28px", marginTop: "2px" }}>0{i + 1}</span>
                 <div style={{ flex: 1 }}>
-                  <div style={{ width: "28px", height: "2px", background: "#FFD900", borderRadius: "1px", marginBottom: "14px", opacity: 0.6 }} />
+                  <div style={{ width: "28px", height: "2px", background: "#F3AF19", borderRadius: "1px", marginBottom: "14px", opacity: 0.6 }} />
                   <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "17px", color: "rgba(255,255,255,0.8)", lineHeight: 1.5, margin: 0, fontWeight: 400 }}>{item}</p>
                 </div>
               </motion.div>
@@ -510,7 +510,7 @@ export default function ProjectDetailPage({ slug }) {
               { label: "Total Raised", value: project.raised, prefix: "", suffix: "" },
               { label: "Percent Funded", value: project.progress, prefix: "", suffix: "%" },
             ].map((s, i) => (
-              <div key={i} style={{ padding: "32px 24px", background: i === 1 ? "rgba(255,217,0,0.06)" : "#08090F", borderLeft: i > 0 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+              <div key={i} style={{ padding: "32px 24px", background: i === 1 ? "rgba(243,175,25,0.06)" : "#08090F", borderLeft: i > 0 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
                 <StatCounter value={s.value} label={s.label} prefix={s.prefix} suffix={s.suffix} />
               </div>
             ))}

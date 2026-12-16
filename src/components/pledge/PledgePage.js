@@ -44,7 +44,7 @@ function Field({ label, required, placeholder, type = "text", value, onChange, e
 function InfoBox({ title, items }) {
   return (
     <motion.div key={title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }}
-      style={{ background: "#FFF7CC", border: "1px solid rgba(255,217,0,0.45)", borderRadius: 18, padding: 24 }}>
+      style={{ background: "#FFF7CC", border: "1px solid rgba(243,175,25,0.45)", borderRadius: 18, padding: 24 }}>
       <h3 style={{ ...inter, fontSize: 20, fontWeight: 700, color: "#040617", margin: "0 0 18px" }}>{title}</h3>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {items.map((item, i) => (
@@ -168,8 +168,8 @@ export default function PledgePage() {
           {/* LEFT — Project Overview */}
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} style={{ position: "sticky", top: 30 }}>
             <>
-              <p style={{ ...inter, fontSize: 20, fontWeight: 600, color: "#FFD900", margin: "0 0 12px" }}>{project.status}</p>
-              <h1 style={{ ...inter, fontSize: 82, fontWeight: 700, lineHeight: 0.92, letterSpacing: "-0.08em", color: "#040617", margin: 0 }}>
+              <p style={{ ...inter, fontSize: 20, fontWeight: 600, color: "#F3AF19", margin: "0 0 12px" }}>{project.status}</p>
+              <h1 style={{ ...inter, fontSize: "clamp(34px, 4.2vw, 56px)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.03em", color: "#040617", margin: 0 }}>
                 {project.title}
               </h1>
               <p style={{ ...inter, marginTop: 28, fontSize: 22, lineHeight: 1.5, color: "#6F7181", maxWidth: 620 }}>{project.description}</p>
@@ -179,7 +179,7 @@ export default function PledgePage() {
                   {project.location}
                 </div>
               )}
-              <div style={{ marginTop: 34, height: 420, borderRadius: 28, overflow: "hidden", background: "#040617" }}>
+              <div style={{ marginTop: 34, height: 420, borderRadius: 28, overflow: "hidden", background: "#0B1B36" }}>
                 {project.mediaUrl ? <img src={project.mediaUrl} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : null}
               </div>
             </>
@@ -214,7 +214,7 @@ export default function PledgePage() {
                   <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                     {currencies.map(item => (
                       <button key={item} type="button" onClick={() => setCurrency(item)}
-                        style={{ ...inter, height: 42, padding: "0 18px", borderRadius: 999, border: "1px solid #E5E6EB", background: currency === item ? "#040617" : "#F3F4F6", color: currency === item ? "#FFFFFF" : "#040617", fontWeight: 700, cursor: "pointer" }}>
+                        style={{ ...inter, height: 42, padding: "0 18px", borderRadius: 999, border: "1px solid #E5E6EB", background: currency === item ? "#0B1B36" : "#F3F4F6", color: currency === item ? "#FFFFFF" : "#040617", fontWeight: 700, cursor: "pointer" }}>
                         {item}
                       </button>
                     ))}
@@ -225,7 +225,7 @@ export default function PledgePage() {
                   <div style={{ marginTop: 28 }}>
                     <label style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Select a project to support: <span style={{ color: "#E11D48" }}>*</span></label>
                     <select value={projIdx} onChange={e => setProjIdx(Number(e.target.value))}
-                      style={{ ...inter, width: "100%", height: 60, borderRadius: 12, border: "2px solid #FFD900", background: "#FFFDF9", padding: "0 16px", fontSize: 18, fontWeight: 600, color: "#040617", outline: "none", cursor: "pointer" }}>
+                      style={{ ...inter, width: "100%", height: 60, borderRadius: 12, border: "2px solid #F3AF19", background: "#FFFDF9", padding: "0 16px", fontSize: 18, fontWeight: 600, color: "#040617", outline: "none", cursor: "pointer" }}>
                       {projects.map((p, i) => <option key={i} value={i}>{p.title}</option>)}
                     </select>
                   </div>
@@ -233,7 +233,7 @@ export default function PledgePage() {
 
                 <div style={{ marginTop: 28 }}>
                   <label style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Make your pledge or donation by entering an Amount</label>
-                  <div style={{ display: "flex", alignItems: "center", border: `2px solid ${errors.amount ? '#EF4444' : '#FFD900'}`, borderRadius: 14, overflow: "hidden", background: "#FFFDF9" }}>
+                  <div style={{ display: "flex", alignItems: "center", border: `2px solid ${errors.amount ? '#EF4444' : '#F3AF19'}`, borderRadius: 14, overflow: "hidden", background: "#FFFDF9" }}>
                     <span style={{ ...inter, padding: "0 18px", fontSize: 22, fontWeight: 800, color: "#040617", borderRight: "1px solid #E5E6EB" }}>{currency}</span>
                     <input type="number" value={amount} onChange={e => { setAmount(e.target.value); setErrors(prev => ({ ...prev, amount: '' })) }}
                       style={{ ...inter, width: "100%", height: 64, border: "none", outline: "none", background: "transparent", padding: "0 18px", fontSize: 28, fontWeight: 800, color: "#040617" }} />
@@ -259,7 +259,7 @@ export default function PledgePage() {
                   <div>
                     <label style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Select Your Country And Follow Banking Instruction: *</label>
                     <select value={country} onChange={e => setCountry(e.target.value)}
-                      style={{ ...inter, width: "100%", height: 54, border: "none", borderRadius: 12, background: "#FFD900", padding: "0 16px", fontSize: 16, fontWeight: 700, color: "#040617", outline: "none" }}>
+                      style={{ ...inter, width: "100%", height: 54, border: "none", borderRadius: 12, background: "#F3AF19", padding: "0 16px", fontSize: 16, fontWeight: 700, color: "#040617", outline: "none" }}>
                       {countries.map(item => <option key={item}>{item}</option>)}
                     </select>
                   </div>
@@ -268,7 +268,7 @@ export default function PledgePage() {
                     <div style={{ display: "flex", gap: 14 }}>
                       {["30 Days", "60 Days"].map(item => (
                         <button key={item} type="button" onClick={() => setCommitment(item)}
-                          style={{ ...inter, height: 42, padding: "0 16px", borderRadius: 999, border: "1px solid #E5E6EB", background: commitment === item ? "#040617" : "#F3F4F6", color: commitment === item ? "#FFFFFF" : "#040617", fontWeight: 700, cursor: "pointer" }}>
+                          style={{ ...inter, height: 42, padding: "0 16px", borderRadius: 999, border: "1px solid #E5E6EB", background: commitment === item ? "#0B1B36" : "#F3F4F6", color: commitment === item ? "#FFFFFF" : "#040617", fontWeight: 700, cursor: "pointer" }}>
                           {item}
                         </button>
                       ))}
@@ -284,7 +284,7 @@ export default function PledgePage() {
                       const active = method === item.id;
                       return (
                         <button key={item.id} type="button" onClick={() => setMethod(item.id)}
-                          style={{ ...inter, minHeight: 96, border: `1px solid ${active ? "#FFD900" : "rgba(4,6,23,0.07)"}`, borderRadius: 16, background: active ? "#FFF7CC" : "#FFFDF9", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", color: "#040617", fontWeight: 700, textAlign: "center", boxShadow: active ? "none" : "var(--shadow-2)", transition: "border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard)" }}>
+                          style={{ ...inter, minHeight: 96, border: `1px solid ${active ? "#F3AF19" : "rgba(4,6,23,0.07)"}`, borderRadius: 16, background: active ? "#FFF7CC" : "#FFFDF9", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", color: "#040617", fontWeight: 700, textAlign: "center", boxShadow: active ? "none" : "var(--shadow-2)", transition: "border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard)" }}>
                           <Icon size={26} />
                           <span style={{ fontSize: 12 }}>{item.label}</span>
                         </button>
@@ -309,7 +309,7 @@ export default function PledgePage() {
 
                 <div style={{ marginTop: 42, display: "flex", justifyContent: "center" }}>
                   <button type="submit" disabled={loading}
-                    style={{ ...inter, height: 58, border: "none", borderRadius: 16, background: loading ? '#E5E6EB' : "#FFD900", padding: "0 42px", display: "inline-flex", alignItems: "center", gap: 12, fontSize: 18, fontWeight: 800, color: "#040617", cursor: loading ? 'not-allowed' : "pointer", opacity: loading ? 0.7 : 1 }}>
+                    style={{ ...inter, height: 58, border: "none", borderRadius: 16, background: loading ? '#E5E6EB' : "#F3AF19", padding: "0 42px", display: "inline-flex", alignItems: "center", gap: 12, fontSize: 18, fontWeight: 800, color: "#040617", cursor: loading ? 'not-allowed' : "pointer", opacity: loading ? 0.7 : 1 }}>
                     {loading ? 'Submitting...' : 'Submit Pledge'}
                     <ArrowRight size={22} />
                   </button>

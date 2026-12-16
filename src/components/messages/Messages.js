@@ -26,7 +26,7 @@ function ArchiveToggle({ archived }) {
   return (
     <a
       href={archived ? '/messages' : '/messages/archived'}
-      style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', fontSize:'16px', fontWeight:600, color:'#040617', textDecoration:'none', border:'2px solid #040617', borderRadius:'12px', padding:'10px 18px', backgroundColor: archived ? '#FFD900' : 'transparent', borderColor: archived ? '#FFD900' : '#040617', whiteSpace:'nowrap' }}
+      style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', fontSize:'16px', fontWeight:600, color:'#040617', textDecoration:'none', border:'2px solid #040617', borderRadius:'12px', padding:'10px 18px', backgroundColor: archived ? '#F3AF19' : 'transparent', borderColor: archived ? '#F3AF19' : '#040617', whiteSpace:'nowrap' }}
     >
       {archived ? (
         <>
@@ -139,7 +139,7 @@ export default function Messages({ archived = false }) {
           <ArchiveToggle archived={archived} />
         </div>
         <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
-          <h2 style={{ ...inter, fontSize:'75px', fontWeight:600, color:'#040617', letterSpacing:'-0.75px', lineHeight:'90px', margin:0, whiteSpace:'nowrap' }}>
+          <h2 style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.15, margin:0, whiteSpace:'nowrap' }}>
             {archived ? 'Archived Messages' : sectionData.heading}
           </h2>
           <div style={{ borderRight:'1px solid #E5E6EB', paddingRight:'16px', maxWidth:'463px' }}>
@@ -217,7 +217,7 @@ export default function Messages({ archived = false }) {
 
             {/* Next button */}
             <button onClick={next} style={{ display:'flex', alignItems:'center', gap:'16px', background:'none', border:'none', cursor:'pointer', flexShrink:0, outline:'none' }}>
-              <div style={{ width:'44px', height:'44px', backgroundColor:'#040617', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+              <div style={{ width:'44px', height:'44px', backgroundColor:'#0B1B36', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                 <img src={imgArrowNext} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
               </div>
               <p style={{ ...inter, fontSize:'20px', color:'#040617', letterSpacing:'0.2px', lineHeight:'30px', margin:0, whiteSpace:'nowrap' }}>Next Message</p>
@@ -236,7 +236,7 @@ export default function Messages({ archived = false }) {
               </p>
               <a
                 href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}
-                style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'12px', backgroundColor:'#FFD900', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'240px', justifyContent:'center' }}
+                style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'12px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'240px', justifyContent:'center' }}
               >
                 {sectionData.buttonText}
                 <ArrowIcon size={20} color="#040617" />
@@ -251,7 +251,7 @@ export default function Messages({ archived = false }) {
 
         <div style={{ display:'flex', flexDirection:'column', gap:'16px', alignItems:'center', textAlign:'center', width:'100%' }}>
           <ArchiveToggle archived={archived} />
-          <h2 style={{ ...inter, fontSize: archived ? '48px' : '64px', fontWeight:600, color:'#040617', letterSpacing:'-0.64px', lineHeight: archived ? '56px' : '69px', margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h2>
+          <h2 style={{ ...inter, fontSize: 'clamp(30px, 3vw, 44px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight: 1.15, margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h2>
           <p style={{ ...inter, fontSize:'20px', fontWeight:400, color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>{sectionData.description}</p>
         </div>
 
@@ -279,7 +279,7 @@ export default function Messages({ archived = false }) {
             </button>
             <div style={{ display:'flex', gap:'8px' }}>
               {people.map((_, i) => (
-                <button key={i} onClick={() => goTo(i)} style={{ width:'52px', height:'12px', borderRadius:'90px', backgroundColor: i === safeCurrent ? '#FFD900' : '#d9d9d9', opacity: i === safeCurrent ? 1 : 0.4, border:'none', cursor:'pointer', padding:0, transition:'all 0.3s', outline:'none' }} />
+                <button key={i} onClick={() => goTo(i)} style={{ width:'52px', height:'12px', borderRadius:'90px', backgroundColor: i === safeCurrent ? '#F3AF19' : '#d9d9d9', opacity: i === safeCurrent ? 1 : 0.4, border:'none', cursor:'pointer', padding:0, transition:'all 0.3s', outline:'none' }} />
               ))}
             </div>
             <button onClick={next} style={{ width:'44px', height:'44px', backgroundColor:'#E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', border:'none', cursor:'pointer', flexShrink:0, outline:'none' }}>
@@ -299,7 +299,7 @@ export default function Messages({ archived = false }) {
             </p>
             <a
               href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}
-              style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'12px', backgroundColor:'#FFD900', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'100%' }}
+              style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'12px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'100%' }}
             >
               {sectionData.buttonText}
               <ArrowIcon size={18} color="#040617" />

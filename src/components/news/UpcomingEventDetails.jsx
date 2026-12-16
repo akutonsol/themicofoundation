@@ -33,7 +33,7 @@ function BackgroundGrid() {
 function DetailItem({ icon: Icon, label, value }) {
   return (
     <div className="rounded-[22px] border border-[#E5E6EB] bg-white p-5">
-      <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[#FFD900] text-black">
+      <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[#F3AF19] text-black">
         <Icon className="h-6 w-6" />
       </div>
       <p className="text-[16px] text-[#7A7D8B]" style={inter}>{label}</p>
@@ -153,7 +153,7 @@ export default function UpcomingEventDetails({ slug }) {
               <div className="mt-8 space-y-4">
                 {event.details.map((detail, index) => (
                   <div key={index} className="flex gap-4">
-                    <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-[#FFD900]" />
+                    <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-[#F3AF19]" />
                     <p className="text-[20px] leading-[1.5] text-[#040617] sm:text-[22px]" style={inter}>{detail}</p>
                   </div>
                 ))}
@@ -161,7 +161,7 @@ export default function UpcomingEventDetails({ slug }) {
             )}
           </div>
 
-          <div className="rounded-[28px] bg-[#FFD900] p-7 sm:p-10">
+          <div className="rounded-[28px] bg-[#F3AF19] p-7 sm:p-10">
             <h3 className="text-[34px] font-semibold leading-[1] tracking-[-0.05em] text-black sm:text-[44px]" style={inter}>
               Interested In Attending?
             </h3>
@@ -202,7 +202,7 @@ export default function UpcomingEventDetails({ slug }) {
             <div>
               {prevEvent ? (
                 <Link href={`/upcomingevents/${prevEvent.slug}`} className="inline-flex items-center gap-4">
-                  <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFD900]">
+                  <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFC53D]">
                     <ArrowLeft className="h-6 w-6" />
                   </span>
                   <div>
@@ -217,7 +217,7 @@ export default function UpcomingEventDetails({ slug }) {
             <div>
               {nextEvent ? (
                 <Link href={`/upcomingevents/${nextEvent.slug}`} className="inline-flex items-center gap-4">
-                  <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFD900]">
+                  <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-[#E5E6EB] text-[#040617] transition hover:bg-[#FFC53D]">
                     <ArrowRight className="h-6 w-6" />
                   </span>
                   <div>

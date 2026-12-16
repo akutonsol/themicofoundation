@@ -90,7 +90,7 @@ function ChatBubble({ message }) {
   const isLeft = message.side === "left";
   const paras = message.paragraphs || (message.text ? [message.text] : []);
   const bubble = (
-    <div className={`relative w-full max-w-[760px] rounded-[26px] border p-7 shadow-[var(--shadow-2)] sm:p-9 ${isLeft ? "rounded-tl-[6px] border-[#24180A]/15 bg-white text-[#24180A]" : "rounded-tr-[6px] border-[#24180A]/20 bg-[#FFD900] text-[#24180A]"}`}>
+    <div className={`relative w-full max-w-[760px] rounded-[26px] border p-7 shadow-[var(--shadow-2)] sm:p-9 ${isLeft ? "rounded-tl-[6px] border-[#24180A]/15 bg-white text-[#24180A]" : "rounded-tr-[6px] border-[#24180A]/20 bg-[#F3AF19] text-[#24180A]"}`}>
       <h3 className="m-0 mb-4 text-[20px] font-bold tracking-[-0.03em] sm:text-[24px]" style={inter}>{message.title || message.name}</h3>
       <div className="space-y-3">
         {paras.map((p, i) => (
@@ -171,7 +171,7 @@ export default function HistoryPage() {
           </motion.p>
 
           <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.05 }}
-            className="max-w-[1250px] bg-[#EEE6D9] px-1 text-[72px] font-normal leading-[0.98] tracking-[-0.06em] text-[#24180A] sm:text-[104px] lg:text-[118px]" style={inter}>
+            className="max-w-[1250px] bg-[#EEE6D9] px-1 text-[34px] font-normal leading-[1.05] tracking-[-0.03em] text-[#24180A] sm:text-[44px] lg:text-[56px]" style={inter}>
             {headingLines.map((line, i) => (
               <span key={i}>{line}{i < headingLines.length - 1 && <br />}</span>
             ))}
@@ -210,7 +210,7 @@ export default function HistoryPage() {
             <img src="/images/home/the_mico_foundation.png" alt="" aria-hidden="true"
               className="pointer-events-none absolute left-1/2 top-0 hidden w-[420px] -translate-x-1/2 opacity-[0.08] mix-blend-multiply sm:block" />
             <div className="sticky top-28">
-              <h2 className="text-[58px] font-semibold leading-[0.95] tracking-[-0.07em] sm:text-[82px]" style={inter}>{content.storyHeading}</h2>
+              <h2 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[36px] lg:text-[44px]" style={inter}>{content.storyHeading}</h2>
             </div>
           </div>
           <div className="space-y-10 border-l border-[#24180A]/20 pl-8">
@@ -224,8 +224,8 @@ export default function HistoryPage() {
 
       {/* ── CTA ── */}
       <section className="px-6 py-24 sm:px-10 lg:px-20">
-        <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 rounded-[36px] bg-[#FFD900] p-10 sm:p-14 lg:flex-row lg:items-center">
-          <h2 className="max-w-[850px] text-[54px] font-semibold leading-[0.95] tracking-[-0.07em] text-[#24180A] sm:text-[82px]" style={inter}>{content.ctaHeading}</h2>
+        <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 rounded-[36px] bg-[#F3AF19] p-10 sm:p-14 lg:flex-row lg:items-center">
+          <h2 className="max-w-[850px] text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#24180A] sm:text-[36px] lg:text-[44px]" style={inter}>{content.ctaHeading}</h2>
           <a href={content.ctaButtonLink} className="inline-flex items-center gap-3 rounded-[18px] bg-[#24180A] px-8 py-5 text-[17px] font-semibold text-white" style={inter}>
             {content.ctaButtonText}
             <ArrowRight className="h-5 w-5" />

@@ -9,10 +9,10 @@ const FALLBACK_IMG = ''
 
 // Card palette: black, green, gold, yellow (cycled by position).
 const CARD_COLORS = [
-  { bg: '#040617', fg: '#FFFFFF', accent: '#f3af19' },
-  { bg: '#1A8C4A', fg: '#FFFFFF', accent: '#FFD900' },
+  { bg: '#0B1B36', fg: '#FFFFFF', accent: '#f3af19' },
+  { bg: '#1A8C4A', fg: '#FFFFFF', accent: '#F3AF19' },
   { bg: '#f3af19', fg: '#141210', accent: '#141210' },
-  { bg: '#FFD900', fg: '#141210', accent: '#141210' },
+  { bg: '#F3AF19', fg: '#141210', accent: '#141210' },
 ]
 
 const DEFAULTS = {
@@ -107,15 +107,15 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .el-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
         .el-hero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
           linear-gradient(90deg, rgba(243,175,25,0.40) 0%, rgba(243,175,25,0.12) 30%, rgba(243,175,25,0) 55%),
-          linear-gradient(90deg, rgba(4,6,23,0.92) 0%, rgba(4,6,23,0.78) 40%, rgba(4,6,23,0.38) 68%, rgba(4,6,23,0.10) 100%); }
+          linear-gradient(90deg, rgba(11,27,54,0.92) 0%, rgba(4,6,23,0.78) 40%, rgba(4,6,23,0.38) 68%, rgba(4,6,23,0.10) 100%); }
         .el-hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto; padding: clamp(48px,6vw,88px) clamp(28px,5vw,80px); }
         .el-hero-text { max-width: 620px; }
         .el-eyebrow { font-family:'Manrope',sans-serif; font-size:13px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:${GOLD}; margin:0 0 8px; }
         .el-eyebrow-rule { width:56px; height:3px; background:${GOLD}; border-radius:3px; margin:0 0 26px; }
-        .el-title { font-family:'Cormorant Garamond', serif; font-size: clamp(42px,5.4vw,76px); font-weight:600; line-height:1.02; letter-spacing:-0.01em; color:#fff; margin:0 0 22px; }
+        .el-title { font-family:'Cormorant Garamond', serif; font-size: clamp(34px, 4.2vw, 56px); font-weight:600; line-height:1.02; letter-spacing:-0.01em; color:#fff; margin:0 0 22px; }
         .el-sub { font-family:'Manrope',sans-serif; font-size: clamp(16px,1.4vw,18px); line-height:1.65; color:rgba(255,255,255,0.74); margin:0 0 clamp(28px,4vw,40px); max-width:500px; }
         .el-cta { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; background:${GOLD}; color:#141210; font-family:'Manrope',sans-serif; font-size:16px; font-weight:700; padding:18px 40px; border-radius:6px; text-decoration:none; transition: background .2s, transform .2s; box-shadow:0 14px 34px rgba(243,175,25,0.28); }
-        .el-cta:hover { background:#FFD900; transform: translateY(-2px); }
+        .el-cta:hover { background:#FFC53D; transform: translateY(-2px); }
 
         @media (max-width: 760px) {
           .el-hero { min-height: clamp(520px, 88vw, 640px); align-items: flex-end; }
@@ -156,7 +156,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .elm-tax { border-top:1px solid rgba(4,6,23,0.09); padding-top:16px; margin:0 0 26px; }
         .elm-tax-title { font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; letter-spacing:0.01em; color:#040617; margin:0 0 5px; }
         .elm-tax-body { font-family:'Manrope',sans-serif; font-size:14px; line-height:1.6; color:#3A3D4A; margin:0; text-align: justify; }
-        .elm-cta { display:inline-flex; align-items:center; gap:10px; background:#040617; color:#FFD900; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; padding:14px 26px; border-radius:100px; text-decoration:none; transition: background .2s, transform .2s; }
+        .elm-cta { display:inline-flex; align-items:center; gap:10px; background:#0B1B36; color:#F3AF19; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; padding:14px 26px; border-radius:100px; text-decoration:none; transition: background .2s, transform .2s; }
         .elm-cta:hover { background:#12162b; transform: translateY(-2px); }
         .elm-close { position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; border:none; background:rgba(255,255,255,0.85); color:#141210; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:22px; line-height:1; }
         .elm-close:hover { background:#fff; }

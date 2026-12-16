@@ -90,7 +90,7 @@ export default function WorkWithUsHero() {
         <motion.h1
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-center text-[58px] font-semibold leading-[0.95] tracking-[-0.06em] text-white sm:text-[82px] lg:text-[96px]"
+          className="text-center text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[56px]"
           style={inter}
         >
           {heading}

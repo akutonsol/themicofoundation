@@ -97,8 +97,8 @@ function VisitorCounter() {
       display:      'flex',
       alignItems:   'center',
       gap:          '10px',
-      background:   'rgba(255,217,0,0.07)',
-      border:       '1px solid rgba(255,217,0,0.15)',
+      background:   'rgba(243,175,25,0.07)',
+      border:       '1px solid rgba(243,175,25,0.15)',
       borderRadius: '100px',
       padding:      '8px 18px',
     }}>
@@ -114,7 +114,7 @@ function VisitorCounter() {
           width:        '8px',
           height:       '8px',
           borderRadius: '50%',
-          background:   '#FFD900',
+          background:   '#F3AF19',
           opacity:      0.4,
           animation:    'pulse-ring 1.5s ease-out infinite',
         }} />
@@ -122,7 +122,7 @@ function VisitorCounter() {
           width:        '8px',
           height:       '8px',
           borderRadius: '50%',
-          background:   '#FFD900',
+          background:   '#F3AF19',
           flexShrink:   0,
           position:     'relative',
         }} />

@@ -33,7 +33,7 @@ function Badge({ type, small = false, starSrc }) {
   const isNewsroom  = type === 'newsroom'
   const src         = starSrc || imgStar
   return (
-    <div style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'5px 20px', backgroundColor: isNewsroom ? '#5EDA71' : '#FFD900', position:'relative' }}>
+    <div style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'5px 20px', backgroundColor: isNewsroom ? '#5EDA71' : '#F3AF19', position:'relative' }}>
       <img src={src} alt="" style={{ width:'25px', height:'25px', flexShrink:0 }} />
       <span style={{ ...inter, fontSize:'17px', fontWeight:600, color:'#040617', letterSpacing:'-0.1px', lineHeight:'24px', whiteSpace:'nowrap', textTransform:'capitalize' }}>
         {displayType}
@@ -167,7 +167,7 @@ export default function NewsEvents() {
               </div>
             </div>
             <a href={getItemHref(featured)}
-              style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', backgroundColor:'#FFD900', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'240px', justifyContent:'center' }}>
+              style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'240px', justifyContent:'center' }}>
               Read Full
               <ArrowIcon size={18} color="#040617" />
             </a>
@@ -238,7 +238,7 @@ export default function NewsEvents() {
               </div>
             </div>
             <a href={getItemHref(featured)}
-              style={{ ...inter, display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'8px', backgroundColor:'#FFD900', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'240px', alignSelf:'flex-start' }}>
+              style={{ ...inter, display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'240px', alignSelf:'flex-start' }}>
               Read Full
               <ArrowIcon size={18} color="#040617" />
             </a>

@@ -194,7 +194,7 @@ export default function Messages() {
 
             {/* Next button */}
             <button onClick={next} style={{ display: 'flex', alignItems: 'center', gap: '16px', background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, outline: 'none' }}>
-              <div style={{ width: '44px', height: '44px', backgroundColor: '#040617', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: '44px', height: '44px', backgroundColor: '#0B1B36', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <img src={imgArrowNext} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
               </div>
               <p style={{ ...inter, fontSize: '20px', color: '#040617', letterSpacing: '0.2px', lineHeight: '30px', margin: 0, whiteSpace: 'nowrap' }}>Next Message</p>
@@ -214,7 +214,7 @@ export default function Messages() {
               <p style={{ ...inter, fontSize: '24px', fontWeight: 400, color: '#040617', letterSpacing: '0.24px', lineHeight: '38px', margin: 0 }}>
                 {people[safeCurrent].quote}
               </p>
-             <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#FFD900', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '18px', textDecoration: 'none', width: '240px', justifyContent: 'center' }}>
+             <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '18px', textDecoration: 'none', width: '240px', justifyContent: 'center' }}>
                 {sectionData.buttonText}
                 <img src={imgArrowBtn} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
               </a>
@@ -258,7 +258,7 @@ export default function Messages() {
             </button>
             <div style={{ display: 'flex', gap: '8px' }}>
               {people.map((_, i) => (
-                <button key={i} onClick={() => goTo(i)} style={{ width: '52px', height: '12px', borderRadius: '90px', backgroundColor: i === safeCurrent ? '#FFD900' : '#d9d9d9', opacity: i === safeCurrent ? 1 : 0.4, border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.3s', outline: 'none' }} />
+                <button key={i} onClick={() => goTo(i)} style={{ width: '52px', height: '12px', borderRadius: '90px', backgroundColor: i === safeCurrent ? '#F3AF19' : '#d9d9d9', opacity: i === safeCurrent ? 1 : 0.4, border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.3s', outline: 'none' }} />
               ))}
             </div>
             <button onClick={next} style={{ width: '44px', height: '44px', backgroundColor: '#E5E6EB', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', cursor: 'pointer', flexShrink: 0, outline: 'none' }}>
@@ -277,7 +277,7 @@ export default function Messages() {
             style={{ display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'center', width: '100%', textAlign: 'center' }}
           >
             <p style={{ ...inter, fontSize: '20px', fontWeight: 400, color: '#040617', letterSpacing: '0.2px', lineHeight: '30px', margin: 0 }}>{people[safeCurrent].quote}</p>
-           <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', backgroundColor: '#FFD900', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '18px', textDecoration: 'none', width: '100%' }}>
+           <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '18px', textDecoration: 'none', width: '100%' }}>
               {sectionData.buttonText}
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '24px', height: '24px', flexShrink: 0 }}>
                 <img src={imgArrowBtn} alt="" style={{ width: '14px', height: '14px', objectFit: 'contain' }} />

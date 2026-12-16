@@ -114,9 +114,9 @@ export default function EndowmentTypes() {
   return (
     <section id="endowment-form" className="bg-[#FFFDF9] px-6 py-24 sm:px-10 lg:px-20">
       <style>{`
-        .et-heading { font-size: min(96px, calc((100vw - 56px) / 18.6)); }
-        @media (min-width: 640px) { .et-heading { font-size: min(96px, calc((100vw - 88px) / 18.6)); } }
-        @media (min-width: 1024px) { .et-heading { font-size: min(96px, calc((100vw - 168px) / 18.6)); } }
+        .et-heading { font-size: min(44px, calc((100vw - 56px) / 18.6)); }
+        @media (min-width: 640px) { .et-heading { font-size: min(44px, calc((100vw - 88px) / 18.6)); } }
+        @media (min-width: 1024px) { .et-heading { font-size: min(44px, calc((100vw - 168px) / 18.6)); } }
       `}</style>
       <div className="mx-auto w-full max-w-[1920px]">
         <motion.h1 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}

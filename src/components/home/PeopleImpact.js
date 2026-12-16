@@ -161,7 +161,7 @@ export default function PeopleImpact() {
         {/* Yellow oval */}
         <div style={{ position:'relative', width:'510px', height:'896px', flexShrink:0 }}>
           <img src={imgSparkle} alt="" style={{ position:'absolute', left:'192px', top:0, width:'523px', pointerEvents:'none', opacity:0.4, zIndex:0 }} />
-          <div style={{ position:'absolute', left:0, top:'69px', width:'510px', height:'827px', borderRadius:'999px', background:'linear-gradient(180deg, #F9AF03 0%, #FFD900 79.81%, #FFE138 93.75%)', overflow:'hidden', zIndex:1 }}>
+          <div style={{ position:'absolute', left:0, top:'69px', width:'510px', height:'827px', borderRadius:'999px', background:'linear-gradient(180deg, #F9AF03 0%, #F3AF19 79.81%, #FFE138 93.75%)', overflow:'hidden', zIndex:1 }}>
             <AnimatePresence mode="wait">
               <motion.img 
                 key={person.id} 
@@ -200,7 +200,7 @@ export default function PeopleImpact() {
         {/* Yellow oval */}
         <div style={{ position:'relative', width:'342px', height:'547px', flexShrink:0 }} {...swipe}>
           <img src={imgSparkle} alt="" style={{ position:'absolute', left:'80px', top:'-184px', width:'336px', height:'336px', pointerEvents:'none', opacity:0.3, zIndex:0 }} />
-          <div style={{ position:'absolute', inset:0, borderRadius:'999px', background:'linear-gradient(180deg, #F9AF03 0%, #FFD900 79.81%, #FFE138 93.75%)', overflow:'hidden', zIndex:1 }}>
+          <div style={{ position:'absolute', inset:0, borderRadius:'999px', background:'linear-gradient(180deg, #F9AF03 0%, #F3AF19 79.81%, #FFE138 93.75%)', overflow:'hidden', zIndex:1 }}>
             <AnimatePresence mode="wait">
               <motion.img 
                 key={`mob-photo-${person.id}`}

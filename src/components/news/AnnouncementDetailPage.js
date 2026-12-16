@@ -128,7 +128,7 @@ export default function AnnouncementDetailPage({ slug }) {
         >
           {/* Bell badge */}
           <div
-            className="inline-flex items-center gap-2 rounded-full bg-[#FFD900] px-5 py-2"
+            className="inline-flex items-center gap-2 rounded-full bg-[#F3AF19] px-5 py-2"
             style={inter}
           >
             <Bell className="h-4 w-4 text-black" />
@@ -178,7 +178,7 @@ export default function AnnouncementDetailPage({ slug }) {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-10 h-[6px] w-[120px] origin-left rounded-full bg-[#FFD900]"
+          className="mt-10 h-[6px] w-[120px] origin-left rounded-full bg-[#F3AF19]"
         />
 
         {/* Hero Image — optional */}
@@ -270,7 +270,7 @@ export default function AnnouncementDetailPage({ slug }) {
             </div>
 
             {/* CTA Card */}
-            <div className="rounded-[28px] bg-[#FFD900] p-7 shadow-[var(--shadow-2)]">
+            <div className="rounded-[28px] bg-[#F3AF19] p-7 shadow-[var(--shadow-2)]">
               <h3
                 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.05em] text-black"
                 style={inter}
@@ -300,7 +300,7 @@ export default function AnnouncementDetailPage({ slug }) {
               className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
             >
               <div className="flex items-start gap-5">
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFD900]">
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowLeft className="h-7 w-7 text-[#040617]" />
                 </div>
                 <div>
@@ -334,7 +334,7 @@ export default function AnnouncementDetailPage({ slug }) {
                     {nextAnnouncement.title}
                   </h3>
                 </div>
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFD900]">
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowRight className="h-7 w-7 text-[#040617]" />
                 </div>
               </div>

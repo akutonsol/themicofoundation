@@ -7,7 +7,7 @@ import useSiteEmail from "@/lib/useSiteEmail";
 import BlockSelectorCard from "@/components/campaign/BlockSelectorCard";
 
 const imgLocation = "/images/home-static/location-pin.svg";
-const imgSparkle  = "/images/home-static/sparkle-large.png";
+const imgSparkle  = "/images/home-static/sparkle-larg.png";
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
 
@@ -224,7 +224,7 @@ function StepIndicator({ currentStep, mobile }) {
       {STEPS.map((s,i) => (
         <div key={s.num}>
           <div style={{display:"flex",gap:"16px",alignItems:"flex-start",opacity:s.num===display?1:0.5}}>
-            <div style={{width:"60px",height:"60px",borderRadius:"12px",backgroundColor:s.num===display?"#FFD900":"transparent",border:s.num===display?"none":"1px solid #E5E6EB",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+            <div style={{width:"60px",height:"60px",borderRadius:"12px",backgroundColor:s.num===display?"#F3AF19":"transparent",border:s.num===display?"none":"1px solid #E5E6EB",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
               <span style={{...inter,fontSize:"32px",fontWeight:600,color:"#040617"}}>{s.num}</span>
             </div>
             <div>
@@ -245,7 +245,7 @@ function StepIndicator({ currentStep, mobile }) {
     <div style={{display:"flex",alignItems:"center",gap:"32px",maxWidth:"1320px",margin:"0 auto 36px"}}>
       {STEPS.map((s,i) => (
         <div key={s.num} style={{display:"flex",flex:1,alignItems:"center",gap:"16px",opacity:s.num===display?1:0.5}}>
-          <div style={{width:"60px",height:"60px",borderRadius:"12px",backgroundColor:s.num===display?"#FFD900":"transparent",border:s.num===display?"none":"1px solid #E5E6EB",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+          <div style={{width:"60px",height:"60px",borderRadius:"12px",backgroundColor:s.num===display?"#F3AF19":"transparent",border:s.num===display?"none":"1px solid #E5E6EB",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
             <span style={{...inter,fontSize:"32px",fontWeight:600,color:"#040617"}}>{s.num}</span>
           </div>
           <div style={{flex:1}}>
@@ -306,9 +306,9 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#040617" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
           <div style={{display:"flex",flex:1,gap:"8px"}}>
-            {projects.map((_,i) => <div key={i} style={{flex:1,height:"12px",borderRadius:"90px",backgroundColor:i===currentProject?"#FFD900":"#6F7181",opacity:i===currentProject?1:0.2}}/>)}
+            {projects.map((_,i) => <div key={i} style={{flex:1,height:"12px",borderRadius:"90px",backgroundColor:i===currentProject?"#F3AF19":"#6F7181",opacity:i===currentProject?1:0.2}}/>)}
           </div>
-          <button onClick={onNext} style={{width:"44px",height:"44px",backgroundColor:"#040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
+          <button onClick={onNext} style={{width:"44px",height:"44px",backgroundColor:"#0B1B36",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
         </div>
@@ -354,10 +354,10 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
             </button>
           </div>
           <div style={{display:"flex",gap:"8px"}}>
-            {projects.map((_,i) => <div key={i} style={{width:"52px",height:"12px",borderRadius:"90px",backgroundColor:i===currentProject?"#FFD900":"#d9d9d9",opacity:i===currentProject?1:0.4}}/>)}
+            {projects.map((_,i) => <div key={i} style={{width:"52px",height:"12px",borderRadius:"90px",backgroundColor:i===currentProject?"#F3AF19":"#d9d9d9",opacity:i===currentProject?1:0.4}}/>)}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"16px"}}>
-            <button onClick={onNext} style={{width:"44px",height:"44px",backgroundColor:"#040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
+            <button onClick={onNext} style={{width:"44px",height:"44px",backgroundColor:"#0B1B36",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </button>
             <span style={{...inter,fontSize:"20px",color:"#040617"}}>Next Project</span>
@@ -480,7 +480,7 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
         </label>
         <div style={{display:"flex",gap:"16px",flexDirection:mobile?"column":"row"}}>
           {onBack && <button onClick={onBack} style={{...inter,background:"none",border:"1px solid rgba(4,6,23,0.07)",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Go Back</button>}
-          <button onClick={onNext} style={{...inter,background:"#FFD900",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Continue to Donate Method</button>
+          <button onClick={onNext} style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Continue to Donate Method</button>
         </div>
       </div>
     </div>
@@ -520,7 +520,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
   };
 
   const fieldBg = hl => highlighted === hl ? "#FFFBE6" : "#FFFDF9";
-  const fieldBorder = hl => "1px solid " + (highlighted === hl ? "#FFD900" : "#E5E6EB");
+  const fieldBorder = hl => "1px solid " + (highlighted === hl ? "#F3AF19" : "#E5E6EB");
 
   if (paymentSuccess && paymentResult) return (
     <motion.div initial={{opacity:0,scale:0.95}} animate={{opacity:1,scale:1}}
@@ -534,7 +534,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
         <p style={{...inter,fontSize:"18px",color:"#6F7181",margin:0}}>Thank you for your generous donation of <strong style={{color:"#040617"}}>{donationLabel}</strong> to {projectTitle}.</p>
       </div>
       {block && (
-        <div style={{backgroundColor:"#FFFBE6",border:"1.5px solid #FFD900",borderRadius:"16px",padding:"18px 20px",width:"100%",maxWidth:"420px",textAlign:"left"}}>
+        <div style={{backgroundColor:"#FFFBE6",border:"1.5px solid #F3AF19",borderRadius:"16px",padding:"18px 20px",width:"100%",maxWidth:"420px",textAlign:"left"}}>
           <p style={{...inter,fontSize:"16px",fontWeight:700,color:"#040617",margin:"0 0 6px"}}>
             {block.count} block{block.count === 1 ? "" : "s"} for the Wall of Honour
           </p>
@@ -566,7 +566,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
       </div>
       {share && <ShareGift url={share.url} text={share.text} />}
       <p style={{...inter,fontSize:"14px",color:"#6F7181",margin:0}}>A confirmation has been sent to your email address.</p>
-      <a href="/" style={{...inter,display:"inline-flex",alignItems:"center",padding:"14px 32px",borderRadius:"14px",background:"#FFD900",color:"#040617",fontSize:"16px",fontWeight:600,textDecoration:"none"}}>Return to Home</a>
+      <a href="/" style={{...inter,display:"inline-flex",alignItems:"center",padding:"14px 32px",borderRadius:"14px",background:"#F3AF19",color:"#040617",fontSize:"16px",fontWeight:600,textDecoration:"none"}}>Return to Home</a>
       {receiptUrl && (
         <button onClick={() => downloadReceiptPDF(receiptUrl)}
           style={{...inter,display:"inline-flex",alignItems:"center",gap:"8px",padding:"14px 32px",borderRadius:"14px",background:"#F5F3EE",color:"#040617",fontSize:"16px",fontWeight:600,border:"2px solid #E5E6EB",cursor:"pointer"}}>
@@ -583,7 +583,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
   if (isProcessing) return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}}
       style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",padding:"60px 32px",textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
-      <div style={{width:"60px",height:"60px",border:"4px solid #FFD900",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 1s linear infinite"}}/>
+      <div style={{width:"60px",height:"60px",border:"4px solid #F3AF19",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 1s linear infinite"}}/>
       <p style={{...inter,fontSize:"20px",color:"#040617",fontWeight:600}}>Processing your donation...</p>
       <p style={{...inter,fontSize:"16px",color:"#6F7181"}}>Please do not close this window.</p>
     </motion.div>
@@ -596,7 +596,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
         {(block ? [["card","Card"]] : [["card","Card"],["paypal","PayPal",true],["inperson","In Person"]]).map(([m,label,off]) => (
           <button key={m} type="button" disabled={off} aria-disabled={off || undefined} title={off ? "PayPal coming soon" : undefined}
             onClick={off ? undefined : () => setTab(m)}
-            style={{...inter,flex:1,padding:"16px 10px",background:"none",border:"none",borderBottom:tab===m?"2px solid #FFD900":"2px solid transparent",fontSize:mobile?"18px":"22px",color:"#040617",cursor:off?"not-allowed":"pointer",opacity:off?0.35:(tab===m?1:0.6),fontWeight:tab===m?600:400,transition:"all 0.2s",display:"flex",flexDirection:"column",alignItems:"center",gap:"2px"}}>
+            style={{...inter,flex:1,padding:"16px 10px",background:"none",border:"none",borderBottom:tab===m?"2px solid #F3AF19":"2px solid transparent",fontSize:mobile?"18px":"22px",color:"#040617",cursor:off?"not-allowed":"pointer",opacity:off?0.35:(tab===m?1:0.6),fontWeight:tab===m?600:400,transition:"all 0.2s",display:"flex",flexDirection:"column",alignItems:"center",gap:"2px"}}>
             {label}
             {off && <span style={{fontSize:"11px",fontWeight:500,letterSpacing:"0.04em",textTransform:"uppercase"}}>Coming soon</span>}
           </button>
@@ -627,7 +627,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
             <span style={{position:"absolute",left:"18px",top:"50%",transform:"translateY(-50%)",...inter,fontSize:"24px",lineHeight:"38px",fontWeight:700,color:amount?"#040617":"#9CA3AF",pointerEvents:"none",zIndex:1}}>$</span>
             <input type="text" inputMode="decimal" placeholder="0.00" value={amount}
               onChange={e => setAmount(e.target.value.replace(/[^0-9.]/g,""))}
-              style={{...inter,width:"100%",border:"1px solid " + (amountError?"#EF4444":amount?"#FFD900":"#E5E6EB"),borderRadius:"12px",padding:"12px 20px 12px 44px",fontSize:"24px",lineHeight:"38px",fontWeight:700,color:"#040617",backgroundColor:"#FFFDF9",outline:"none",boxSizing:"border-box"}}/>
+              style={{...inter,width:"100%",border:"1px solid " + (amountError?"#EF4444":amount?"#F3AF19":"#E5E6EB"),borderRadius:"12px",padding:"12px 20px 12px 44px",fontSize:"24px",lineHeight:"38px",fontWeight:700,color:"#040617",backgroundColor:"#FFFDF9",outline:"none",boxSizing:"border-box"}}/>
           </div>
           {amountError && <p style={{...inter,fontSize:"14px",color:"#EF4444",margin:"6px 0 0"}}>{amountError}</p>}
           <p style={{...inter,fontSize:"15px",color:"#6F7181",margin:"8px 0 0"}}>*All donations over $2 are tax deductible</p>
@@ -744,7 +744,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
                 </div>
               ))}
             </div>
-            <a href="/contact" style={{...inter,background:"#FFD900",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",textDecoration:"none",textAlign:"center"}}>
+            <a href="/contact" style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",textDecoration:"none",textAlign:"center"}}>
               Contact Our Team
             </a>
           </div>
@@ -793,10 +793,10 @@ function AuthStep({ redirectData, onCancel, processing }) {
     <div style={{position:"fixed",inset:0,zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",backgroundColor:"rgba(4,6,23,0.75)",backdropFilter:"blur(4px)"}}>
       <div style={{width:"min(520px, 95vw)",backgroundColor:"white",borderRadius:"20px",overflow:"hidden",boxShadow:"0 24px 80px rgba(0,0,0,0.35)"}}>
         {/* Header */}
-        <div style={{background:"#040617",padding:"16px 20px",display:"flex",alignItems:"center",gap:"12px"}}>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"36px",height:"36px",borderRadius:"50%",background:"rgba(255,217,0,0.15)",flexShrink:0}}>
+        <div style={{background:"#0B1B36",padding:"16px 20px",display:"flex",alignItems:"center",gap:"12px"}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"36px",height:"36px",borderRadius:"50%",background:"rgba(243,175,25,0.15)",flexShrink:0}}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#FFD900" strokeWidth="2" strokeLinejoin="round"/>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#F3AF19" strokeWidth="2" strokeLinejoin="round"/>
             </svg>
           </div>
           <div>
@@ -804,9 +804,9 @@ function AuthStep({ redirectData, onCancel, processing }) {
             <p style={{...inter,fontSize:"12px",color:"#9CA3AF",margin:0}}>Secure 3DS Authentication</p>
           </div>
           <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:"10px"}}>
-            <div style={{display:"flex",alignItems:"center",gap:"6px",background:"rgba(255,217,0,0.1)",borderRadius:"20px",padding:"4px 10px"}}>
-              <div style={{width:"7px",height:"7px",borderRadius:"50%",backgroundColor:"#FFD900",animation:"pulse 1.4s infinite"}}/>
-              <span style={{...inter,fontSize:"11px",color:"#FFD900"}}>
+            <div style={{display:"flex",alignItems:"center",gap:"6px",background:"rgba(243,175,25,0.1)",borderRadius:"20px",padding:"4px 10px"}}>
+              <div style={{width:"7px",height:"7px",borderRadius:"50%",backgroundColor:"#F3AF19",animation:"pulse 1.4s infinite"}}/>
+              <span style={{...inter,fontSize:"11px",color:"#F3AF19"}}>
                 {processing ? "Processing..." : "Awaiting authentication..."}
               </span>
             </div>
@@ -824,7 +824,7 @@ function AuthStep({ redirectData, onCancel, processing }) {
             <p style={{...inter,fontSize:"17px",color:"#040617",fontWeight:600,margin:"0 0 8px"}}>Authentication timed out</p>
             <p style={{...inter,fontSize:"14px",color:"#6F7181",margin:"0 0 24px"}}>The session expired before authentication completed. Please try again.</p>
             {onCancel && (
-              <button onClick={onCancel} style={{...inter,padding:"12px 28px",borderRadius:"12px",background:"#FFD900",color:"#040617",fontSize:"15px",fontWeight:600,border:"none",cursor:"pointer"}}>
+              <button onClick={onCancel} style={{...inter,padding:"12px 28px",borderRadius:"12px",background:"#F3AF19",color:"#040617",fontSize:"15px",fontWeight:600,border:"none",cursor:"pointer"}}>
                 Try Again
               </button>
             )}
@@ -832,7 +832,7 @@ function AuthStep({ redirectData, onCancel, processing }) {
         ) : processing ? (
           /* Challenge completed — payment is being finalized server-side */
           <div style={{padding:"60px 32px",textAlign:"center"}}>
-            <div style={{width:"48px",height:"48px",border:"3px solid #FFD900",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 1s linear infinite",margin:"0 auto 18px"}}/>
+            <div style={{width:"48px",height:"48px",border:"3px solid #F3AF19",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 1s linear infinite",margin:"0 auto 18px"}}/>
             <p style={{...inter,fontSize:"17px",color:"#040617",fontWeight:600,margin:"0 0 6px"}}>Finalizing your payment...</p>
             <p style={{...inter,fontSize:"13px",color:"#6F7181",margin:0}}>Authentication succeeded. Please do not close this window.</p>
           </div>
@@ -1146,26 +1146,26 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
         .don-mobile  { display: none; }
         .don-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1590px; margin: 0 auto; }
         .amt-btn     { cursor:pointer; border:1px solid #E5E6EB; background:#FFFDF9; border-radius:20px; padding:10px 32px; font-family:'Manrope',sans-serif; font-size:24px; line-height:38px; letter-spacing:0.24px; color:#040617; text-align:center; transition:all 0.2s; width:100%; }
-        .amt-btn:hover { border-color:#FFD900; }
-        .amt-btn.active { background:#FFD900; border-color:#FFD900; }
+        .amt-btn:hover { border-color:#F3AF19; }
+        .amt-btn.active { background:#F3AF19; border-color:#F3AF19; }
         .tab-btn     { flex:1; padding:16px 10px; background:none; border:none; font-family:'Manrope',sans-serif; font-size:24px; line-height:38px; letter-spacing:0.24px; color:#040617; cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent; opacity:0.8; }
-        .tab-btn.active { border-bottom:2px solid #FFD900; opacity:1; }
+        .tab-btn.active { border-bottom:2px solid #F3AF19; opacity:1; }
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.8)} }
         @keyframes spin  { to { transform: rotate(360deg); } }
         @media (max-width: 768px)  { .don-desktop { display: none !important; } .don-mobile { display: flex !important; } }
         @media (max-width: 1024px) { .don-grid { grid-template-columns: 1fr !important; } }
-        .field-wrapper:focus-within { background-color: #FFFBE6 !important; border-color: #FFD900 !important; }
-        .field-wrapper-select:focus-within select { background-color: #FFFBE6 !important; border-color: #FFD900 !important; }
+        .field-wrapper:focus-within { background-color: #FFFBE6 !important; border-color: #F3AF19 !important; }
+        .field-wrapper-select:focus-within select { background-color: #FFFBE6 !important; border-color: #F3AF19 !important; }
       `}</style>
 
       <div className="don-desktop">
         {!hideIntro && (
         <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:0.6}}
           style={{textAlign:"center",margin:"0 0 42px"}}>
-          <p style={{...inter,fontSize:"15px",fontWeight:600,color:"#FFD900",backgroundColor:"#040617",display:"inline-block",padding:"4px 18px",borderRadius:"100px",margin:"0 0 18px",letterSpacing:"0.05em"}}>
+          <p style={{...inter,fontSize:"15px",fontWeight:600,color:"#F3AF19",backgroundColor:"#0B1B36",display:"inline-block",padding:"4px 18px",borderRadius:"100px",margin:"0 0 18px",letterSpacing:"0.05em"}}>
             Make an Impact
           </p>
-          <h2 style={{...inter,fontSize:"75px",fontWeight:800,color:"#040617",letterSpacing:"-1.5px",lineHeight:"90%",margin:"0 0 20px"}}>
+          <h2 style={{...inter,fontSize:"clamp(30px, 3vw, 44px)",fontWeight:800,color:"#040617",letterSpacing:"-0.03em",lineHeight:1.1,margin:"0 0 20px"}}>
             Your Gift Changes Lives
           </h2>
           <p style={{...inter,fontSize:"20px",color:"#6F7181",lineHeight:"1.7",maxWidth:"640px",margin:"0 auto"}}>
@@ -1189,10 +1189,10 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
       <div className="don-mobile" style={{flexDirection:"column",gap:"24px",padding:"48px 24px",position:"relative",zIndex:1}}>
         {!hideIntro && (
         <div style={{textAlign:"center",width:"100%"}}>
-          <p style={{...inter,fontSize:"13px",fontWeight:600,color:"#FFD900",backgroundColor:"#040617",display:"inline-block",padding:"4px 16px",borderRadius:"100px",margin:"0 0 14px",letterSpacing:"0.05em"}}>
+          <p style={{...inter,fontSize:"13px",fontWeight:600,color:"#F3AF19",backgroundColor:"#0B1B36",display:"inline-block",padding:"4px 16px",borderRadius:"100px",margin:"0 0 14px",letterSpacing:"0.05em"}}>
             Make an Impact
           </p>
-          <h2 style={{...inter,fontSize:"56px",fontWeight:800,color:"#040617",letterSpacing:"-1px",lineHeight:"90%",margin:"0 0 14px"}}>Your Gift Changes Lives</h2>
+          <h2 style={{...inter,fontSize:"clamp(30px, 3vw, 44px)",fontWeight:800,color:"#040617",letterSpacing:"-0.03em",lineHeight:1.1,margin:"0 0 14px"}}>Your Gift Changes Lives</h2>
           <p style={{...inter,fontSize:"17px",color:"#6F7181",lineHeight:"1.65",margin:0}}>
             Support scholarships, heritage restoration, and community programs across Jamaica and the Caribbean.
           </p>

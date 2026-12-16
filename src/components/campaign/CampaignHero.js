@@ -33,7 +33,7 @@ function Countdown({ targetIso, label }) {
       <div style={{ display: "flex", gap: "10px" }}>
         {units.map(([k, l]) => (
           <div key={k} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "10px 0", width: "72px", textAlign: "center" }}>
-            <div style={{ ...inter, fontSize: "28px", fontWeight: 700, color: "#FFD900", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
+            <div style={{ ...inter, fontSize: "28px", fontWeight: 700, color: "#F3AF19", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
               {c ? String(c[k]).padStart(2, "0") : "--"}
             </div>
             <div style={{ ...inter, fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>{l}</div>
@@ -61,16 +61,16 @@ export default function CampaignHero({ data, heroImageUrl }) {
   const wallHref = `/campaign/${project.slug}/wall`;
 
   return (
-    <section style={{ position: "relative", background: "#040617", color: "white", overflow: "hidden" }}>
+    <section style={{ position: "relative", background: "#0B1B36", color: "white", overflow: "hidden" }}>
       {heroImageUrl && (
         <>
           <img src={heroImageUrl} alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
-          <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(4,6,23,0.96) 0%, rgba(4,6,23,0.82) 55%, rgba(4,6,23,0.55) 100%)" }} />
+          <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(11,27,54,0.96) 0%, rgba(4,6,23,0.82) 55%, rgba(4,6,23,0.55) 100%)" }} />
         </>
       )}
       <div className="camp-hero" style={{ position: "relative", maxWidth: "1590px", margin: "0 auto", padding: "96px clamp(24px, 8vw, 165px) 96px", display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: "56px", alignItems: "end" }}>
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <p style={{ ...inter, display: "inline-block", fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "6px 16px", margin: "0 0 22px" }}>
+          <p style={{ ...inter, display: "inline-block", fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#F3AF19", borderRadius: "100px", padding: "6px 16px", margin: "0 0 22px" }}>
             {status === "upcoming" ? "Coming Soon" : status === "active" ? "Campaign Live" : status === "soldOut" ? "Every Block Claimed" : "Campaign Closed"}
           </p>
           <AnimatePresence>
@@ -81,13 +81,13 @@ export default function CampaignHero({ data, heroImageUrl }) {
               </motion.div>
             )}
           </AnimatePresence>
-          <h1 className="camp-title" style={{ ...inter, fontSize: "clamp(44px, 5.4vw, 80px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 0.95, margin: "0 0 22px" }}>
+          <h1 className="camp-title" style={{ ...inter, fontSize: "clamp(34px, 4.2vw, 56px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, margin: "0 0 22px" }}>
             {content.headline}
           </h1>
           {content.intro && <p style={{ ...inter, fontSize: "20px", lineHeight: 1.6, color: "rgba(255,255,255,0.78)", maxWidth: "620px", margin: "0 0 32px" }}>{content.intro}</p>}
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
             {status === "active" && (
-              <a href="#donate-blocks" style={{ ...inter, display: "inline-flex", alignItems: "center", gap: "10px", padding: "16px 28px", borderRadius: "100px", background: "#FFD900", color: "#040617", fontSize: "16px", fontWeight: 700, textDecoration: "none" }}>
+              <a href="#donate-blocks" style={{ ...inter, display: "inline-flex", alignItems: "center", gap: "10px", padding: "16px 28px", borderRadius: "100px", background: "#F3AF19", color: "#040617", fontSize: "16px", fontWeight: 700, textDecoration: "none" }}>
                 Donate ${settings.price.toLocaleString()} per Block →
               </a>
             )}
@@ -114,11 +114,11 @@ export default function CampaignHero({ data, heroImageUrl }) {
                 <span style={{ ...inter, fontSize: "30px", fontWeight: 700, color: "white" }}>
                   <AnimatedNumber value={totals.claimed} /> <span style={{ fontSize: "18px", fontWeight: 500, color: "rgba(255,255,255,0.6)" }}>of {settings.totalBlocks.toLocaleString()} blocks claimed</span>
                 </span>
-                <span style={{ ...inter, fontSize: "18px", fontWeight: 600, color: "#FFD900" }}>{pct}%</span>
+                <span style={{ ...inter, fontSize: "18px", fontWeight: 600, color: "#F3AF19" }}>{pct}%</span>
               </div>
               <div style={{ height: "12px", background: "rgba(255,255,255,0.1)", borderRadius: "100px", overflow: "hidden" }}>
                 <motion.div className="bar-shine" initial={{ width: 0 }} animate={{ width: pct + "%" }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ height: "100%", background: "linear-gradient(90deg,#FFD900,#FFF0A8)", borderRadius: "100px" }} />
+                  style={{ height: "100%", background: "linear-gradient(90deg,#F3AF19,#FFF0A8)", borderRadius: "100px" }} />
               </div>
               {status === "active" && <p style={{ ...inter, fontSize: "14px", color: "rgba(255,255,255,0.6)", margin: "10px 0 0" }}>{remaining.toLocaleString()} blocks still waiting for a name</p>}
             </div>

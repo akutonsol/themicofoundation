@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
-const COLORS = ["#FFD900", "#5EDA71", "#040617", "#B5532F", "#FFF0A8", "#8FD3FF"];
+const COLORS = ["#F3AF19", "#5EDA71", "#040617", "#B5532F", "#FFF0A8", "#8FD3FF"];
 
 // One-shot confetti burst over the viewport. Skipped for reduced-motion users.
 export function Confetti({ pieces = 90 }) {
@@ -59,7 +59,7 @@ export function ShareGift({ url, text }) {
       <p style={{ ...inter, fontSize: "14px", color: "#6F7181", margin: "0 0 14px" }}>Invite friends and family to join you. Your amount is never shared.</p>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center" }}>
         {canNative && (
-          <button type="button" onClick={() => navigator.share({ title: "The Mico Foundation", text, url }).catch(() => {})} style={{ ...btn, background: "#FFD900", color: "#040617" }}>Share…</button>
+          <button type="button" onClick={() => navigator.share({ title: "The Mico Foundation", text, url }).catch(() => {})} style={{ ...btn, background: "#F3AF19", color: "#040617" }}>Share…</button>
         )}
         {links.map(l => (
           <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: l.bg, color: l.color }}>{l.label}</a>

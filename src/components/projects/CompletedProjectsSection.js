@@ -59,7 +59,7 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <div>
-            <p style={{ ...inter, fontSize: '12px', letterSpacing: '0.14em', textTransform: 'uppercase', color: project.accent || '#FFD900', margin: '0 0 4px' }}>{project.status}</p>
+            <p style={{ ...inter, fontSize: '12px', letterSpacing: '0.14em', textTransform: 'uppercase', color: project.accent || '#F3AF19', margin: '0 0 4px' }}>{project.status}</p>
             <p style={{ ...inter, fontSize: '18px', fontWeight: 600, color: 'white', margin: '0 0 2px' }}>{project.title}</p>
             <p style={{ ...inter, fontSize: '13px', color: 'rgba(255,255,255,0.4)', margin: 0 }}>Image {activeImageIndex + 1} of {project.images.length}</p>
           </div>

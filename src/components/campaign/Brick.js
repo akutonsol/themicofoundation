@@ -104,7 +104,7 @@ export default function Brick({ variant = "engraved", name, caption, seed = 0, f
       {isNew && (
         <span style={{
           position: "absolute", top: "6px", right: "6px", fontFamily: "'Manrope',sans-serif", fontSize: "10px", fontWeight: 800,
-          letterSpacing: "0.08em", color: "#040617", background: "#FFD900", borderRadius: "100px", padding: "2px 7px",
+          letterSpacing: "0.08em", color: "#040617", background: "#F3AF19", borderRadius: "100px", padding: "2px 7px",
         }}>NEW</span>
       )}
     </div>
@@ -116,9 +116,9 @@ export function BrickStyles() {
   return (
     <style>{`
       .brick-pending::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,230,200,0.28) 50%, transparent 70%); background-size: 250% 100%; animation: brickShimmer 2.8s ease-in-out infinite; }
-      .brick-new { box-shadow: 0 0 0 2px #FFD900, 0 0 18px 4px rgba(255,217,0,0.55) !important; animation: brickGlow 2.4s ease-in-out infinite; }
+      .brick-new { box-shadow: 0 0 0 2px #F3AF19, 0 0 18px 4px rgba(243,175,25,0.55) !important; animation: brickGlow 2.4s ease-in-out infinite; }
       @keyframes brickShimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-      @keyframes brickGlow { 0%,100% { box-shadow: 0 0 0 2px #FFD900, 0 0 10px 2px rgba(255,217,0,0.35); } 50% { box-shadow: 0 0 0 2px #FFD900, 0 0 22px 6px rgba(255,217,0,0.6); } }
+      @keyframes brickGlow { 0%,100% { box-shadow: 0 0 0 2px #F3AF19, 0 0 10px 2px rgba(243,175,25,0.35); } 50% { box-shadow: 0 0 0 2px #F3AF19, 0 0 22px 6px rgba(243,175,25,0.6); } }
       @media (prefers-reduced-motion: reduce) { .brick-pending::after, .brick-new { animation: none !important; } }
     `}</style>
   );

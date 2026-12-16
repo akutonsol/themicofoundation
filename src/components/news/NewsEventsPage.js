@@ -56,7 +56,7 @@ function ToggleTabs({ activeTab, setActiveTab }) {
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`min-w-[180px] rounded-[18px] px-8 py-4 text-[20px] font-semibold tracking-[-0.03em] transition ${
-              activeTab === tab ? "bg-[#FFD900] text-[#040617]" : "text-[#7A7D8B]"
+              activeTab === tab ? "bg-[#F3AF19] text-[#040617]" : "text-[#7A7D8B]"
             }`}
             style={inter}
           >
@@ -112,7 +112,7 @@ function NewsCard({ item }) {
           <div className="mt-8 flex items-center justify-end">
             <Link
               href={getItemHref(item)}
-              className="inline-flex items-center gap-2 rounded-[14px] bg-[#FFD900] px-7 py-3 text-[16px] font-semibold text-[#040617]"
+              className="inline-flex items-center gap-2 rounded-[14px] bg-[#F3AF19] px-7 py-3 text-[16px] font-semibold text-[#040617]"
               style={inter}
             >
               Read Full →
@@ -180,10 +180,10 @@ function EventLayout({ item, badge, badgeColor, badgeTextColor, children }) {
 
 function UpcomingEventCard({ item }) {
   return (
-    <EventLayout item={item} badge="Upcoming" badgeColor="#FFD900" badgeTextColor="#040617">
+    <EventLayout item={item} badge="Upcoming" badgeColor="#F3AF19" badgeTextColor="#040617">
       <Link
         href={getItemHref(item)}
-        className="inline-flex w-fit items-center gap-2 rounded-[14px] bg-[#FFD900] px-7 py-3 text-[16px] font-semibold text-[#040617]"
+        className="inline-flex w-fit items-center gap-2 rounded-[14px] bg-[#F3AF19] px-7 py-3 text-[16px] font-semibold text-[#040617]"
         style={inter}
       >
         Learn More →
@@ -197,7 +197,7 @@ function EndedEventCard({ item }) {
     <EventLayout item={item} badge="Ended" badgeColor="#8D93A6" badgeTextColor="#FFFFFF">
       <Link
         href={`/pasteventdetails?slug=${item.slug}`}
-        className="inline-flex w-fit items-center gap-2 rounded-[14px] border border-[#040617] bg-transparent px-7 py-3 text-[16px] font-semibold text-[#040617] transition hover:bg-[#040617] hover:text-white"
+        className="inline-flex w-fit items-center gap-2 rounded-[14px] border border-[#040617] bg-transparent px-7 py-3 text-[16px] font-semibold text-[#040617] transition hover:bg-[#0B1B36] hover:text-white"
         style={inter}
       >
         View Event →
@@ -272,7 +272,7 @@ export default function NewsEventsPage() {
               transition={{ duration: 0.3 }}
             >
               <h2
-                className="mb-8 text-[44px] font-semibold leading-[1] tracking-[-0.05em] text-[#040617] sm:text-[56px] lg:text-[72px]"
+                className="mb-8 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[36px] lg:text-[44px]"
                 style={inter}
               >
                 Upcoming Events
@@ -286,7 +286,7 @@ export default function NewsEventsPage() {
               )}
 
               <h2
-                className="mb-8 mt-20 text-[44px] font-semibold leading-[1] tracking-[-0.05em] text-[#040617] sm:text-[56px] lg:text-[72px]"
+                className="mb-8 mt-20 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[36px] lg:text-[44px]"
                 style={inter}
               >
                 Ended Events

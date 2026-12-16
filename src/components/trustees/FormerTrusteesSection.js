@@ -32,7 +32,7 @@ function TrusteeCard({ trustee, index }) {
     >
       <div className="ft-bar" />
       <div className="ft-img-wrap">
-        {trustee.image ? <img src={trustee.image} alt={decode(trustee.name)} className="ft-img" /> : <div className="ft-img" aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(160deg,#1a2236,#0b1020)", color: "#FFD900", fontSize: "2.4rem", letterSpacing: "0.04em", width: "100%", height: "100%", minHeight: "120px" }}>{(decode(trustee.name) || "").split(" ").filter(w => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join("")}</div>}
+        {trustee.image ? <img src={trustee.image} alt={decode(trustee.name)} className="ft-img" /> : <div className="ft-img" aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(160deg,#1a2236,#0b1020)", color: "#F3AF19", fontSize: "2.4rem", letterSpacing: "0.04em", width: "100%", height: "100%", minHeight: "120px" }}>{(decode(trustee.name) || "").split(" ").filter(w => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join("")}</div>}
       </div>
       <div className="ft-body">
         <h3 className="ft-name" style={inter}>{decode(trustee.name)}</h3>
@@ -109,7 +109,7 @@ export default function FormerTrusteesSection() {
         .ft-eyebrow { display:flex; align-items:center; justify-content:center; gap:12px; margin: 0 0 14px; }
         .ft-eyebrow span { font-family:'Manrope',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#B8860B; }
         .ft-eyebrow .bar { width:32px; height:2px; background:#f3af19; }
-        .ft-title { text-align:center; font-family:'Manrope',sans-serif; font-size: clamp(42px,6vw,72px); font-weight:800; letter-spacing:-0.04em; color:#040617; line-height:1; margin:0 0 clamp(24px,3.5vw,36px); }
+        .ft-title { text-align:center; font-family:'Manrope',sans-serif; font-size: clamp(30px, 3vw, 44px); font-weight:800; letter-spacing:-0.04em; color:#040617; line-height:1; margin:0 0 clamp(24px,3.5vw,36px); }
         .ft-reading-block { margin-top: clamp(28px,3.5vw,44px); padding-top: 0; }
         .ft-reading { max-width: 860px; margin: 0 auto; }
         .ft-reading p { font-family:'Manrope',sans-serif; font-size: clamp(16px,1.35vw,19px); line-height:1.85; color:#4A4C5A; margin:0 0 20px; text-align: justify; }
