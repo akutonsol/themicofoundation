@@ -8,7 +8,7 @@ const cspReportOnly = [
   `script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com${preview ? ' https://vercel.live' : ''}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://images.unsplash.com https://images.pexels.com https://themico.edu.jm https://i.ytimg.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://themico.edu.jm https://i.ytimg.com",
   "media-src 'self' blob: https://cdn.sanity.io",
   `connect-src 'self' https://*.sanity.io${preview ? ' https://vercel.live wss://ws-us3.pusher.com' : ''}`,
   // https: because the cardholder's bank shows its own verification page in a frame.
@@ -67,14 +67,6 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'cdn.sanity.io',
         pathname: '/images/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.pexels.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
       },
       {
         protocol: 'https',
