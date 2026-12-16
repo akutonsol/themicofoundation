@@ -1,173 +1,77 @@
-# Mico Foundation Website
+# The Mico Foundation website
 
-Official website for The Mico Foundation - preserving educational heritage and empowering futures.
+Public website, donation system and content studio for The Mico Foundation (Kingston, Jamaica).
 
-## 🚀 Tech Stack
+- Production: https://themicofoundationja.org
+- Staging: https://mico.themicofoundationja.org (test data, hidden from search engines)
+- Content studio: `/studio` on either address
 
-- **Framework:** Next.js 16.2.4
-- **CMS:** Sanity.io
-- **Styling:** Tailwind CSS 4
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
+## Stack
 
-## 📋 Prerequisites
+| Area | Tool |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, plain JavaScript |
+| Content | Sanity (project `348z9r03`, datasets `production` and `staging`), Studio embedded at `/studio` |
+| Payments | PowerTranz card gateway with 3-D Secure |
+| Email | Nodemailer over Gmail SMTP |
+| Hosting | Vercel (project `themicofoundation`) |
+| Styling | Tailwind CSS 4, inline styles, CSS variables in `src/app/globals.css` |
+| Animation / icons | framer-motion, lucide-react |
+| Bot protection | Vercel BotID (`botid` package) |
 
-- Node.js 18+ 
-- npm or yarn
-- Sanity account
+## Quick start
 
-## 🔧 Installation
+Requires Node.js 22 or newer.
 
-### 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/mico-foundation.git
-cd mico-foundation
-```
-
-### 2. Install dependencies
-```bash
+git clone https://github.com/akutonsol/themicofoundation.git
+cd themicofoundation
 npm install
+cp .env.example .env.local    # then fill in the values (see docs/02-setup-and-environments.md)
+npm run dev                   # http://localhost:3000
 ```
 
-### 3. Set up environment variables
+Work against the staging dataset when developing locally so you never touch live content:
 
-Create a `.env.local` file in the root directory:
-
-```env
-NEXT_PUBLIC_SANITY_PROJECT_ID=348z9r03
-NEXT_PUBLIC_SANITY_DATASET=production
-SANITY_API_TOKEN=your_sanity_token_here
-```
-
-**To get your Sanity API Token:**
-1. Go to https://www.sanity.io/manage
-2. Select your project
-3. Go to API → Tokens
-4. Create a new token with "Editor" permissions
-5. Copy the token to `.env.local`
-
-### 4. Run the development server
 ```bash
-npm run dev
+NEXT_PUBLIC_SANITY_DATASET=staging npm run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser.
+## Branches and deploys
 
-## 🎨 Sanity Studio
+| Branch | Deploys to | Sanity dataset |
+|---|---|---|
+| `staging` | Vercel preview, served at mico.themicofoundationja.org | `staging` |
+| `main` | Vercel production, served at themicofoundationja.org | `production` |
 
-Access Sanity Studio at [http://localhost:3001/studio](http://localhost:3001/studio)
+All work goes to `staging` first. When it has been checked on the staging site, merge `staging` into `main`.
 
-### CMS-Managed Sections:
-- ✅ Hero Section
-- ✅ Trusted By (Sponsor Logos)
-- ✅ Legacy Impact Section
-- 🚧 Projects (coming soon)
-- 🚧 Community (coming soon)
-- 🚧 Testimonials (coming soon)
+## Documentation
 
-## 📁 Project Structure
+Read these in order if you are new to the project.
 
-```
-mico-foundation/
-├── public/
-│   └── images/
-│       ├── home/          # CMS-managed images
-│       └── home-static/   # Static design elements
-├── src/
-│   ├── app/              # Next.js app directory
-│   ├── components/       # React components
-│   │   ├── home/        # Homepage sections
-│   │   └── ui/          # Reusable UI components
-│   └── sanity/
-│       ├── lib/         # Sanity client & queries
-│       └── schemaTypes/ # CMS schemas
-├── scripts/             # Import scripts
-└── sanity.config.js    # Sanity configuration
-```
+1. [Architecture](docs/01-architecture.md): how the site is put together and where things live
+2. [Setup and environments](docs/02-setup-and-environments.md): environment variables, staging vs production, deploying
+3. [Content management](docs/03-content-management.md): the Studio, content types and which page uses what
+4. [Donations and payments](docs/04-donations-and-payments.md): the card flow, receipts, emails
+5. [Brick campaigns and Mucfa gifts](docs/05-brick-campaigns.md): the Buxton-style campaigns and the Wall of Honour
+6. [Forms](docs/06-forms.md): contact, newsletter, pledge, endowment, sponsorship, community
+7. [Security](docs/07-security.md): private records, bot checks, rate limits, headers
+8. [SEO](docs/08-seo.md): metadata, sitemap, robots
+9. [Operations](docs/09-operations.md): monitoring, routine tasks, launch and DNS
+10. [Known issues and cleanup](docs/10-known-issues.md): open bugs, dead code, suggested next steps
 
-## 🔄 Importing Content to CMS
+## Scripts
 
-**Note:** Import scripts require Editor API token. If you encounter permission errors, add content manually in Sanity Studio.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run build` | Production build (run this before pushing) |
+| `npm run lint` | ESLint |
+| `npm run refresh-staging` | Copies production content into the staging dataset (never the other way). See docs/09-operations.md |
+| `npm run import:*` | Original one-off content importers. Do not run them against live data; see docs/03-content-management.md |
 
-### Manual Content Entry (Recommended):
-1. Go to http://localhost:3001/studio
-2. Select the section (Hero, Trusted By, Legacy Impact)
-3. Fill in the fields
-4. Upload images from `public/images/home/`
-5. Click "Publish"
+## Contacts
 
-### Via Import Scripts (Optional):
-```bash
-npm run import:trustedby  # Import sponsor logos
-npm run import:legacy     # Import legacy section
-```
-
-## 🌐 Deployment
-
-### Deploy to Vercel
-```bash
-npm run build
-```
-
-Add environment variables in Vercel dashboard:
-- `NEXT_PUBLIC_SANITY_PROJECT_ID`
-- `NEXT_PUBLIC_SANITY_DATASET`
-- `SANITY_API_TOKEN`
-
-## 📝 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run import:trustedby` - Import sponsor logos
-- `npm run import:legacy` - Import legacy section content
-
-## 🎯 Environment Variables
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID | Yes |
-| `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset name | Yes |
-| `SANITY_API_TOKEN` | Sanity API token (Editor) | For imports only |
-
-## 🐛 Troubleshooting
-
-### Import scripts fail with "Insufficient permissions"
-**Solution:** Add content manually in Sanity Studio or create a new API token with Editor permissions.
-
-### Build fails with schema errors
-**Solution:** Make sure all schema files are properly imported in `src/sanity/schemaTypes/index.js`
-
-### Images not loading
-**Solution:** Check that images are in `public/images/home/` for CMS content or `public/images/home-static/` for design elements.
-
-## Features
-
-### Donation System
-- ✅ Multi-step donation form
-- ✅ Project selection
-- ✅ Sanity CMS integration
-- ✅ PDF receipt generation
-- ✅ Email notifications (donor + admin)
-- ✅ Auto-download receipts
-
-### Content Management
-- ✅ Dynamic projects from Sanity
-- ✅ Hero section management
-- ✅ Community impact stats
-- ✅ Team messages
-
-
-
-## 📄 License
-
-Copyright © 2024 The Mico Foundation. All rights reserved.
-
-## 🤝 Contributing
-
-This is a private project for The Mico Foundation.
-
-## 📧 Contact
-
-For questions or support, contact: [your-email@micofoundation.org]
+- Website and hosting: Akuton Solutions (https://akutonsolutions.com)
+- Content: The Mico Foundation office, 1A Marescaux Road, Kingston 5, Jamaica
