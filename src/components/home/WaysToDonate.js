@@ -162,9 +162,9 @@ export default function WaysToDonate() {
         @media (max-width: 1199px) {
           .mwg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .mwg-grid > :last-child { grid-column: 1 / -1; }
-          .mwg-panel { height: 720px; }
-          .mwg-grid > :last-child.mwg-panel { height: auto; }
-          .mwg-grid > :last-child .mwg-scroll { overflow: visible; }
+          /* Tablets: panels grow to fit their content, so nothing is hidden in an inner scroll */
+          .mwg-panel { height: auto; }
+          .mwg-scroll { overflow: visible; }
         }
         @media (max-width: 767px) {
           .mwg-grid { grid-template-columns: 1fr; }
