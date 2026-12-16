@@ -121,7 +121,7 @@ export default function FoundationVideo() {
               style={{ aspectRatio: "16/9" }}
             >
               <iframe
-                src={`https://www.youtube.com/embed/${content.videoId}?autoplay=1&controls=1&rel=0`}
+                src={`https://www.youtube-nocookie.com/embed/${content.videoId}?autoplay=1&controls=1&rel=0`}
                 className="w-full h-full rounded-[16px]"
                 style={{ border: "none" }}
                 allow="autoplay; encrypted-media"

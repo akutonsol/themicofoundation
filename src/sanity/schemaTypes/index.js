@@ -10,6 +10,7 @@ import teamMessage from './teamMessage'
 import messagesSection from './messagesSection'
 import donation from './donation'
 import mucfaDonation from './mucfaDonation'
+import legalPage from './legalPage'
 import peopleImpact from './peopleImpact'
 import newsEvent from './newsEvent'
 import publication from './publication'
@@ -50,6 +51,7 @@ import communitySignup from './communitySignup'
 
 export const schema = {
   types: [
+    legalPage,
     hero,
     trustedBy,
     legacyImpact,

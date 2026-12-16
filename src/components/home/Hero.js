@@ -37,6 +37,7 @@ const BackgroundVideo = memo(function BackgroundVideo({ videoId, playerKey, onRe
       holderRef.current.appendChild(target)
       player = new YT.Player(target, {
         videoId,
+        host: 'https://www.youtube-nocookie.com', // privacy-enhanced mode: no YouTube cookies until played
         playerVars: {
           autoplay: 1, mute: 1, loop: 1, playlist: videoId,
           controls: 0, showinfo: 0, modestbranding: 1, playsinline: 1,
@@ -312,7 +313,7 @@ export default function Hero() {
             ) : (
               <iframe
                 width="100%" height="100%"
-                src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&start=${videoStartTime}`}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&start=${videoStartTime}`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 style={{ borderRadius:'12px', border:'none' }}

@@ -209,6 +209,7 @@ export const structure = (S) =>
           S.list().title('Settings').items([
             S.listItem().title('Testimonials').child(S.documentTypeList('testimonial').title('Testimonials')),
             S.listItem().title('Site Statistics').child(S.documentTypeList('siteStats').title('Site Statistics')),
+            S.listItem().title('Legal Pages (Privacy, Refund, Terms)').child(S.documentTypeList('legalPage').title('Legal Pages')),
           ])
         ),
     ])

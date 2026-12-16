@@ -697,6 +697,9 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
                 {loading ? "Processing..." : block ? `Donate ${block.count} Block${block.count === 1 ? "" : "s"}` : "Donate Now"}
               </button>
             </div>
+            <p style={{...inter,fontSize:"13px",lineHeight:1.5,color:"#6F7181",margin:"14px 0 0"}}>
+              By donating you agree to our <a href="/terms" target="_blank" rel="noopener" style={{color:"#040617",textDecoration:"underline"}}>Terms</a>, <a href="/privacy" target="_blank" rel="noopener" style={{color:"#040617",textDecoration:"underline"}}>Privacy Policy</a> and <a href="/refund" target="_blank" rel="noopener" style={{color:"#040617",textDecoration:"underline"}}>Refund Policy</a>. Donations are non-refundable except for errors reported within 30 days.
+            </p>
           </div>
         )}
 
