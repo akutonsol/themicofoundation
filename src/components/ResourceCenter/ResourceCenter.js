@@ -112,10 +112,13 @@ function CategoryCard({ pub, index }) {
               <p style={{ ...inter, fontSize: '20px', color: '#6F7181', letterSpacing: '0.2px', lineHeight: '30px', margin: 0 }}>{pub.desc}</p>
             </div>
           </div>
+          {/* No documents yet: nothing to expand, so no button */}
+          {pub.files.length > 0 && (
           <button type="button" onClick={() => setOpen(!open)}
             style={{ ...inter, width: '46px', height: '46px', borderRadius: '14px', border: 'none', backgroundColor: open ? '#040617' : '#FFD900', color: open ? '#FFFFFF' : '#040617', fontSize: '24px', lineHeight: 1, fontWeight: 500, cursor: 'pointer', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}>
             {open ? '−' : '+'}
           </button>
+          )}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
