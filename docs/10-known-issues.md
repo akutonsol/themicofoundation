@@ -16,11 +16,10 @@ Last reviewed December 2026. Items are roughly in order of importance.
 | 8 | The contact page shows different phone numbers from the footer | `Contact/Contact.js` fallback, `layout/Footer.js` | Move phone numbers to Studio Settings, the same way as the site email |
 | 9 | The footer's Twitter, YouTube, Instagram and LinkedIn icons are greyed out and not clickable because there are no real profiles yet | `socials` list in `layout/Footer.js` | Put the profile URL in place of `href: null`; better still, move the links to Studio Settings |
 | 10 | `health check` records are saved with public IDs | `/api/health/cron` | Use `privateId('healthCheck')` |
-| 11 | `/api/visit-counter` has no bot check and uses the older `SANITY_API_TOKEN` | route file | Add `blockBots()` and switch to the write token |
-| 12 | The newsletter route says "already subscribed", which reveals whether an address is on the list | `/api/newsletter` | Return the same success message either way |
-| 13 | The control center passcode endpoint has no rate limit | `/api/controlcenter/verify` | Add it to the firewall rule |
-| 14 | The anniversary popup can appear over `/studio` and `/controlcenter` when enabled | `shared/AnniversaryPopup.js` | Skip those paths like the campaign popup does |
-| 15 | A fixed-size brick wall can be slightly oversold if two people buy the last bricks at once | `resolveBlockDonation` | Reserve bricks while a payment is pending, if a fixed wall is ever used |
+| 11 | The newsletter route says "already subscribed", which reveals whether an address is on the list | `/api/newsletter` | Return the same success message either way |
+| 12 | The control center passcode endpoint has no rate limit | `/api/controlcenter/verify` | Add it to the firewall rule |
+| 13 | The anniversary popup can appear over `/studio` and `/controlcenter` when enabled | `shared/AnniversaryPopup.js` | Skip those paths like the campaign popup does |
+| 14 | A fixed-size brick wall can be slightly oversold if two people buy the last bricks at once | `resolveBlockDonation` | Reserve bricks while a payment is pending, if a fixed wall is ever used |
 
 ## Unused code
 

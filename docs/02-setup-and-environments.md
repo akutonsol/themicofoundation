@@ -17,7 +17,7 @@ Run `npm run build` before pushing. Vercel runs the same build, and a failed bui
 | `NEXT_PUBLIC_SANITY_DATASET` | yes | `production` or `staging`. Decides which content the site and the Studio use. |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | no | Studio API version. Defaults to `2026-05-12`. |
 | `SANITY_API_WRITE_TOKEN` | yes | Server-side reads and writes: donations, form records, private documents. Must have Editor rights. |
-| `SANITY_API_TOKEN` | yes | Older token still used by `/api/visit-counter` and the import scripts. |
+| `SANITY_API_TOKEN` | yes | Older token still used by the import scripts. |
 | `NEXT_PUBLIC_SITE_URL` | yes on Vercel | Absolute site address. Used in emails, receipt links, canonical URLs, the sitemap and the 3-D Secure return URL. If missing, the site falls back to the production address on production deploys and the staging address everywhere else (`src/lib/siteUrl.js`). |
 | `EMAIL_USER` | yes | Gmail address the site sends from |
 | `EMAIL_PASSWORD` | yes | Gmail app password for that account (not the normal login password) |

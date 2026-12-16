@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import useSiteEmail from "@/lib/useSiteEmail";
 
 const imgLogo = "/images/home/mico-logo-footer.png";
@@ -48,29 +49,27 @@ const legalLinks = [
 ];
 
 function VisitorCounter() {
+  const pathname = usePathname();
   const [count, setCount] = useState(null);
 
   useEffect(() => {
     async function trackAndFetch() {
       try {
-        if (!sessionStorage.getItem('visited')) {
-          // First page in this session — increment and record
-          sessionStorage.setItem('visited', 'true');
-          const res  = await fetch('/api/visit-counter', { method: 'POST' });
-          const data = await res.json();
-          setCount(data.count);
-        } else {
-          // Already counted this session — just read current count
-          const res  = await fetch('/api/visit-counter', { method: 'GET' });
-          const data = await res.json();
-          setCount(data.count);
-        }
+        // Only a visit to the home page is counted, once per browser session.
+        // Every other page just reads the current number. The API only counts
+        // (and only reports a number) on the live production site.
+        const isHome = pathname === '/';
+        const countIt = isHome && !sessionStorage.getItem('visited');
+        if (countIt) sessionStorage.setItem('visited', 'true');
+        const res  = await fetch('/api/visit-counter', { method: countIt ? 'POST' : 'GET' });
+        const data = await res.json();
+        setCount(data.active ? data.count : null);
       } catch {
         // Silently fail
       }
     }
     trackAndFetch();
-  }, []);
+  }, [pathname]);
 
   if (count === null) return null;
 

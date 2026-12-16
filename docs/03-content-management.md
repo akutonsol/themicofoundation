@@ -67,7 +67,7 @@ Only Sanity users with the **Administrator** role can change it. Staff accounts 
 | Settings | Site Email | `donationEmailSettings` | The one email shown across the site and in thank-you emails and receipts |
 | | Legal Pages | `legalPage` | `/privacy`, `/refund`, `/terms` |
 | | Testimonials | `testimonial` | Not shown |
-| | Site Statistics | `siteStats` | Footer visitor counter |
+| | Site Statistics | `siteStats` | Footer visitor counter. One document with the fixed ID `siteStats`. Counts home page visits (once per browser session) on the live production site only; staging and previews neither count nor show it. |
 | | Health Check Runs | `healthCheck` | `/controlcenter` history |
 
 ### News, events and announcements
