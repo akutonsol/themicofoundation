@@ -110,7 +110,7 @@ export default function CommunityImpact() {
       <div className="comm-mobile" style={{ flexDirection:'column', gap:'36px', alignItems:'center', padding:'60px 24px', position:'relative', zIndex:1 }}>
         <motion.p
           initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6 }}
-          style={{ ...inter, fontSize:'26px', fontWeight:600, color:'#040617', letterSpacing:'-0.26px', lineHeight:'36px', textAlign:'center', margin:0, textTransform:'capitalize', width:'100%' }}>
+          style={{ ...inter, fontSize:'26px', fontWeight:600, color:'#040617', letterSpacing:'-0.26px', lineHeight:'36px', textAlign:'center', margin:0, width:'100%' }}>
           {communityData.headline}
         </motion.p>
 
