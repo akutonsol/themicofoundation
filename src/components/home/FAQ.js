@@ -7,7 +7,8 @@ import { client, queries } from '@/sanity/lib/sanity'
 const imgStar = "/images/home-static/yspot.svg"
 const inter = { fontFamily: "'Manrope', sans-serif" }
 
-const staticFaqs = [
+// Also used by the Donate FAQs panel in WaysToDonate.js (by id), so keep the ids stable.
+export const staticFaqs = [
   { id: 0, q: 'What is the Mico Foundation?', a: 'The Mico Foundation is a non-profit organization dedicated to managing and growing assets and infrastructure to support Mico University College, benefit students and staff, and preserve the legacy of the Lady Mico Trust.' },
   { id: 1, q: 'Where is the Mico Foundation based?', a: "The Mico Foundation is based in Kingston, Jamaica, and supports Mico University College — one of Jamaica's oldest and most respected educational institutions." },
   { id: 2, q: 'How are donations used?', a: 'All donations go directly toward funding educational programs, infrastructure improvements, scholarships, and community initiatives supported by Mico University College. We publish annual financial reports for full transparency.' },
@@ -43,7 +44,7 @@ export default function FAQ() {
   const toggle = (id) => setOpenId(openId === id ? null : id)
 
   return (
-    <section className="relative overflow-hidden bg-[#FFFDF9] px-4 py-10 md:px-[clamp(24px, 8vw, 165px)] md:pt-[40px] md:pb-[80px]">
+    <section id="faq" className="relative overflow-hidden bg-[#FFFDF9] px-4 py-10 md:px-[clamp(24px, 8vw, 165px)] md:pt-[40px] md:pb-[80px]">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
         .faq-row { cursor: pointer; transition: background 0.2s var(--ease-standard), padding-left 0.25s var(--ease-standard); border-radius: 12px; }
