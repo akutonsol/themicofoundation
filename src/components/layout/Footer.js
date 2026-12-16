@@ -15,11 +15,14 @@ const badges = [
 ];
 
 const socials = [
-  { img: "/images/home-static/twitter.svg",  href: "https://twitter.com" },
-  { img: "/images/home-static/facebook.svg", href: "https://www.facebook.com/themicofoundation" },
-  { img: "/images/home-static/youtube.svg",  href: "https://youtube.com" },
-  { img: "/images/home-static/ins.svg",      href: "https://instagram.com" },
-  { img: "/images/home-static/in.svg",       href: "https://linkedin.com" },
+  // Only Facebook has a real profile so far. The others are shown greyed out
+  // and unclickable until the Foundation supplies their links; to turn one on,
+  // replace its null href with the profile URL.
+  { name: "X (Twitter)", img: "/images/home-static/twitter.svg",  href: null },
+  { name: "Facebook",    img: "/images/home-static/facebook.svg", href: "https://www.facebook.com/themicofoundation" },
+  { name: "YouTube",     img: "/images/home-static/youtube.svg",  href: null },
+  { name: "Instagram",   img: "/images/home-static/ins.svg",      href: null },
+  { name: "LinkedIn",    img: "/images/home-static/in.svg",       href: null },
 ];
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
@@ -246,11 +249,18 @@ export default function Footer() {
             <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
               <img src={imgLogo} alt="Mico Foundation" className="h-[72px] w-auto" />
               <div className="flex items-center gap-4">
-                {socials.map((social, i) => (
-                  <a key={i} href={social.href} target="_blank" rel="noopener noreferrer"
+                {socials.map((social) => social.href ? (
+                  <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer"
+                    aria-label={social.name}
                     className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1A1600] text-black transition hover:scale-[1.08]">
                     <img src={social.img} alt="" className="h-5 w-5" />
                   </a>
+                ) : (
+                  <span key={social.name} role="img" aria-disabled="true"
+                    aria-label={`${social.name} coming soon`} title={`${social.name} coming soon`}
+                    className="flex h-11 w-11 cursor-not-allowed select-none items-center justify-center rounded-full bg-[#1A1600] opacity-35">
+                    <img src={social.img} alt="" className="h-5 w-5" />
+                  </span>
                 ))}
               </div>
             </div>

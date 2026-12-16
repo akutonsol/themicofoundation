@@ -14,7 +14,7 @@ Last reviewed December 2026. Items are roughly in order of importance.
 | 6 | The pledge form returns an error if the email fails even though the pledge was saved, which invites duplicate submissions | `src/app/api/pledge/route.js` | Treat email as best effort, like the endowment route |
 | 7 | Mucfa gifts entered by hand with a blank engraving name show as "Anonymous" on the wall instead of the donor's name | `getWallData` in `src/lib/blockCampaign.js` | Fall back to `donorName` unless `wallAnonymous` is set |
 | 8 | The contact page shows different phone numbers from the footer | `Contact/Contact.js` fallback, `layout/Footer.js` | Move phone numbers to Studio Settings, the same way as the site email |
-| 9 | The footer's Twitter, YouTube, Instagram and LinkedIn icons link to the services' home pages | `layout/Footer.js` | Add the Foundation's real profiles or remove the icons |
+| 9 | The footer's Twitter, YouTube, Instagram and LinkedIn icons are greyed out and not clickable because there are no real profiles yet | `socials` list in `layout/Footer.js` | Put the profile URL in place of `href: null`; better still, move the links to Studio Settings |
 | 10 | `health check` records are saved with public IDs | `/api/health/cron` | Use `privateId('healthCheck')` |
 | 11 | `/api/visit-counter` has no bot check and uses the older `SANITY_API_TOKEN` | route file | Add `blockBots()` and switch to the write token |
 | 12 | The newsletter route says "already subscribed", which reveals whether an address is on the list | `/api/newsletter` | Return the same success message either way |
