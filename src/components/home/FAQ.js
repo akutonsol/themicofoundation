@@ -52,11 +52,6 @@ export default function FAQ() {
         .faq-card { box-shadow: var(--shadow-3); border-color: rgba(4,6,23,0.07) !important; }
       `}</style>
 
-      {/* Decorative ? */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 pointer-events-none text-center leading-none">
-        <p style={{ ...inter, color: '#FFF099' }} className="text-[120px] md:text-[161px] font-semibold tracking-[-1.61px] m-0">?</p>
-      </div>
-
       {/* Main card */}
       <motion.div
         className="faq-card relative z-0 flex flex-col items-center gap-[30px] rounded-[32px] md:rounded-[40px] border-2 border-[#E5E6EB] bg-[#FFFDF9] p-6 md:p-16"
@@ -65,6 +60,8 @@ export default function FAQ() {
       >
         {/* Header */}
         <div className="flex flex-col gap-4 items-center text-center">
+          {/* Decorative ? — sits in the flow above the heading so it never overlaps it */}
+          <span aria-hidden="true" style={{ ...inter, color: '#FFF099' }} className="block select-none text-[72px] md:text-[104px] font-semibold leading-[0.8] m-0">?</span>
           <h2 style={{ ...inter }} className="text-[32px] md:text-[52px] font-semibold text-[#040617] tracking-[-0.6px] leading-[40px] md:leading-[58px] m-0">
             Frequently Asked Questions
           </h2>
