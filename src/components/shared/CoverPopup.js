@@ -15,8 +15,14 @@ function CircleVideo({ src, poster, x, y, size }) {
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    video.muted = true
-    video.play().catch(() => setPlaying(false)) // e.g. battery saver: tapping the circle still plays it
+    // Try with sound first. Browsers only allow that after the visitor has clicked or tapped on the
+    // site; if it is refused, fall back to playing silently (the speaker button turns the sound on).
+    video.muted = false
+    video.play().then(() => setMuted(false)).catch(() => {
+      video.muted = true
+      setMuted(true)
+      video.play().catch(() => setPlaying(false)) // e.g. battery saver: tapping the circle still plays it
+    })
   }, [src])
 
   const toggleSound = e => {
@@ -41,8 +47,8 @@ function CircleVideo({ src, poster, x, y, size }) {
       }}
       onClick={togglePlay}
     >
-      <video ref={ref} autoPlay muted playsInline preload="auto" poster={poster || undefined} src={src}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+      <video ref={ref} playsInline preload="auto" poster={poster || undefined} src={src}
+        onVolumeChange={e => setMuted(e.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         aria-label="Explainer video"
         style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }} />
       {!playing && (
