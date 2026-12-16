@@ -1,13 +1,12 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
+import SliderTimeline, { useSliderTimer, useSwipe } from '@/components/shared/SliderTimeline'
 
 // Static assets
 const imgPersonPhoto = "/images/home/woman.png"
 const imgSparkle     = "/images/home-static/sparkle-impact.png"
-const imgArrowPrev   = "/images/home-static/prev-arr-icon.png"
-const imgArrowNext   = "/images/home-static/next-arr-icon.png"
 const imgLine        = "/images/home-static/impact-line.png"
 
 // Fallback static quotes (used if CMS is empty)
@@ -48,6 +47,9 @@ const staticQuotes = [
 
 const inter = { fontFamily: "'Manrope', sans-serif" }
 
+// Time each quote stays up while playing: long enough to read it
+const quoteDuration = (q) => Math.round(6000 + (q?.length || 0) * 35)
+
 export default function PeopleImpact() {
   const [quotes, setQuotes] = useState(staticQuotes)
   const [loading, setLoading] = useState(true)
@@ -86,9 +88,18 @@ export default function PeopleImpact() {
     fetchQuotes()
   }, [])
 
-  const goTo = (index) => { setDirection(index > current ? 1 : -1); setCurrent(index) }
-  const prev = () => goTo((current - 1 + quotes.length) % quotes.length)
-  const next = () => goTo((current + 1) % quotes.length)
+  const reduce = useReducedMotion()
+  const count  = quotes.length
+  const goTo = (index, dir) => { if (index === current) return; setDirection(dir ?? (index > current ? 1 : -1)); setCurrent(index) }
+  const prev = () => goTo((current - 1 + count) % count, -1)
+  const next = () => goTo((current + 1) % count, 1)
+  const { attach, regionHandlers, ...timer } = useSliderTimer({ count, reduce })
+  const swipe = useSwipe(prev, next)
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); prev() }
+    if (e.key === 'ArrowRight') { e.preventDefault(); next() }
+  }
+  const timelineItems = quotes.map(q => ({ key: q.id, title: q.name, subtitle: q.role, duration: quoteDuration(q.quote) }))
 
   const person = quotes[current]
 
@@ -102,11 +113,14 @@ export default function PeopleImpact() {
 
   return (
     <section style={{ backgroundColor: '#FFFDF9', overflow: 'hidden', position: 'relative' }}>
+      <div ref={attach} role="region" aria-roledescription="carousel" aria-label="Quotes from the people behind the impact" onKeyDown={onKeyDown} {...regionHandlers}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
 
         .impact-desktop { display: grid; grid-template-columns: 780px 1fr; gap: clamp(24px, 8vw, 165px); align-items: center; padding: 16px clamp(24px, 8vw, 165px) 80px; }
         .impact-mobile  { display: none; }
+        .impact-timeline { width: 100%; max-width: 720px; margin-top: 12px; }
+        .impact-timeline-m { width: 100%; }
 
         @media (max-width: 1200px) {
           .impact-desktop { grid-template-columns: 1fr; gap: 60px; }
@@ -136,36 +150,12 @@ export default function PeopleImpact() {
               animate={{ opacity:1, x:0 }}
               exit={{ opacity:0, x: direction > 0 ? -30 : 30 }}
               transition={{ duration:0.4 }}
-              style={{ display:'flex', flexDirection:'column', gap:0 }}>
+              style={{ display:'flex', flexDirection:'column', gap:0 }} aria-live={timer.running ? 'off' : 'polite'}>
               <p style={{ ...inter, fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.2px', lineHeight:'36px', margin:0 }}>{person.quote}</p>
             </motion.div>
           </AnimatePresence>
 
-         {/* Nav */}
-<div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', width:'684px' }}>
-  {/* Previous button */}
-  <button onClick={prev} style={{ display:'flex', alignItems:'center', gap:'16px', background:'none', border:'none', cursor:'pointer', opacity:0.6 }}>
-    <span style={{ ...inter, fontSize:'16px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'24px', whiteSpace:'nowrap' }}>Last Quote</span>
-    <div style={{ width:'44px', height:'44px', border:'2px solid #6F7181', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-      <img src={imgArrowPrev} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
-    </div>
-  </button>
-  
-  {/* Dots */}
-  <div style={{ display:'flex', gap:'8px' }}>
-    {quotes.map((_,i) => (
-      <button key={i} onClick={() => goTo(i)} style={{ width:'52px', height:'12px', borderRadius:'90px', backgroundColor: i===current ? '#FFD900' : '#d9d9d9', opacity: i===current ? 1 : 0.4, border:'none', cursor:'pointer', transition:'all 0.3s', padding:0 }} />
-    ))}
-  </div>
-  
-  {/* Next button */}
-  <button onClick={next} style={{ display:'flex', alignItems:'center', gap:'16px', background:'none', border:'none', cursor:'pointer' }}>
-    <div style={{ width:'44px', height:'44px', backgroundColor:'#040617', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-      <img src={imgArrowNext} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
-    </div>
-    <span style={{ ...inter, fontSize:'16px', color:'#040617', letterSpacing:'0.2px', lineHeight:'24px', whiteSpace:'nowrap' }}>Next Quote</span>
-  </button>
-</div>
+          <SliderTimeline className="impact-timeline" items={timelineItems} current={current} onSelect={goTo} onNext={next} timer={timer} reduce={reduce} noun="quote" />
         </div>
 
         {/* Yellow oval */}
@@ -208,7 +198,7 @@ export default function PeopleImpact() {
         </h2>
 
         {/* Yellow oval */}
-        <div style={{ position:'relative', width:'342px', height:'547px', flexShrink:0 }}>
+        <div style={{ position:'relative', width:'342px', height:'547px', flexShrink:0 }} {...swipe}>
           <img src={imgSparkle} alt="" style={{ position:'absolute', left:'80px', top:'-184px', width:'336px', height:'336px', pointerEvents:'none', opacity:0.3, zIndex:0 }} />
           <div style={{ position:'absolute', inset:0, borderRadius:'999px', background:'linear-gradient(180deg, #F9AF03 0%, #FFD900 79.81%, #FFE138 93.75%)', overflow:'hidden', zIndex:1 }}>
             <AnimatePresence mode="wait">
@@ -258,25 +248,8 @@ export default function PeopleImpact() {
           </motion.div>
         </AnimatePresence>
 
-       {/* Nav */}
-<div style={{ display:'flex', alignItems:'center', gap:'24px', width:'100%' }}>
-  {/* Prev */}
-  <button onClick={prev} style={{ width:'44px', height:'44px', border:'2px solid #6F7181', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', background:'none', cursor:'pointer', opacity:0.6, flexShrink:0 }}>
-    <img src={imgArrowPrev} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
-  </button>
-  
-  {/* Dots */}
-  <div style={{ display:'flex', flex:1, gap:'8px' }}>
-    {quotes.map((_,i) => (
-      <button key={i} onClick={() => goTo(i)} style={{ flex:1, height:'12px', borderRadius:'90px', backgroundColor: i===current ? '#FFD900' : '#d9d9d9', opacity: i===current ? 1 : 0.4, border:'none', cursor:'pointer', padding:0, transition:'all 0.3s' }} />
-    ))}
-  </div>
-  
-  {/* Next */}
-  <button onClick={next} style={{ width:'44px', height:'44px', backgroundColor:'#040617', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', border:'none', cursor:'pointer', flexShrink:0 }}>
-    <img src={imgArrowNext} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
-  </button>
-</div>
+        <SliderTimeline className="impact-timeline-m" items={timelineItems} current={current} onSelect={goTo} onNext={next} timer={timer} reduce={reduce} noun="quote" />
+      </div>
       </div>
     </section>
   )

@@ -1,7 +1,8 @@
 'use client'
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { AnimatePresence, motion, useReducedMotion, animate } from 'framer-motion'
 import { client, urlFor, queries, pickProjectImage } from '@/sanity/lib/sanity'
+import SliderTimeline, { useSliderTimer, useSwipe } from '@/components/shared/SliderTimeline'
 
 const imgSparkleLarge = '/images/home-static/sparkle-larg.png'
 const imgSparkleSmall = '/images/home-static/sparkle-small.png'
@@ -171,26 +172,12 @@ function Info({ p, reduce }) {
   )
 }
 
-function PlayPauseIcon({ playing }) {
-  return playing ? (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" /><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" /></svg>
-  ) : (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" /></svg>
-  )
-}
-
 export default function Projects() {
   const [projectsData, setProjectsData] = useState(null)
   const [loading,      setLoading]      = useState(true)
   const [current,      setCurrent]      = useState(0)
   const [direction,    setDirection]    = useState(1)
-  const [userPlay,     setUserPlay]     = useState(null)   // the play / pause button; null until pressed
-  const [hovered,      setHovered]      = useState(false)  // pointer or keyboard focus inside the slider
-  const [inView,       setInView]       = useState(false)
-  const reduce    = useReducedMotion()
-  const touchRef  = useRef(null)
-  const regionRef = useRef(null)
-  const railRef   = useRef(null)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     async function fetchProjects() {
@@ -205,9 +192,6 @@ export default function Projects() {
     }
     fetchProjects()
   }, [])
-
-  // Plays by default; with reduced motion nothing moves on its own unless the visitor presses play
-  const autoplay = userPlay ?? !reduce
 
   const projects = projectsData?.map(project => {
     const target  = Number(project.targetAmount) || 0
@@ -244,40 +228,13 @@ export default function Projects() {
   const prev = useCallback(() => goTo((current - 1 + count) % count, -1), [current, count, goTo])
   const next = useCallback(() => goTo((current + 1) % count, 1), [current, count, goTo])
 
-  // Only run the timer while the slider is on screen
-  useEffect(() => {
-    const el = regionRef.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [count])
-
-  // Keep the active project name in view when the timeline scrolls sideways (phones)
-  useEffect(() => {
-    const rail = railRef.current
-    const tab = rail?.children[current]
-    if (!rail || !tab || rail.scrollWidth <= rail.clientWidth) return
-    rail.scrollTo({ left: tab.offsetLeft - (rail.clientWidth - tab.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
-  }, [current, reduce])
-
-  const running = autoplay && !hovered && inView && count > 1
-  // The gold line under the active name is the timer; it freezes when paused and only shows full when nothing is timed
-  const timed = !reduce || userPlay !== null
+  const { attach, regionHandlers, ...timer } = useSliderTimer({ count, reduce })
+  const swipe = useSwipe(prev, next)
 
   const onKeyDown = (e) => {
     if (e.key === 'ArrowLeft')  { e.preventDefault(); prev() }
     if (e.key === 'ArrowRight') { e.preventDefault(); next() }
   }
-  const onTouchStart = (e) => { const t = e.touches[0]; touchRef.current = { x: t.clientX, y: t.clientY } }
-  const onTouchEnd = (e) => {
-    const start = touchRef.current; touchRef.current = null
-    if (!start) return
-    const t = e.changedTouches[0]
-    const dx = t.clientX - start.x, dy = t.clientY - start.y
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) (dx < 0 ? next : prev)()
-  }
-
   const p = projects[current]
 
   return (
@@ -333,39 +290,8 @@ export default function Projects() {
         .pj-more { font-size: 16px; font-weight: 600; color: var(--pj-navy); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; transition: color 0.2s; }
         .pj-more:hover { color: var(--pj-gold-ink); }
 
-        /* Timeline: project names double as navigation and as the timer */
-        .pj-timeline { position: relative; z-index: 1; max-width: 1680px; margin: clamp(22px, 2.4vw, 34px) auto 0; padding: 0 clamp(20px, 3.5vw, 56px); display: flex; align-items: flex-start; gap: clamp(14px, 1.6vw, 24px); }
-        .pj-play { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: 2px; border-radius: 50%; border: 1px solid var(--pj-line); background: #FFFFFF; color: var(--pj-navy); cursor: pointer;
-          box-shadow: 0 8px 18px -10px rgba(11,29,58,0.35); transition: background-color 0.2s, color 0.2s; }
-        .pj-play:hover { background: var(--pj-navy); color: #FFFFFF; }
-        .pj-rail { position: relative; flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(10px, 1.2vw, 20px); list-style: none; margin: 0; padding: 0; }
-        .pj-rail > li { position: relative; min-width: 0; }
-        .pj-tab { position: relative; display: block; width: 100%; padding: 14px 0 6px; border: 0; background: none; text-align: left; cursor: pointer; font-family: inherit; color: var(--pj-muted); }
-        .pj-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: var(--pj-line); overflow: hidden; }
-        .pj-fill { position: absolute; inset: 0; border-radius: 3px; background: var(--pj-gold); transform-origin: left center; transform: scaleX(0); }
-        .pj-fill.static { transform: scaleX(1); }
-        .pj-fill.timed { animation: pjFill linear forwards; }
-        @keyframes pjFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        .pj-num { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #A9A396; transition: color 0.3s; font-variant-numeric: tabular-nums; }
-        .pj-tab-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 14.5px; font-weight: 600; line-height: 1.35; transition: color 0.3s; }
-        .pj-tab:hover .pj-tab-title { color: var(--pj-navy); }
-        .pj-tab[aria-current="true"] .pj-track { background: rgba(233,173,40,0.3); }
-        .pj-tab[aria-current="true"] .pj-num { color: var(--pj-gold-ink); }
-        .pj-tab[aria-current="true"] .pj-tab-title { color: var(--pj-navy); font-weight: 700; }
-        .pj-tab:focus-visible, .pj-play:focus-visible, .pj-btn:focus-visible, .pj-more:focus-visible { outline: 3px solid var(--pj-gold); outline-offset: 3px; border-radius: 8px; }
-        .pj-play:focus-visible { border-radius: 50%; }
-
-        /* Hover preview of a project's photo above its name (desktop pointers only) */
-        .pj-peek { position: absolute; left: 50%; bottom: calc(100% + 12px); width: 184px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; pointer-events: none; opacity: 0;
-          transform: translate(-50%, 8px) scale(0.96); transition: opacity 0.25s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 18px 36px -16px rgba(11,29,58,0.45); border: 3px solid #FFFFFF; background: #E9E4D8; z-index: 3; }
-        .pj-peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pj-rail > li:first-child .pj-peek { left: 0; transform: translate(0, 8px) scale(0.96); }
-        .pj-rail > li:last-child .pj-peek { left: auto; right: 0; transform: translate(0, 8px) scale(0.96); }
-        @media (hover: hover) and (min-width: 861px) {
-          .pj-tab:not([aria-current="true"]):hover .pj-peek { opacity: 1; transform: translate(-50%, 0) scale(1); }
-          .pj-rail > li:first-child .pj-tab:not([aria-current="true"]):hover .pj-peek,
-          .pj-rail > li:last-child .pj-tab:not([aria-current="true"]):hover .pj-peek { transform: translate(0, 0) scale(1); }
-        }
+        /* Timeline row (shared component) placed under the card */
+        .pj-timeline { max-width: 1680px; margin: clamp(22px, 2.4vw, 34px) auto 0; padding: 0 clamp(20px, 3.5vw, 56px); }
 
         .pj-empty { position: relative; z-index: 1; text-align: center; color: var(--pj-muted); font-size: 18px; padding: 40px 24px; }
         .pj-skeleton { min-height: clamp(520px, 42vw, 700px); border-radius: 24px; border: 1px solid var(--pj-line); background: linear-gradient(90deg, #F3EFE6 0%, #FBF9F4 50%, #F3EFE6 100%); }
@@ -375,7 +301,6 @@ export default function Projects() {
           .pj-info { padding: 30px 32px; }
           .pj-name { font-size: 26px; }
           .pj-desc { font-size: 15.5px; line-height: 1.65; }
-          .pj-tab-title { font-size: 13.5px; }
         }
         @media (max-width: 860px) {
           .pj-card { grid-template-columns: 1fr; min-height: 0; border-radius: 20px; }
@@ -388,13 +313,9 @@ export default function Projects() {
           .pj-more { margin: 0 auto; }
           .pj-bars { height: 16px; gap: 2px; }
           .pj-skeleton { min-height: 640px; }
-          .pj-rail { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2px; }
-          .pj-rail::-webkit-scrollbar { display: none; }
-          .pj-rail > li { flex: 0 0 168px; scroll-snap-align: center; }
-          .pj-peek { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .pj-btn, .pj-btn .pj-arrow, .pj-play, .pj-num, .pj-tab-title, .pj-peek { transition: none; }
+          .pj-btn, .pj-btn .pj-arrow { transition: none; }
           .pj-btn:hover { transform: none; }
           .pj-bar { animation: none; }
         }
@@ -408,25 +329,22 @@ export default function Projects() {
         <p className="pj-empty">No projects available</p>
       ) : (
         <div
-          ref={regionRef}
+          ref={attach}
           role="region"
           aria-roledescription="carousel"
           aria-label="Foundation projects"
           onKeyDown={onKeyDown}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocus={() => setHovered(true)}
-          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false) }}
+          {...regionHandlers}
         >
           <div className="pj-stage">
             <article className="pj-card" aria-roledescription="slide" aria-label={`${current + 1} of ${count}: ${p.title}`}
-              onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+              {...swipe}>
               <div className="pj-media">
                 <AnimatePresence initial={false} custom={direction}>
                   <Media key={p.id || current} p={p} direction={direction} reduce={reduce} />
                 </AnimatePresence>
               </div>
-              <div className="pj-info" aria-live={running ? 'off' : 'polite'}>
+              <div className="pj-info" aria-live={timer.running ? 'off' : 'polite'}>
                 <AnimatePresence initial={false}>
                   <Info key={p.id || current} p={p} reduce={reduce} />
                 </AnimatePresence>
@@ -434,38 +352,17 @@ export default function Projects() {
             </article>
           </div>
 
-          {count > 1 && (
-            <div className="pj-timeline">
-              <button type="button" className="pj-play" onClick={() => setUserPlay(!autoplay)}
-                aria-label={autoplay ? 'Pause automatic project changes' : 'Play automatic project changes'}>
-                <PlayPauseIcon playing={autoplay} />
-              </button>
-              <ol className="pj-rail" ref={railRef}>
-                {projects.map((proj, i) => {
-                  const active = i === current
-                  return (
-                    <li key={proj.id || i}>
-                      <button type="button" className="pj-tab" onClick={() => goTo(i)}
-                        aria-label={`Show project ${i + 1} of ${count}: ${proj.title}`} aria-current={active ? 'true' : undefined}>
-                        <span className="pj-track" aria-hidden="true">
-                          {active && (timed ? (
-                            <span key={`fill-${current}`} className="pj-fill timed"
-                              style={{ animationDuration: `${AUTOPLAY}ms`, animationPlayState: running ? 'running' : 'paused' }}
-                              onAnimationEnd={next} />
-                          ) : (
-                            <span className="pj-fill static" />
-                          ))}
-                        </span>
-                        <span className="pj-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="pj-tab-title" aria-hidden="true">{proj.title}</span>
-                        <span className="pj-peek" aria-hidden="true"><img src={proj.thumb} alt="" loading="lazy" /></span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
-            </div>
-          )}
+          <SliderTimeline
+            className="pj-timeline"
+            items={projects.map(proj => ({ key: proj.id, title: proj.title, thumb: proj.thumb }))}
+            current={current}
+            onSelect={goTo}
+            onNext={next}
+            timer={timer}
+            reduce={reduce}
+            duration={AUTOPLAY}
+            noun="project"
+          />
         </div>
       )}
     </section>
