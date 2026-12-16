@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { client, urlFor, queries } from '@/sanity/lib/sanity'
+import FoundationPanel from './FoundationPanel'
 
 // One home section that brings together what used to be three:
 // Mission & Vision, Legacy Impact and Community Impact.
@@ -118,7 +119,7 @@ export default function FoundationStory() {
   const locationBadge = legacy?.locationBadge
   const button1 = { text: legacy?.button1?.text || 'Explore Projects', link: legacy?.button1?.link || '/projects' }
   const button2 = { text: legacy?.button2?.text || 'Become a Donor', link: legacy?.button2?.link || '/donate' }
-  const panelImage = legacy?.heroImage ? urlFor(legacy.heroImage).width(1200).url() : null
+  const panelImage = legacy?.heroImage ? urlFor(legacy.heroImage).width(1400).url() : null
   const hasPanel = Boolean(paragraph1 || paragraph2)
 
   return (
@@ -217,7 +218,6 @@ export default function FoundationStory() {
           .fs-milestones li::before { content: ''; position: absolute; left: -7px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--fs-gold); box-shadow: 0 0 0 4px var(--fs-ivory); }
           .fs-label { max-width: none; }
           .fs-year { font-size: 38px; }
-          .fs-panel-img { float: none !important; margin-right: 0 !important; }
         }
       `}</style>
 
@@ -341,65 +341,20 @@ export default function FoundationStory() {
         ) : null}
       </div>
 
-      {/* "What is The Mico Foundation?" panel (carried over from the former Legacy section) */}
+      {/* "What is The Mico Foundation?" pop-up (full description from the Legacy Impact document) */}
       <AnimatePresence>
         {panelOpen && (
-          <>
-            <motion.div
-              key="fs-backdrop"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              onClick={() => setPanelOpen(false)}
-              style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(4,6,23,0.55)', zIndex: 9998, backdropFilter: 'blur(4px)', cursor: 'pointer' }}
-            />
-            <motion.div
-              key="fs-panel"
-              role="dialog" aria-modal="true" aria-label={badge}
-              initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-              style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 9999, backgroundColor: '#0B1F45', borderRadius: '28px 28px 0 0', height: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 -32px 80px rgba(0,0,0,0.5)' }}
-            >
-              <button
-                type="button" onClick={() => setPanelOpen(false)} aria-label="Close"
-                style={{ position: 'absolute', top: '20px', right: '24px', zIndex: 10, width: '44px', height: '44px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.85)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
-              </button>
-
-              <div style={{ flex: 1, overflowY: 'auto', display: 'flex', justifyContent: 'center', padding: '48px 5% 60px' }}>
-                <div style={{ width: '100%', maxWidth: '1100px', ...sans }}>
-                  <p style={{ margin: '0 0 14px', fontSize: '12px', fontWeight: 700, color: '#F3AF19', letterSpacing: '0.18em', textTransform: 'uppercase' }}>{badge}</p>
-                  <h3 style={{ ...serif, fontSize: 'clamp(2rem,3.2vw,2.9rem)', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.1, margin: '0 0 28px' }}>{headline}</h3>
-                  <div style={{ height: '1px', backgroundColor: 'rgba(255,255,255,0.12)', marginBottom: '32px' }} />
-
-                  {panelImage ? (
-                    <div className="fs-panel-img" style={{ float: 'left', width: 'min(440px, 100%)', marginRight: '44px', marginBottom: '24px', borderRadius: '20px', overflow: 'hidden', aspectRatio: '4/3', background: '#06142F', position: 'relative' }}>
-                      <img src={panelImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                      {locationBadge ? (
-                        <span style={{ position: 'absolute', left: '20px', bottom: '18px', fontSize: '11px', fontWeight: 700, color: '#F3AF19', letterSpacing: '0.16em', textTransform: 'uppercase' }}>{locationBadge}</span>
-                      ) : null}
-                    </div>
-                  ) : null}
-
-                  {paragraph1 ? <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.85)', lineHeight: 1.85, margin: '0 0 22px' }}>{paragraph1}</p> : null}
-                  {paragraph2 ? <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.85, margin: '0 0 28px' }}>{paragraph2}</p> : null}
-
-                  <div style={{ clear: 'both' }} />
-
-                  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', paddingTop: '8px' }}>
-                    <Link href={button1.link} onClick={() => setPanelOpen(false)}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '15px', fontWeight: 700, padding: '14px 28px', borderRadius: '999px', textDecoration: 'none' }}>
-                      {button1.text}
-                      <Arrow size={15} />
-                    </Link>
-                    <Link href={button2.link} onClick={() => setPanelOpen(false)}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', border: '1px solid rgba(255,255,255,0.25)', color: 'rgba(255,255,255,0.85)', fontSize: '15px', fontWeight: 600, padding: '14px 26px', borderRadius: '999px', textDecoration: 'none' }}>
-                      {button2.text}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </>
+          <FoundationPanel
+            badge={badge}
+            headline={headline}
+            paragraph1={paragraph1}
+            paragraph2={paragraph2}
+            image={panelImage}
+            locationBadge={locationBadge}
+            button1={button1}
+            button2={button2}
+            onClose={() => setPanelOpen(false)}
+          />
         )}
       </AnimatePresence>
     </section>
