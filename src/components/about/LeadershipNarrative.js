@@ -101,7 +101,7 @@ export default function LeadershipNarrative({ section }) {
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1F1F3] text-[#040617] transition hover:bg-[#FFD900]"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1F1F3] text-[#040617] transition hover:bg-[#F3AF19]"
                   >
                     <X className="h-5 w-5" />
                   </button>

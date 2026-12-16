@@ -27,9 +27,9 @@ function BackgroundGrid() {
           {Array.from({ length: 64 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />))}
         </div>
       </div>
-      <div className="absolute left-[3%] top-[6%] text-[40px] text-[#F7D534]">✦</div>
-      <div className="absolute right-[20%] top-[24%] text-[40px] text-[#F7D534]">✦</div>
-      <div className="absolute right-[18%] bottom-[22%] text-[40px] text-[#F7D534]">✦</div>
+      <div className="absolute left-[3%] top-[6%] text-[40px] text-[#F3AF19]">✦</div>
+      <div className="absolute right-[20%] top-[24%] text-[40px] text-[#F3AF19]">✦</div>
+      <div className="absolute right-[18%] bottom-[22%] text-[40px] text-[#F3AF19]">✦</div>
     </div>
   );
 }
@@ -63,7 +63,7 @@ export default function SecretaryManager() {
         <motion.h2
           initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.65 }}
-          className="text-[40px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#040617] sm:text-[52px] lg:text-[64px]"
+          className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
           style={inter}
         >
           Secretary Managers

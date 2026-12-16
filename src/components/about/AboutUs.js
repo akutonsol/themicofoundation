@@ -67,7 +67,7 @@ export default function AboutUs() {
         <motion.h1
           initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.7 }}
-          className="text-center text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#040617] sm:text-[48px] lg:text-[64px]"
+          className="text-center text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
           style={inter}
         >
           {content.heading}
@@ -89,7 +89,7 @@ export default function AboutUs() {
           <div className="mt-14 flex justify-center">
             <Link
               href={content.buttonLink}
-              className="inline-flex items-center gap-3 rounded-[18px] bg-[#FFD900] px-8 py-5 text-[17px] font-semibold text-[#040617] transition hover:scale-[1.02]"
+              className="inline-flex items-center gap-3 rounded-full bg-[#F3AF19] px-8 py-4 text-[17px] font-bold text-[#0B1B36] shadow-[0_10px_24px_rgba(243,175,25,0.3)] transition hover:-translate-y-0.5 hover:bg-[#FFC53D]"
               style={inter}
             >
               {content.buttonText}

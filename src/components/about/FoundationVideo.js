@@ -24,8 +24,8 @@ function BackgroundGrid() {
           ))}
         </div>
       </div>
-      <div className="absolute left-[5%] bottom-[12%] text-[42px] text-[#FFD900]">✦</div>
-      <div className="absolute right-[8%] top-[14%] text-[42px] text-[#FFD900]">✦</div>
+      <div className="absolute left-[5%] bottom-[12%] text-[42px] text-[#F3AF19]">✦</div>
+      <div className="absolute right-[8%] top-[14%] text-[42px] text-[#F3AF19]">✦</div>
     </div>
   );
 }
@@ -54,7 +54,7 @@ export default function FoundationVideo() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-[#040617] px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
+    <section className="relative overflow-hidden bg-[#0B1B36] px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
       <BackgroundGrid />
 
       <div className="relative mx-auto max-w-[1650px]">
@@ -63,7 +63,7 @@ export default function FoundationVideo() {
             <motion.h2
               initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.65 }}
-              className="text-[72px] font-semibold leading-[0.9] tracking-[-0.08em] text-white sm:text-[110px] lg:text-[150px]"
+              className="text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[56px]"
               style={inter}
             >
               {content.heading}
@@ -72,7 +72,7 @@ export default function FoundationVideo() {
               <motion.p
                 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.65, delay: 0.08 }}
-                className="mt-4 text-[18px] font-medium tracking-[-0.01em] text-white/50 sm:text-[20px]"
+                className="mt-4 text-[16px] font-medium tracking-[-0.01em] text-[#F3AF19] sm:text-[18px]"
                 style={inter}
               >
                 {content.headingNarrative}
@@ -89,12 +89,12 @@ export default function FoundationVideo() {
               <button
                 onClick={() => setIsPlaying(true)}
                 aria-label="Watch the Foundation video"
-                className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FFD900] text-[#040617] transition hover:scale-[1.04]"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F3AF19] text-[#0B1B36] transition hover:scale-[1.04] hover:bg-[#FFC53D]"
               >
                 <Play className="ml-1 h-7 w-7 fill-current" />
               </button>
             )}
-            <p className="max-w-[760px] text-left text-[22px] leading-[1.6] tracking-[-0.03em] text-white/70 sm:text-[26px] lg:text-[30px]" style={inter}>
+            <p className="max-w-[760px] text-left text-[18px] leading-[1.7] tracking-[-0.03em] text-white/75 sm:text-[20px] lg:text-[22px]" style={inter}>
               {content.subheading}
             </p>
           </motion.div>

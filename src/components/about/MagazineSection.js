@@ -114,18 +114,18 @@ function MagazineReader({ magazine, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[9999] flex flex-col"
-      style={{ background: "rgba(4,6,23,0.97)" }}
+      style={{ background: "rgba(11,27,54,0.97)" }}
     >
       <style>{`
-        .mag-thumb:hover { opacity: 1 !important; border-color: #FFD900 !important; }
-        .mag-thumb.active { border-color: #FFD900 !important; opacity: 1 !important; }
+        .mag-thumb:hover { opacity: 1 !important; border-color: #F3AF19 !important; }
+        .mag-thumb.active { border-color: #F3AF19 !important; opacity: 1 !important; }
         @media (max-width: 768px) { .mag-sidebar { display: none !important; } }
       `}</style>
 
       {/* Top bar */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"16px 24px", borderBottom:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
         <div style={{ display:"flex", alignItems:"center", gap:"12px" }}>
-          <BookOpen size={18} color="#FFD900" />
+          <BookOpen size={18} color="#F3AF19" />
           <div>
             <p style={{ ...inter, fontSize:"14px", fontWeight:600, color:"#FFFFFF", margin:0 }}>{magazine.title}</p>
             {magazine.issue && <p style={{ ...inter, fontSize:"12px", color:"rgba(255,255,255,0.4)", margin:0 }}>{magazine.issue}</p>}
@@ -159,7 +159,7 @@ function MagazineReader({ magazine, onClose }) {
           <button
             onClick={toggleFullscreen}
             title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-            style={{ background: isFullscreen ? "rgba(255,217,0,0.2)" : "rgba(255,255,255,0.08)", border:"none", borderRadius:"8px", padding:"8px", cursor:"pointer", color: isFullscreen ? "#FFD900" : "white", display:"flex" }}>
+            style={{ background: isFullscreen ? "rgba(243,175,25,0.2)" : "rgba(255,255,255,0.08)", border:"none", borderRadius:"8px", padding:"8px", cursor:"pointer", color: isFullscreen ? "#F3AF19" : "white", display:"flex" }}>
             <Maximize2 size={16} />
           </button>
 
@@ -183,7 +183,7 @@ function MagazineReader({ magazine, onClose }) {
               key={i}
               className={`mag-thumb ${i === currentPage ? "active" : ""}`}
               onClick={() => goTo(i, i > currentPage ? 1 : -1)}
-              style={{ background:"none", border:`2px solid ${i === currentPage ? "#FFD900" : "rgba(255,255,255,0.1)"}`, borderRadius:"6px", padding:"2px", cursor:"pointer", opacity: i === currentPage ? 1 : 0.5, transition:"all 0.2s", overflow:"hidden" }}>
+              style={{ background:"none", border:`2px solid ${i === currentPage ? "#F3AF19" : "rgba(255,255,255,0.1)"}`, borderRadius:"6px", padding:"2px", cursor:"pointer", opacity: i === currentPage ? 1 : 0.5, transition:"all 0.2s", overflow:"hidden" }}>
               <img src={page.url} alt={`Page ${i + 1}`} style={{ width:"100%", aspectRatio:"3/4", objectFit:"cover", display:"block", borderRadius:"4px" }} />
               <p style={{ ...inter, fontSize:"10px", color:"rgba(255,255,255,0.5)", textAlign:"center", margin:"4px 0 0" }}>{i + 1}</p>
             </button>
@@ -256,7 +256,7 @@ function MagazineReader({ magazine, onClose }) {
       {/* Bottom progress bar */}
       <div style={{ height:"3px", background:"rgba(255,255,255,0.06)", flexShrink:0 }}>
         <motion.div
-          style={{ height:"100%", background:"#FFD900", borderRadius:"2px" }}
+          style={{ height:"100%", background:"#F3AF19", borderRadius:"2px" }}
           animate={{ width:`${((currentPage + 1) / totalPages) * 100}%` }}
           transition={{ duration:0.3 }}
         />
@@ -284,12 +284,12 @@ function MagazineCard({ magazine, onClick }) {
         />
         <div style={{ position:"absolute", inset:0, background:"rgba(4,6,23,0.6)", display:"flex", alignItems:"center", justifyContent:"center", opacity:0, transition:"opacity 0.3s" }}
           className="mag-hover-overlay">
-          <div style={{ background:"#FFD900", borderRadius:"50%", width:"56px", height:"56px", display:"flex", alignItems:"center", justifyContent:"center" }}>
+          <div style={{ background:"#F3AF19", borderRadius:"50%", width:"56px", height:"56px", display:"flex", alignItems:"center", justifyContent:"center" }}>
             <BookOpen size={24} color="#040617" />
           </div>
         </div>
         {magazine.pages.length > 0 && (
-          <div style={{ position:"absolute", top:"12px", right:"12px", background:"#FFD900", borderRadius:"100px", padding:"4px 10px" }}>
+          <div style={{ position:"absolute", top:"12px", right:"12px", background:"#F3AF19", borderRadius:"100px", padding:"4px 10px" }}>
             <span style={{ ...inter, fontSize:"11px", fontWeight:700, color:"#040617" }}>{magazine.pages.length} pages</span>
           </div>
         )}
@@ -350,11 +350,11 @@ export default function MagazineSection() {
           viewport={{ once:true }} transition={{ duration:0.6 }}
           style={{ display:"flex", alignItems:"flex-end", justifyContent:"space-between", gap:"32px", marginBottom:"clamp(40px,6vw,64px)", maxWidth:"1650px", margin:"0 auto clamp(40px,6vw,64px)" }}>
           <div>
-            <p style={{ ...inter, fontSize:"12px", fontWeight:600, letterSpacing:"0.18em", textTransform:"uppercase", color:"#6F7181", margin:"0 0 12px", display:"flex", alignItems:"center", gap:"10px" }}>
-              <span style={{ display:"block", width:"28px", height:"1px", background:"#040617" }} />
+            <p style={{ ...inter, fontSize:"13px", fontWeight:700, letterSpacing:"0.22em", textTransform:"uppercase", color:"#C98A06", margin:"0 0 14px", display:"flex", alignItems:"center", gap:"12px" }}>
+              <span style={{ display:"block", width:"32px", height:"2px", background:"#F3AF19" }} />
               Publications
             </p>
-            <h2 style={{ ...inter, fontSize:"clamp(48px,6vw,88px)", fontWeight:600, color:"#040617", margin:0, lineHeight:0.92, letterSpacing:"-0.04em" }}>
+            <h2 style={{ ...inter, fontSize:"clamp(30px,3vw,44px)", fontWeight:600, color:"#0B1B36", margin:0, lineHeight:1.1, letterSpacing:"-0.03em" }}>
               Annual Reports
             </h2>
           </div>
