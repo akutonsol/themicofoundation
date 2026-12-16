@@ -6,7 +6,9 @@ import { motion } from 'framer-motion'
 const font = { fontFamily: "'Manrope', 'Lato', sans-serif" }
 
 // The explainer video in a small round frame that sits on the artwork.
-// It starts by itself, without sound (browsers require that); the speaker button turns the sound on.
+// It starts by itself, with sound if the browser allows it (otherwise silently). When it reaches
+// the end it plays again from the start without sound, and keeps looping silently. The speaker
+// button restarts it with sound; after that play it goes back to looping silently.
 function CircleVideo({ src, poster, x, y, size }) {
   const ref = useRef(null)
   const [muted, setMuted] = useState(true)
@@ -31,6 +33,15 @@ function CircleVideo({ src, poster, x, y, size }) {
     if (muted) { video.muted = false; video.currentTime = 0; video.play().catch(() => {}); setMuted(false) }
     else { video.muted = true; setMuted(true) }
   }
+  // Loop silently after each full play (a native `loop` would never fire `ended`, so we restart here).
+  const replaySilently = () => {
+    const video = ref.current
+    if (!video) return
+    video.muted = true
+    setMuted(true)
+    video.currentTime = 0
+    video.play().catch(() => setPlaying(false))
+  }
   const togglePlay = () => {
     const video = ref.current
     if (video.paused || video.ended) video.play().catch(() => {})
@@ -48,7 +59,7 @@ function CircleVideo({ src, poster, x, y, size }) {
       onClick={togglePlay}
     >
       <video ref={ref} playsInline preload="auto" poster={poster || undefined} src={src}
-        onVolumeChange={e => setMuted(e.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onVolumeChange={e => setMuted(e.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={e => { if (!e.currentTarget.ended) setPlaying(false) }} onEnded={replaySilently}
         aria-label="Explainer video"
         style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }} />
       {!playing && (
