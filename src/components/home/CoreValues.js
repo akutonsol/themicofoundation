@@ -5,13 +5,13 @@ import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'fr
 const foundationLogo = "/images/home/the_mico_foundation.png"
 
 const values = [
-  { iconKey: 'commitment',   accent: 'green', title: 'Commitment',        desc: "Loyal to our mission and dedicated to the Foundation's long-term goals." },
+  { iconKey: 'commitment',   accent: 'ink', title: 'Commitment',        desc: "Loyal to our mission and dedicated to the Foundation's long-term goals." },
   { iconKey: 'truth',        accent: 'gold',  title: 'Truth',             desc: 'Transparent and honest in all our communications and decisions.' },
-  { iconKey: 'integrity',    accent: 'green', title: 'Integrity & Ethics', desc: 'Upholding the highest standards of moral conduct in everything we do.' },
+  { iconKey: 'integrity',    accent: 'ink', title: 'Integrity & Ethics', desc: 'Upholding the highest standards of moral conduct in everything we do.' },
   { iconKey: 'transparency', accent: 'gold',  title: 'Transparency',      desc: 'Open and accountable in how we manage and report on our activities.' },
-  { iconKey: 'innovation',   accent: 'green', title: 'Innovation',        desc: 'Embracing new ideas and approaches to advance our mission.' },
+  { iconKey: 'innovation',   accent: 'ink', title: 'Innovation',        desc: 'Embracing new ideas and approaches to advance our mission.' },
   { iconKey: 'partnership',  accent: 'gold',  title: 'Partnership',       desc: 'Building strong relationships with stakeholders to achieve shared goals.' },
-  { iconKey: 'service',      accent: 'green', title: 'Service',           desc: 'Dedicated to serving our community with excellence and care.' },
+  { iconKey: 'service',      accent: 'ink', title: 'Service',           desc: 'Dedicated to serving our community with excellence and care.' },
   { iconKey: 'respect',      accent: 'gold',  title: 'Respect',           desc: 'Valuing the dignity and worth of every individual we serve.' },
 ]
 
@@ -23,10 +23,10 @@ const items = [
   ...values.slice(LOGO_AT),
 ]
 
-// Jamaican-inspired palette: green and gold accents
+// Foundation palette: navy ink and gold, alternating card to card
 const ACCENTS = {
-  green: { bar: '#1A8C4A', badgeBg: 'linear-gradient(135deg, #2BA85C 0%, #137A3E 100%)', badgeIcon: '#FFFFFF', glow: 'rgba(26,140,74,0.14)' },
-  gold:  { bar: '#F5B700', badgeBg: 'linear-gradient(135deg, #FFE36B 0%, #F5B700 100%)', badgeIcon: '#040617', glow: 'rgba(245,183,0,0.16)' },
+  ink:  { ring: 'rgba(4,6,23,0.55)',  badgeBg: 'linear-gradient(135deg, #1B2040 0%, #040617 100%)', badgeIcon: '#FFD900', glow: 'rgba(4,6,23,0.08)' },
+  gold: { ring: 'rgba(243,175,25,0.75)', badgeBg: 'linear-gradient(135deg, #FFE36B 0%, #F3AF19 100%)', badgeIcon: '#040617', glow: 'rgba(243,175,25,0.16)' },
 }
 
 const inter = { fontFamily: "'Manrope', sans-serif" }
@@ -49,17 +49,13 @@ function ValueIcon({ name, size = 26 }) {
 function ValueCard({ value, number }) {
   const a = ACCENTS[value.accent] || ACCENTS.gold
   return (
-    <div className="cv-card">
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: a.bar }} />
-      <div style={{ position: 'absolute', top: '-50px', right: '-50px', width: '160px', height: '160px', borderRadius: '50%', background: `radial-gradient(circle, ${a.glow} 0%, rgba(0,0,0,0) 70%)`, pointerEvents: 'none' }} />
+    <div className="cv-card" style={{ '--cv-ring': a.ring, background: `radial-gradient(circle at 50% 0%, ${a.glow} 0%, rgba(255,255,255,0) 60%), #FFFFFF` }}>
       <span className="cv-number" aria-hidden="true">{number}</span>
       <div className="cv-badge" style={{ background: a.badgeBg, color: a.badgeIcon }}>
-        <ValueIcon name={value.iconKey} size={32} />
+        <ValueIcon name={value.iconKey} size={28} />
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <p style={{ ...inter, fontSize: '25px', fontWeight: 700, color: '#040617', letterSpacing: '-0.4px', lineHeight: '31px', margin: 0 }}>{value.title}</p>
-        <p style={{ ...inter, fontSize: '16px', fontWeight: 400, color: '#5A5C6B', letterSpacing: '0.1px', lineHeight: '25px', margin: 0 }}>{value.desc}</p>
-      </div>
+      <p className="cv-title" style={inter}>{value.title}</p>
+      <p className="cv-desc" style={inter}>{value.desc}</p>
     </div>
   )
 }
@@ -132,21 +128,24 @@ export default function CoreValues() {
         .cv-viewport { width: 100%; }
         .cv-viewport.cv-free { overflow-x: auto; scrollbar-width: none; }
         .cv-viewport.cv-free::-webkit-scrollbar { display: none; }
-        .cv-track { display: flex; align-items: stretch; gap: clamp(14px, 1.6vw, 24px); width: max-content; padding: 14px clamp(24px, 4vw, 64px) 22px; will-change: transform; }
-        .cv-slot { width: clamp(264px, 24vw, 360px); flex-shrink: 0; display: flex; }
-        .cv-card, .cv-logo { width: 100%; min-height: 300px; }
-        .cv-card { position: relative; background: #FFFFFF; border: 1px solid rgba(4,6,23,0.07); border-radius: 22px; padding: 30px 28px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; box-shadow: var(--shadow-2); transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
-        .cv-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-4); border-color: rgba(255,217,0,0.6); }
+        .cv-track { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 24px); width: max-content; padding: 14px clamp(24px, 4vw, 64px) 22px; will-change: transform; }
+        /* Circular cards: every card is a perfect circle with its content centred inside. */
+        .cv-slot { width: clamp(290px, 22vw, 340px); flex-shrink: 0; display: flex; }
+        .cv-card, .cv-logo { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; }
+        .cv-card { position: relative; border: 2px solid var(--cv-ring); padding: 0 15%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; overflow: hidden; box-shadow: var(--shadow-2); transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
+        .cv-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-4); }
         .cv-card:hover .cv-badge { transform: scale(1.06); }
-        .cv-badge { display: inline-flex; align-items: center; justify-content: center; width: 62px; height: 62px; border-radius: 18px; flex-shrink: 0; box-shadow: 0 6px 16px rgba(10,13,18,0.12); transition: transform 0.25s ease; }
-        .cv-number { position: absolute; top: 22px; right: 24px; font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: rgba(4,6,23,0.22); }
-        .cv-logo { background: linear-gradient(160deg, #040617 0%, #11152e 100%); border: 1px solid #040617; border-radius: 22px; padding: 20px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-3); }
+        .cv-badge { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; margin-bottom: 4px; box-shadow: 0 6px 16px rgba(10,13,18,0.14); transition: transform 0.25s ease; }
+        .cv-title { font-size: clamp(20px, 1.5vw, 23px); font-weight: 700; color: #040617; letter-spacing: -0.3px; line-height: 1.25; margin: 0; }
+        .cv-desc { font-size: 15px; font-weight: 400; color: #5A5C6B; line-height: 1.5; margin: 0; }
+        .cv-number { position: absolute; top: 7%; left: 50%; transform: translateX(-50%); font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: rgba(4,6,23,0.3); }
+        .cv-logo { background: #FFFFFF; border: 3px solid #F3AF19; padding: 12%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-3); }
         .cv-progress { width: min(360px, 60vw); height: 4px; border-radius: 4px; background: rgba(4,6,23,0.08); margin: 0 auto; overflow: hidden; }
-        .cv-progress > span { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, #1A8C4A 0%, #F5B700 100%); }
+        .cv-progress > span { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, #F3AF19 0%, #FFD900 100%); }
         .cv-hint { text-align: center; margin: 10px 0 0; font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8C99; }
         @media (max-width: 768px) {
-          .cv-card, .cv-logo { min-height: 280px; }
-          .cv-card { padding: 26px 24px; }
+          .cv-slot { width: 290px; }
+          .cv-desc { font-size: 14px; }
         }
       `}</style>
 
@@ -159,7 +158,7 @@ export default function CoreValues() {
             transition={{ duration: 0.5 }}
           >
             <h2 style={{ ...inter, fontSize: 'clamp(34px, 4vw, 54px)', fontWeight: 700, color: '#040617', letterSpacing: '-0.5px', lineHeight: 1.1, margin: '0 0 10px' }}>
-              Core <span style={{ color: '#1A8C4A' }}>Values</span>
+              Core <span style={{ color: '#F3AF19' }}>Values</span>
             </h2>
             <p style={{ ...inter, fontSize: 'clamp(15px, 1vw, 18px)', color: '#6F7181', margin: '0 auto', maxWidth: '620px', lineHeight: 1.6 }}>
               The principles that guide how we lead, serve, and steward The Mico&apos;s legacy.
