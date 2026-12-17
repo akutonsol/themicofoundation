@@ -120,7 +120,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
             <div style={{ display: "flex", gap: "8px", marginLeft: "auto" }}>
               {picks.map(n => (
                 <button key={n} type="button" onClick={() => set(n)} disabled={locked}
-                  style={{ ...inter, padding: "8px 14px", borderRadius: "100px", border: "1px solid " + (blocks === n ? "#040617" : "#E5E6EB"), background: blocks === n ? "#040617" : "transparent", color: blocks === n ? "#F3AF19" : "#040617", fontSize: "14px", fontWeight: 600, cursor: locked ? "not-allowed" : "pointer" }}>
+                  style={{ ...inter, padding: "8px 14px", borderRadius: "100px", border: "1px solid " + (blocks === n ? "#0B1B36" : "#E5E6EB"), background: blocks === n ? "#0B1B36" : "transparent", color: blocks === n ? "#F3AF19" : "#040617", fontSize: "14px", fontWeight: 600, cursor: locked ? "not-allowed" : "pointer" }}>
                   {n}
                 </button>
               ))}
