@@ -7,7 +7,7 @@ import { client } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-const currencies = ["USD", "JM", "GBP", "CAN"];
+const currencies = ["USD", "JMD", "GBP", "CAN"];
 const countries = ["Jamaica", "United States", "Canada", "United Kingdom", "Other"];
 
 const paymentMethods = [
@@ -44,7 +44,7 @@ function Field({ label, required, placeholder, type = "text", value, onChange, e
 function InfoBox({ title, items }) {
   return (
     <motion.div key={title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }}
-      style={{ background: "#FFF7CC", border: "1px solid rgba(243,175,25,0.45)", borderRadius: 18, padding: 24 }}>
+      style={{ background: "#FDF3DC", border: "1px solid rgba(243,175,25,0.45)", borderRadius: 18, padding: 24 }}>
       <h3 style={{ ...inter, fontSize: 20, fontWeight: 700, color: "#040617", margin: "0 0 18px" }}>{title}</h3>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {items.map((item, i) => (
@@ -162,7 +162,7 @@ export default function PledgePage() {
 
   return (
     <main style={{ background: "#FAF9F6" }}>
-      <section style={{ width: "100%", padding: "64px 72px 96px" }}>
+      <section className="pledge-section" style={{ width: "100%" }}>
         <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 48, alignItems: "start" }} className="pledge-grid">
 
           {/* LEFT — Project Overview */}
@@ -187,13 +187,13 @@ export default function PledgePage() {
 
           {/* RIGHT — Form */}
           <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}
-            style={{ background: "#FFFFFF", border: "1px solid rgba(4,6,23,0.07)", borderRadius: 30, padding: 38, boxShadow: "var(--shadow-3)" }}>
+            className="pledge-card" style={{ background: "#FFFFFF", border: "1px solid rgba(4,6,23,0.07)", borderRadius: 30, boxShadow: "var(--shadow-3)" }}>
 
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
               <img src="/images/home/the_mico_foundation.png" alt="The Mico Foundation" style={{ height: 64, width: "auto" }} />
             </div>
 
-            <h2 style={{ ...inter, fontSize: 38, fontWeight: 700, letterSpacing: "-0.05em", color: "#040617", margin: "0 0 8px" }}>Pledge Form</h2>
+            <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 700, letterSpacing: "-0.05em", color: "#040617", margin: "0 0 8px" }}>Pledge Form</h2>
             <p style={{ ...inter, fontSize: 17, color: "#6F7181", margin: "0 0 30px" }}>Choose your pledge amount, donation method, and banking location.</p>
 
             {submitted ? (
@@ -284,7 +284,7 @@ export default function PledgePage() {
                       const active = method === item.id;
                       return (
                         <button key={item.id} type="button" onClick={() => setMethod(item.id)}
-                          style={{ ...inter, minHeight: 96, border: `1px solid ${active ? "#F3AF19" : "rgba(4,6,23,0.07)"}`, borderRadius: 16, background: active ? "#FFF7CC" : "#FFFDF9", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", color: "#040617", fontWeight: 700, textAlign: "center", boxShadow: active ? "none" : "var(--shadow-2)", transition: "border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard)" }}>
+                          style={{ ...inter, minHeight: 96, border: `1px solid ${active ? "#F3AF19" : "rgba(4,6,23,0.07)"}`, borderRadius: 16, background: active ? "#FDF3DC" : "#FFFDF9", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", color: "#040617", fontWeight: 700, textAlign: "center", boxShadow: active ? "none" : "var(--shadow-2)", transition: "border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard)" }}>
                           <Icon size={26} />
                           <span style={{ fontSize: 12 }}>{item.label}</span>
                         </button>
@@ -293,7 +293,7 @@ export default function PledgePage() {
                   </div>
                 </div>
 
-                <div style={{ marginTop: 34, display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 24, alignItems: "start" }}>
+                <div className="pledge-summary" style={{ marginTop: 34, display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 24, alignItems: "start" }}>
                   <div>
                     <p style={{ ...inter, fontSize: 15, fontWeight: 800, color: "#040617", margin: "0 0 10px" }}>Amount Pledged</p>
                     <p style={{ ...inter, fontSize: 36, fontWeight: 800, color: "#040617", margin: 0 }}>{formattedAmount}</p>
@@ -325,9 +325,18 @@ export default function PledgePage() {
       </section>
 
       <style>{`
+        .pledge-section { padding: 64px 72px 96px; }
+        .pledge-card { padding: 38px; }
+        .pledge-grid > * { min-width: 0; }
         @media (max-width: 1100px) {
+          .pledge-section { padding: 48px 40px 80px; }
           .pledge-grid { grid-template-columns: 1fr !important; }
           .pledge-grid > div:first-child { position: relative !important; top: auto !important; }
+        }
+        @media (max-width: 640px) {
+          .pledge-section { padding: 32px 20px 64px; }
+          .pledge-card { padding: 24px 20px; border-radius: 22px !important; }
+          .pledge-summary { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </main>
