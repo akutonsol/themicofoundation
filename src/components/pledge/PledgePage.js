@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useId } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Banknote, Check, CreditCard, Landmark, Mail, MapPin, Phone, Wallet } from "lucide-react";
 import { client } from "@/sanity/lib/sanity";
@@ -26,14 +26,16 @@ const staticProject = {
   description: "Support the restoration of Buxton College, a historic landmark dedicated to education, heritage, and community impact. Your pledge helps preserve this important space for future generations.",
 };
 
-function Field({ label, required, placeholder, type = "text", value, onChange, error }) {
+function Field({ label, required, placeholder, type = "text", value, onChange, error, autoComplete }) {
   const [focused, setFocused] = useState(false);
+  const id = useId();
   return (
     <div>
-      <label style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 600, color: "#040617" }}>
+      <label htmlFor={id} style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 600, color: "#040617" }}>
         {label} {required && <span style={{ color: "#E11D48" }}>*</span>}
       </label>
-      <input type={type} placeholder={placeholder} value={value} onChange={onChange}
+      <input id={id} type={type} placeholder={placeholder} value={value} onChange={onChange} autoComplete={autoComplete}
+        aria-required={required ? "true" : undefined} aria-invalid={error ? "true" : undefined}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         style={{ ...inter, width: "100%", height: 54, border: `1px solid ${error ? '#EF4444' : focused ? '#f3af19' : 'rgba(4,6,23,0.07)'}`, borderRadius: 12, background: "#FFFDF9", padding: "0 16px", fontSize: 16, color: "#040617", outline: "none", boxShadow: focused && !error ? "0 0 0 3px rgba(243,175,25,0.15)" : "none", transition: "border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard)" }} />
       {error && <span style={{ ...inter, fontSize: 13, color: '#EF4444', marginTop: 4, display: 'block' }}>{error}</span>}
@@ -210,10 +212,15 @@ export default function PledgePage() {
             ) : (
               <>
                 <div>
-                  <p style={{ ...inter, color: "#0B1B36", fontSize: 15, fontWeight: 700, margin: "0 0 12px" }}>Choose currency type</p>
-                  <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+                  <p id="pledge-currency-label" style={{ ...inter, color: "#0B1B36", fontSize: 15, fontWeight: 700, margin: "0 0 12px" }}>Choose currency type</p>
+                  <div role="group" aria-labelledby="pledge-currency-label" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                     {currencies.map(item => (
-                      <button key={item} type="button" onClick={() => setCurrency(item)}
+                      <button key={item} type="button" aria-pressed={currency === item}
+                        onClick={() => {
+                          // A figure in one currency means something very different in another, so the donor enters it again
+                          if (item !== currency) { setAmount(""); setErrors(prev => ({ ...prev, amount: "" })); }
+                          setCurrency(item);
+                        }}
                         style={{ ...inter, height: 42, padding: "0 18px", borderRadius: 999, border: "1px solid #E5E6EB", background: currency === item ? "#0B1B36" : "#F3F4F6", color: currency === item ? "#FFFFFF" : "#040617", fontWeight: 700, cursor: "pointer" }}>
                         {item}
                       </button>
@@ -223,8 +230,8 @@ export default function PledgePage() {
 
                 {projects.length > 1 && (
                   <div style={{ marginTop: 28 }}>
-                    <label style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Select a project to support: <span style={{ color: "#E11D48" }}>*</span></label>
-                    <select value={projIdx} onChange={e => setProjIdx(Number(e.target.value))}
+                    <label htmlFor="pledge-project" style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Select a project to support: <span style={{ color: "#E11D48" }}>*</span></label>
+                    <select id="pledge-project" value={projIdx} onChange={e => setProjIdx(Number(e.target.value))}
                       style={{ ...inter, width: "100%", height: 60, borderRadius: 12, border: "2px solid #F3AF19", background: "#FFFDF9", padding: "0 16px", fontSize: 18, fontWeight: 600, color: "#040617", outline: "none", cursor: "pointer" }}>
                       {projects.map((p, i) => <option key={i} value={i}>{p.title}</option>)}
                     </select>
@@ -232,10 +239,10 @@ export default function PledgePage() {
                 )}
 
                 <div style={{ marginTop: 28 }}>
-                  <label style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Make your pledge or donation by entering an Amount</label>
+                  <label htmlFor="pledge-amount" style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Make your pledge or donation by entering an Amount</label>
                   <div style={{ display: "flex", alignItems: "center", border: `2px solid ${errors.amount ? '#EF4444' : '#F3AF19'}`, borderRadius: 14, overflow: "hidden", background: "#FFFDF9" }}>
                     <span style={{ ...inter, padding: "0 18px", fontSize: 22, fontWeight: 800, color: "#040617", borderRight: "1px solid #E5E6EB" }}>{currency}</span>
-                    <input type="number" value={amount} onChange={e => { setAmount(e.target.value); setErrors(prev => ({ ...prev, amount: '' })) }}
+                    <input id="pledge-amount" type="number" inputMode="decimal" min="0" step="0.01" placeholder="Enter amount" aria-required="true" aria-invalid={errors.amount ? "true" : undefined} value={amount} onChange={e => { setAmount(e.target.value); setErrors(prev => ({ ...prev, amount: '' })) }}
                       style={{ ...inter, width: "100%", height: 64, border: "none", outline: "none", background: "transparent", padding: "0 18px", fontSize: 28, fontWeight: 800, color: "#040617" }} />
                   </div>
                   {errors.amount && <span style={{ ...inter, fontSize: 13, color: '#EF4444', marginTop: 4, display: 'block' }}>{errors.amount}</span>}
@@ -248,26 +255,26 @@ export default function PledgePage() {
                   <h3 style={{ ...inter, fontSize: 24, fontWeight: 800, color: "#040617", margin: "0 0 8px", textTransform: "uppercase" }}>Personal Info</h3>
                   <p style={{ ...inter, fontSize: 16, color: "#6F7181", margin: "0 0 26px" }}>Complete and submit the form below to reflect your donation or pledge.</p>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
-                    <Field label="First Name:" required placeholder="First Name" value={form.firstName} onChange={update('firstName')} error={errors.firstName} />
-                    <Field label="Last Name:" placeholder="Last Name" value={form.lastName} onChange={update('lastName')} />
-                    <Field label="Email Address:" required placeholder="Email Address" type="email" value={form.email} onChange={update('email')} error={errors.email} />
-                    <Field label="Donor Phone Number:" required placeholder="Phone Number" value={form.phone} onChange={update('phone')} error={errors.phone} />
+                    <Field label="First Name:" required autoComplete="given-name" placeholder="First Name" value={form.firstName} onChange={update('firstName')} error={errors.firstName} />
+                    <Field label="Last Name:" autoComplete="family-name" placeholder="Last Name" value={form.lastName} onChange={update('lastName')} />
+                    <Field label="Email Address:" required autoComplete="email" placeholder="Email Address" type="email" value={form.email} onChange={update('email')} error={errors.email} />
+                    <Field label="Donor Phone Number:" required autoComplete="tel" placeholder="Phone Number" type="tel" value={form.phone} onChange={update('phone')} error={errors.phone} />
                   </div>
                 </div>
 
                 <div style={{ marginTop: 26, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
                   <div>
-                    <label style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Select your country and follow the banking instructions:{"\u00a0"}<span style={{ color: "#E11D48" }}>*</span></label>
-                    <select value={country} onChange={e => setCountry(e.target.value)}
+                    <label htmlFor="pledge-country" style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Select your country and follow the banking instructions:{"\u00a0"}<span style={{ color: "#E11D48" }}>*</span></label>
+                    <select id="pledge-country" value={country} onChange={e => setCountry(e.target.value)}
                       style={{ ...inter, width: "100%", height: 54, border: "none", borderRadius: 12, background: "#F3AF19", padding: "0 16px", fontSize: 16, fontWeight: 700, color: "#040617", outline: "none" }}>
                       {countries.map(item => <option key={item}>{item}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label style={{ ...inter, display: "block", marginBottom: 14, fontSize: 15, fontWeight: 700, color: "#040617" }}>I will fulfil this commitment within</label>
-                    <div style={{ display: "flex", gap: 14 }}>
+                    <p id="pledge-commitment-label" style={{ ...inter, display: "block", marginBottom: 14, fontSize: 15, fontWeight: 700, color: "#040617" }}>I will fulfil this commitment within</p>
+                    <div role="group" aria-labelledby="pledge-commitment-label" style={{ display: "flex", gap: 14 }}>
                       {["30 Days", "60 Days"].map(item => (
-                        <button key={item} type="button" onClick={() => setCommitment(item)}
+                        <button key={item} type="button" aria-pressed={commitment === item} onClick={() => setCommitment(item)}
                           style={{ ...inter, height: 42, padding: "0 16px", borderRadius: 999, border: "1px solid #E5E6EB", background: commitment === item ? "#0B1B36" : "#F3F4F6", color: commitment === item ? "#FFFFFF" : "#040617", fontWeight: 700, cursor: "pointer" }}>
                           {item}
                         </button>
@@ -277,15 +284,15 @@ export default function PledgePage() {
                 </div>
 
                 <div style={{ marginTop: 34 }}>
-                  <h3 style={{ ...inter, fontSize: 20, fontWeight: 800, color: "#040617", margin: "0 0 16px" }}>Choose Payment Method</h3>
-                  <div className="pledge-methods" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(92px, 1fr))", gap: 12 }}>
+                  <h3 id="pledge-method-label" style={{ ...inter, fontSize: 20, fontWeight: 800, color: "#040617", margin: "0 0 16px" }}>Choose Payment Method</h3>
+                  <div className="pledge-methods" role="group" aria-labelledby="pledge-method-label" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(92px, 1fr))", gap: 12 }}>
                     {paymentMethods.map(item => {
                       const Icon = item.icon;
                       const active = method === item.id;
                       return (
-                        <button key={item.id} type="button" onClick={() => setMethod(item.id)}
+                        <button key={item.id} type="button" aria-pressed={active} onClick={() => setMethod(item.id)}
                           style={{ ...inter, minHeight: 96, border: `1px solid ${active ? "#F3AF19" : "rgba(4,6,23,0.07)"}`, borderRadius: 16, background: active ? "#FDF3DC" : "#FFFDF9", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", color: "#040617", fontWeight: 700, textAlign: "center", boxShadow: active ? "none" : "var(--shadow-2)", transition: "border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard)" }}>
-                          <Icon size={26} />
+                          <Icon size={26} aria-hidden="true" />
                           <span style={{ fontSize: 12 }}>{item.label}</span>
                         </button>
                       );
