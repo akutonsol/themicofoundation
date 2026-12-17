@@ -7,7 +7,7 @@ import { client } from "@/sanity/lib/sanity";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
-const currencies = ["USD", "JMD", "GBP", "CAN"];
+const currencies = ["USD", "JMD", "GBP", "CAD"];
 const countries = ["Jamaica", "United States", "Canada", "United Kingdom", "Other"];
 
 const paymentMethods = [
@@ -210,7 +210,7 @@ export default function PledgePage() {
             ) : (
               <>
                 <div>
-                  <p style={{ ...inter, color: "#E11D48", fontSize: 15, fontWeight: 600, margin: "0 0 12px" }}>Choose currency type</p>
+                  <p style={{ ...inter, color: "#0B1B36", fontSize: 15, fontWeight: 700, margin: "0 0 12px" }}>Choose currency type</p>
                   <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                     {currencies.map(item => (
                       <button key={item} type="button" onClick={() => setCurrency(item)}
@@ -257,7 +257,7 @@ export default function PledgePage() {
 
                 <div style={{ marginTop: 26, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
                   <div>
-                    <label style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Select Your Country And Follow Banking Instruction: *</label>
+                    <label style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Select your country and follow the banking instructions:{"\u00a0"}<span style={{ color: "#E11D48" }}>*</span></label>
                     <select value={country} onChange={e => setCountry(e.target.value)}
                       style={{ ...inter, width: "100%", height: 54, border: "none", borderRadius: 12, background: "#F3AF19", padding: "0 16px", fontSize: 16, fontWeight: 700, color: "#040617", outline: "none" }}>
                       {countries.map(item => <option key={item}>{item}</option>)}
@@ -278,7 +278,7 @@ export default function PledgePage() {
 
                 <div style={{ marginTop: 34 }}>
                   <h3 style={{ ...inter, fontSize: 20, fontWeight: 800, color: "#040617", margin: "0 0 16px" }}>Choose Payment Method</h3>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(92px, 1fr))", gap: 12 }}>
+                  <div className="pledge-methods" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(92px, 1fr))", gap: 12 }}>
                     {paymentMethods.map(item => {
                       const Icon = item.icon;
                       const active = method === item.id;
@@ -337,6 +337,10 @@ export default function PledgePage() {
           .pledge-section { padding: 32px 20px 64px; }
           .pledge-card { padding: 24px 20px; border-radius: 22px !important; }
           .pledge-summary { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 480px) {
+          .pledge-methods { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .pledge-methods > :last-child:nth-child(odd) { grid-column: 1 / -1; }
         }
       `}</style>
     </main>
