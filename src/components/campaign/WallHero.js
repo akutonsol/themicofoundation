@@ -25,9 +25,9 @@ const CSS = `
   .wh-value { font-size:36px; font-weight:700; color:#FFF1DC; line-height:1.15; font-variant-numeric:lining-nums tabular-nums;
     text-shadow:0 -1px 0 rgba(40,10,2,.9), 0 1px 0 rgba(255,210,180,.25), 0 0 8px rgba(40,10,2,.4); }
   .wh-name { margin-top:4px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,236,214,.92); text-shadow:0 1px 2px rgba(40,10,2,.8); }
-  .wh-cta { display:inline-block; padding:18px 34px; border-radius:5px; background:linear-gradient(180deg,#FFE23D,#F5C800); color:#2B1208;
-    font-size:16px; font-weight:800; text-decoration:none; box-shadow:0 5px 0 #9A7A00, 0 14px 26px rgba(0,0,0,.4); transition:transform .12s, box-shadow .12s; }
-  .wh-cta:hover { transform:translateY(2px); box-shadow:0 3px 0 #9A7A00, 0 10px 20px rgba(0,0,0,.4); }
+  .wh-cta { display:inline-block; padding:18px 34px; border-radius:5px; background:linear-gradient(180deg,#FFC53D,#F3AF19); color:#0B1B36;
+    font-size:16px; font-weight:800; text-decoration:none; box-shadow:0 5px 0 #B8860B, 0 14px 26px rgba(0,0,0,.4); transition:transform .12s, box-shadow .12s; }
+  .wh-cta:hover { transform:translateY(2px); box-shadow:0 3px 0 #B8860B, 0 10px 20px rgba(0,0,0,.4); }
   @media (max-width:640px) {
     .wh { padding:56px 16px 52px; background-size:auto, 340px auto; }
     .wh-stats { width:100%; flex-direction:column; }
