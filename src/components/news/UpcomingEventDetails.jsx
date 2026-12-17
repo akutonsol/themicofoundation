@@ -13,6 +13,7 @@ import {
   Phone,
 } from "lucide-react";
 import { client, queries } from "@/sanity/lib/sanity";
+import useSiteEmail from "@/lib/useSiteEmail";
 
 const inter = { fontFamily: "'Manrope', sans-serif" };
 
@@ -32,18 +33,19 @@ function BackgroundGrid() {
 
 function DetailItem({ icon: Icon, label, value }) {
   return (
-    <div className="rounded-[22px] border border-[#E5E6EB] bg-white p-5">
-      <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[#F3AF19] text-black">
+    <div className="min-w-0 rounded-[22px] border border-[#E5E6EB] bg-white p-5">
+      <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[#F3AF19] text-[#0B1B36]">
         <Icon className="h-6 w-6" />
       </div>
       <p className="text-[16px] text-[#7A7D8B]" style={inter}>{label}</p>
-      <p className="mt-1 text-[22px] font-semibold leading-[1.2] text-[#040617]" style={inter}>{value}</p>
+      <p className="mt-1 text-[22px] [overflow-wrap:anywhere] font-semibold leading-[1.2] text-[#040617]" style={inter}>{value}</p>
     </div>
   );
 }
 
 // FIX: accept slug as prop instead of useSearchParams
 export default function UpcomingEventDetails({ slug }) {
+  const siteEmail = useSiteEmail();
   const [event, setEvent] = useState(null);
   const [allEvents, setAllEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -111,7 +113,7 @@ export default function UpcomingEventDetails({ slug }) {
   const nextEvent = currentIndex < allEvents.length - 1 ? allEvents[currentIndex + 1] : null;
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF9F6] px-6 pb-14 pt-8 sm:px-8 lg:px-14 lg:pb-20">
+    <main className="relative overflow-hidden bg-[#FAF9F6] px-6 pb-14 pt-8 sm:px-8 lg:px-14 lg:pb-20">
       <BackgroundGrid />
 
       <div className="relative mx-auto max-w-[1500px]">
@@ -119,7 +121,7 @@ export default function UpcomingEventDetails({ slug }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="max-w-[1320px] text-[56px] font-semibold leading-[0.95] tracking-[-0.065em] text-[#040617] sm:text-[82px] lg:text-[112px]"
+          className="max-w-[1320px] break-words text-[clamp(34px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#040617]"
           style={inter}
         >
           {event.title}
@@ -142,11 +144,11 @@ export default function UpcomingEventDetails({ slug }) {
           transition={{ duration: 0.45, delay: 0.08 }}
           className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr]"
         >
-          <div className="rounded-[28px] border border-[#E5E6EB] bg-white p-7 sm:p-10">
-            <h2 className="text-[34px] font-semibold tracking-[-0.05em] text-[#040617] sm:text-[44px]" style={inter}>
+          <div className="min-w-0 rounded-[28px] border border-[#E5E6EB] bg-white p-7 sm:p-10">
+            <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#040617] lg:text-[44px]" style={inter}>
               Event Details
             </h2>
-            <p className="mt-5 text-justify text-[22px] leading-[1.6] tracking-[-0.02em] text-[#7A7D8B] sm:text-[26px]" style={inter}>
+            <p className="mt-5 text-left text-[22px] leading-[1.6] tracking-[-0.02em] text-[#1A1D28] sm:text-justify sm:text-[26px]" style={inter}>
               {event.description}
             </p>
             {event.details && event.details.length > 0 && (
@@ -161,33 +163,34 @@ export default function UpcomingEventDetails({ slug }) {
             )}
           </div>
 
-          <div className="rounded-[28px] bg-[#F3AF19] p-7 sm:p-10">
-            <h3 className="text-[34px] font-semibold leading-[1] tracking-[-0.05em] text-black sm:text-[44px]" style={inter}>
+          <div className="min-w-0 rounded-[28px] bg-[#F3AF19] p-7 sm:p-10">
+            <h3 className="text-[34px] font-semibold leading-[1] tracking-[-0.05em] text-[#0B1B36] sm:text-[44px]" style={inter}>
               Interested In Attending?
             </h3>
-            <p className="mt-5 text-[20px] leading-[1.5] text-black/75" style={inter}>
+            <p className="mt-5 text-[20px] leading-[1.5] text-[#0B1B36]/80" style={inter}>
               For registration, sponsorship, vendor opportunities, or event participation, contact our team for more details.
             </p>
-            {event.contactName && (
+            {(event.contactName || event.email || event.phone) && (
               <div className="mt-8 space-y-4">
-                <p className="text-[18px] font-semibold text-black" style={inter}>{event.contactName}</p>
+                {event.contactName && (
+                  <p className="text-[18px] font-semibold text-[#0B1B36]" style={inter}>{event.contactName}</p>
+                )}
                 {event.email && (
-                  <p className="flex items-center gap-3 text-[18px] text-black/75" style={inter}>
-                    <Mail className="h-5 w-5" />{event.email}
+                  <p className="flex min-w-0 items-center gap-3 text-[18px] text-[#0B1B36]/80" style={inter}>
+                    <Mail className="h-5 w-5 shrink-0" /><span className="min-w-0 [overflow-wrap:anywhere]">{event.email}</span>
                   </p>
                 )}
                 {event.phone && (
-                  <p className="flex items-center gap-3 text-[18px] text-black/75" style={inter}>
-                    <Phone className="h-5 w-5" />{event.phone}
+                  <p className="flex items-center gap-3 text-[18px] text-[#0B1B36]/80" style={inter}>
+                    <Phone className="h-5 w-5 shrink-0" />{event.phone}
                   </p>
                 )}
               </div>
             )}
-            {/* FIX: restored missing opening <a tag */}
-            {event.email && (
+            {(event.email || siteEmail) && (
               <a
-                href={`mailto:${event.email}`}
-                className="mt-10 inline-flex w-full items-center justify-center rounded-[18px] bg-black px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01]"
+                href={`mailto:${event.email || siteEmail}`}
+                className="mt-10 inline-flex w-full items-center justify-center rounded-[18px] bg-[#0B1B36] px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01] hover:bg-[#102445]"
                 style={inter}
               >
                 Contact For Details
@@ -210,9 +213,7 @@ export default function UpcomingEventDetails({ slug }) {
                     <p className="text-[17px] text-[#7A7D8B]" style={inter}>{prevEvent.title}</p>
                   </div>
                 </Link>
-              ) : (
-                <p className="text-[20px] font-semibold text-[#7A7D8B]" style={inter}>This Is First Upcoming Event</p>
-              )}
+              ) : null}
             </div>
             <div>
               {nextEvent ? (
@@ -225,15 +226,11 @@ export default function UpcomingEventDetails({ slug }) {
                     <p className="text-[17px] text-[#7A7D8B]" style={inter}>{nextEvent.title}</p>
                   </div>
                 </Link>
-              ) : (
-                <div className="text-right">
-                  <p className="text-[20px] font-semibold text-[#7A7D8B]" style={inter}>This Is Last Upcoming Event</p>
-                </div>
-              )}
+              ) : null}
             </div>
           </div>
         )}
       </div>
-    </section>
+    </main>
   );
 }
