@@ -45,7 +45,7 @@ export default async function WallPage({ params }) {
           ["$" + Math.round(totals.raised).toLocaleString(), "Raised for the building"],
         ]}
         ctaHref={campaignOpen ? campaignHref : null}
-        ctaLabel={`Add your name — $${settings.price.toLocaleString()} per brick →`}
+        ctaLabel={`Add your name — $${settings.price.toLocaleString()} per brick\u00a0→`}
       />
 
       <section style={{ padding: "56px clamp(16px, 6vw, 120px) 96px" }}>

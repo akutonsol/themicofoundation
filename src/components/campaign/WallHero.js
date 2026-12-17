@@ -32,6 +32,7 @@ const CSS = `
     .wh { padding:56px 16px 52px; background-size:auto, 340px auto; }
     .wh-stats { width:100%; flex-direction:column; }
     .wh-brick { width:100%; padding:14px; }
+    .wh-cta { padding:16px 20px; }
   }
 `;
 
