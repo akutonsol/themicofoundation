@@ -25,7 +25,7 @@ export default function TeamProfileModal({ member, isOpen, onClose }) {
     <AnimatePresence>
       {isOpen && member && (
         <motion.div
-          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/60 px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-[#0B1B36]/70 px-4 py-6 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
