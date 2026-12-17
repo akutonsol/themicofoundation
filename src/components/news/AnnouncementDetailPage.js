@@ -112,9 +112,11 @@ export default function AnnouncementDetailPage({ slug }) {
   const currentIndex = allAnnouncements.findIndex((a) => a.slug === currentSlug);
   const prevAnnouncement = currentIndex > 0 ? allAnnouncements[currentIndex - 1] : allAnnouncements[allAnnouncements.length - 1];
   const nextAnnouncement = currentIndex < allAnnouncements.length - 1 ? allAnnouncements[currentIndex + 1] : allAnnouncements[0];
+  // With only two announcements, previous and next are the same one: show it once.
+  const showPrev = prevAnnouncement && nextAnnouncement && prevAnnouncement.slug !== nextAnnouncement.slug;
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF9F6] px-6 py-14 sm:px-10 lg:px-16">
+    <main className="relative overflow-hidden bg-[#FAF9F6] px-6 py-14 sm:px-10 lg:px-16">
       <BackgroundGrid />
 
       <div className="relative mx-auto max-w-[1540px]">
@@ -131,8 +133,8 @@ export default function AnnouncementDetailPage({ slug }) {
             className="inline-flex items-center gap-2 rounded-full bg-[#F3AF19] px-5 py-2"
             style={inter}
           >
-            <Bell className="h-4 w-4 text-black" />
-            <span className="text-[15px] font-semibold text-black">
+            <Bell className="h-4 w-4 text-[#0B1B36]" />
+            <span className="text-[15px] font-semibold text-[#0B1B36]">
               Announcement
             </span>
           </div>
@@ -167,7 +169,7 @@ export default function AnnouncementDetailPage({ slug }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="max-w-[1420px] text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#040617] sm:text-[48px] lg:text-[64px]"
+          className="max-w-[1420px] text-[clamp(34px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#040617]"
           style={inter}
         >
           {announcement.title}
@@ -206,10 +208,10 @@ export default function AnnouncementDetailPage({ slug }) {
         >
           {/* Body Content */}
           <div
-            className="space-y-7 text-justify text-[17px] leading-[1.75] tracking-[-0.01em] text-[#1A1D28] sm:text-[18px] lg:text-[20px]"
+            className="space-y-7 text-left sm:text-justify text-[17px] leading-[1.75] tracking-[-0.01em] text-[#1A1D28] sm:text-[18px] lg:text-[20px]"
             style={inter}
           >
-            {announcement.content
+            {(announcement.content || announcement.excerpt || "Content coming soon.")
               .trim()
               .split("\n\n")
               .map((paragraph, index) => (
@@ -272,17 +274,17 @@ export default function AnnouncementDetailPage({ slug }) {
             {/* CTA Card */}
             <div className="rounded-[28px] bg-[#F3AF19] p-7 shadow-[var(--shadow-2)]">
               <h3
-                className="text-[26px] font-semibold leading-[1.1] tracking-[-0.05em] text-black"
+                className="text-[26px] font-semibold leading-[1.1] tracking-[-0.05em] text-[#0B1B36]"
                 style={inter}
               >
                 Have Questions?
               </h3>
-              <p className="mt-3 text-[17px] leading-[1.5] text-black/70" style={inter}>
-                Reach out to the MICO Foundation team for more information about this announcement.
+              <p className="mt-3 text-[17px] leading-[1.5] text-[#0B1B36]/80" style={inter}>
+                Reach out to The Mico Foundation team for more information about this announcement.
               </p>
               <a
                 href={`mailto:${siteEmail}`}
-                className="mt-7 inline-flex w-full items-center justify-center rounded-[18px] bg-black px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01]"
+                className="mt-7 inline-flex w-full items-center justify-center rounded-[18px] bg-[#0B1B36] px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01] hover:bg-[#102445]"
                 style={inter}
               >
                 Contact Us
@@ -295,6 +297,7 @@ export default function AnnouncementDetailPage({ slug }) {
         {allAnnouncements.length > 1 && (
           <div className="mt-24 grid gap-8 border-t border-black/10 pt-10 lg:grid-cols-2">
             {/* Previous */}
+            {showPrev && (
             <Link
               href={`/announcement/${prevAnnouncement.slug}`}
               className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
@@ -308,7 +311,7 @@ export default function AnnouncementDetailPage({ slug }) {
                     Previous Announcement
                   </p>
                   <h3
-                    className="mt-2 max-w-[500px] text-[26px] font-semibold leading-[1.1] tracking-[-0.04em] text-[#040617]"
+                    className="mt-2 max-w-[500px] text-[22px] font-semibold leading-[1.1] tracking-[-0.04em] text-[#040617] sm:text-[26px]"
                     style={inter}
                   >
                     {prevAnnouncement.title}
@@ -316,6 +319,7 @@ export default function AnnouncementDetailPage({ slug }) {
                 </div>
               </div>
             </Link>
+            )}
 
             {/* Next */}
             <Link
@@ -328,7 +332,7 @@ export default function AnnouncementDetailPage({ slug }) {
                     Next Announcement
                   </p>
                   <h3
-                    className="mt-2 max-w-[500px] text-[26px] font-semibold leading-[1.1] tracking-[-0.04em] text-[#040617]"
+                    className="mt-2 max-w-[500px] text-[22px] font-semibold leading-[1.1] tracking-[-0.04em] text-[#040617] sm:text-[26px]"
                     style={inter}
                   >
                     {nextAnnouncement.title}
@@ -342,6 +346,6 @@ export default function AnnouncementDetailPage({ slug }) {
           </div>
         )}
       </div>
-    </section>
+    </main>
   );
 }
