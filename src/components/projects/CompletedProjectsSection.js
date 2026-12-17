@@ -41,9 +41,10 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
       if (e.key === "ArrowLeft") onPrev();
     };
     document.addEventListener("keydown", handler);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", handler); document.body.style.overflow = prevOverflow; };
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", handler); root.style.overflow = prevOverflow; };
   }, [onClose, onNext, onPrev]);
 
   return (
@@ -56,7 +57,7 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
         onClick={e => e.stopPropagation()}>
         <div style={{ position: 'relative', aspectRatio: '16/9', width: '100%', background: '#0B1B36' }}>
           {image?.url && <img src={image.url} alt={image.alt || project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
-          <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(11,27,54,0.6)', backdropFilter: 'blur(8px)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>✕</button>
+          <button type="button" aria-label="Close photo" onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(11,27,54,0.6)', backdropFilter: 'blur(8px)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>✕</button>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <div>
@@ -65,8 +66,8 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
             <p style={{ ...inter, fontSize: '13px', color: 'rgba(255,255,255,0.4)', margin: 0 }}>Image {activeImageIndex + 1} of {project.images.length}</p>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
-            {[{ fn: onPrev, label: '←' }, { fn: onNext, label: '→' }].map(({ fn, label }, i) => (
-              <button key={i} onClick={fn} style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.08)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>{label}</button>
+            {[{ fn: onPrev, label: '←', name: 'Previous photo' }, { fn: onNext, label: '→', name: 'Next photo' }].map(({ fn, label, name }, i) => (
+              <button key={i} type="button" aria-label={name} onClick={fn} style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.08)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>{label}</button>
             ))}
           </div>
         </div>
@@ -75,9 +76,9 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
   );
 }
 
-function ProjectImage({ image, index, className = "", onOpen, accent }) {
+function ProjectImage({ image, index, className = "", onOpen, accent, title }) {
   return (
-    <motion.button type="button" variants={imageVariants} onClick={() => onOpen(index)}
+    <motion.button type="button" variants={imageVariants} onClick={() => onOpen(index)} aria-label={`Open photo ${index + 1} of ${title}`}
       className={`group relative overflow-hidden rounded-[10px] bg-[#102445] text-left ${className}`}
       style={{ boxShadow: 'var(--shadow-dark-2)' }}
       whileHover={{ y: -3 }} transition={{ duration: 0.22 }}>
@@ -91,13 +92,27 @@ function ProjectImage({ image, index, className = "", onOpen, accent }) {
 }
 
 function GalleryDesktop({ project, onOpen }) {
-  const images = useMemo(() => Array.from({ length: 9 }, (_, i) => project.images[i % project.images.length]), [project.images]);
+  const images = project.images;
+  // The mosaic needs nine photos; with fewer, show each photo once in centred rows instead of repeating them
+  if (images.length < 9) {
+    return (
+      <AnimatePresence mode="wait">
+        <motion.div key={project.id} variants={galleryVariants} initial="initial" animate="animate" exit="exit"
+          className="hidden lg:flex lg:flex-wrap lg:justify-center lg:gap-3">
+          {images.map((img, i) => (
+            <ProjectImage key={`${project.id}-${i}`} image={img} index={i} onOpen={onOpen} title={project.title}
+              className="aspect-[4/3] w-[calc(33.333%-8px)]" accent={project.accent} />
+          ))}
+        </motion.div>
+      </AnimatePresence>
+    );
+  }
   return (
     <AnimatePresence mode="wait">
       <motion.div key={project.id} variants={galleryVariants} initial="initial" animate="animate" exit="exit"
         className="hidden lg:grid lg:grid-cols-10 lg:auto-rows-auto lg:gap-3">
         {images.map((img, i) => (
-          <ProjectImage key={`${project.id}-${i}`} image={img} index={i} onOpen={onOpen} className={desktopTileClasses[i]} accent={project.accent} />
+          <ProjectImage key={`${project.id}-${i}`} image={img} index={i} onOpen={onOpen} title={project.title} className={desktopTileClasses[i]} accent={project.accent} />
         ))}
       </motion.div>
     </AnimatePresence>
@@ -105,13 +120,13 @@ function GalleryDesktop({ project, onOpen }) {
 }
 
 function GalleryTablet({ project, onOpen }) {
-  const images = useMemo(() => Array.from({ length: 6 }, (_, i) => project.images[i % project.images.length]), [project.images]);
+  const images = useMemo(() => project.images.slice(0, 6), [project.images]);
   return (
     <AnimatePresence mode="wait">
       <motion.div key={project.id} variants={galleryVariants} initial="initial" animate="animate" exit="exit"
         className="hidden grid-cols-2 gap-3 sm:grid md:grid lg:hidden">
         {images.map((img, i) => (
-          <ProjectImage key={`${project.id}-${i}`} image={img} index={i} onOpen={onOpen}
+          <ProjectImage key={`${project.id}-${i}`} image={img} index={i} onOpen={onOpen} title={project.title}
             className={i === 0 ? "aspect-[1.3/1] sm:col-span-2" : "aspect-[1/1]"} accent={project.accent} />
         ))}
       </motion.div>
@@ -125,7 +140,7 @@ function GalleryMobile({ project, onOpen }) {
       <motion.div key={project.id} variants={galleryVariants} initial="initial" animate="animate" exit="exit"
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:hidden">
         {project.images.map((img, i) => (
-          <motion.button key={`${project.id}-${i}`} type="button" variants={imageVariants} onClick={() => onOpen(i)}
+          <motion.button key={`${project.id}-${i}`} type="button" variants={imageVariants} onClick={() => onOpen(i)} aria-label={`Open photo ${i + 1} of ${project.title}`}
             className="group relative min-w-[84%] snap-center overflow-hidden rounded-[12px] bg-[#102445] aspect-[1/1.15]">
             {img?.url && <img src={img.url} alt={img.alt || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
           </motion.button>
@@ -210,7 +225,7 @@ export default function CompletedProjectsSection() {
                 <motion.h2 key={activeProject.id}
                   initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ ...inter, fontSize: 'clamp(48px,7vw,106px)', fontWeight: 700, lineHeight: 0.92, letterSpacing: '-0.05em', color: '#FFFFFF', margin: 0 }}>
+                  style={{ ...inter, fontSize: 'clamp(30px,3.6vw,48px)', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.05em', color: '#FFFFFF', margin: 0 }}>
                   {activeProject.title}<span style={{ color: activeProject.accent }}>.</span>
                 </motion.h2>
               </AnimatePresence>
@@ -220,9 +235,9 @@ export default function CompletedProjectsSection() {
               <Link href={activeProject.href} style={{ ...inter, fontSize: '16px', color: 'rgba(255,255,255,0.45)', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
                 Learn More
               </Link>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                {[{ fn: prev, icon: <ArrowLeft size={17} /> }, { fn: next, icon: <ArrowRight size={17} /> }].map(({ fn, icon }, i) => (
-                  <button key={i} onClick={fn} style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.06)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+              {projects.length > 1 && <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                {[{ fn: prev, icon: <ArrowLeft size={17} />, name: 'Previous completed project' }, { fn: next, icon: <ArrowRight size={17} />, name: 'Next completed project' }].map(({ fn, icon, name }, i) => (
+                  <button key={i} type="button" aria-label={name} onClick={fn} style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.06)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
                     onMouseEnter={e => { e.currentTarget.style.borderColor = activeProject.accent; e.currentTarget.style.background = `${activeProject.accent}18` }}
                     onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'; e.currentTarget.style.background = 'rgba(255,255,255,0.06)' }}>
                     {icon}
@@ -230,10 +245,10 @@ export default function CompletedProjectsSection() {
                 ))}
                 <div style={{ display: 'flex', gap: '6px', marginLeft: '8px' }}>
                   {projects.map((_, i) => (
-                    <button key={i} onClick={() => setActiveIndex(i)} style={{ height: '4px', width: i === activeIndex ? '28px' : '8px', borderRadius: '100px', background: i === activeIndex ? activeProject.accent : 'rgba(255,255,255,0.2)', border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.3s ease' }} />
+                    <button key={i} type="button" aria-label={`Show completed project ${i + 1}`} aria-current={i === activeIndex ? 'true' : undefined} onClick={() => setActiveIndex(i)} style={{ height: '4px', width: i === activeIndex ? '28px' : '8px', borderRadius: '100px', background: i === activeIndex ? activeProject.accent : 'rgba(255,255,255,0.2)', border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.3s ease' }} />
                   ))}
                 </div>
-              </div>
+              </div>}
             </div>
           </div>
 
@@ -243,11 +258,7 @@ export default function CompletedProjectsSection() {
               <GalleryTablet project={activeProject} onOpen={setLightboxIndex} />
               <GalleryDesktop project={activeProject} onOpen={setLightboxIndex} />
             </>
-          ) : (
-            <div style={{ textAlign: 'center', padding: '80px 0', color: 'rgba(255,255,255,0.3)', ...inter, fontSize: '18px' }}>
-              No gallery images uploaded yet — add photos in the Gallery field in Sanity Studio.
-            </div>
-          )}
+          ) : null}
 
           <div style={{ marginTop: '32px', display: 'flex', justifyContent: 'center' }}>
             <div style={{ width: '180px', height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '100px', overflow: 'hidden' }}>

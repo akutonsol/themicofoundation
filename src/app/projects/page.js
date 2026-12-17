@@ -10,13 +10,14 @@ export const metadata = pageMeta({ title: 'Projects', description: 'Active and c
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-[#FFFDF9]">
+    <>
       <Navbar />
-         <FoundationProjectsDeck />
-           <CompletedProjectsSection />
+      <main className="min-h-screen bg-[#FFFDF9]">
+        <FoundationProjectsDeck />
+        <CompletedProjectsSection />
         <ProjectSponsorsSection />
-      
-            <Footer />
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }
