@@ -14,9 +14,12 @@ const sanity = createClient({
   perspective: 'published',
 })
 
+// The server runs on UTC, so the date is shown in Jamaica time: a gift made at
+// 9pm in Kingston keeps that day's date on the receipt.
 const fmtDate = iso => {
-  try { return new Date(iso || Date.now()).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' }) }
-  catch(_) { return new Date().toLocaleDateString() }
+  const opts = { year:'numeric', month:'long', day:'numeric', timeZone:'America/Jamaica' }
+  try { return new Date(iso || Date.now()).toLocaleDateString('en-US', opts) }
+  catch(_) { return new Date().toLocaleDateString('en-US', opts) }
 }
 
 async function generateReceiptPDF(data, contactEmail, taxId) {
