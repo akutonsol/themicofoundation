@@ -77,6 +77,29 @@ function ImageLightbox({ image, onClose }) {
 
 function GalleryGrid({ images, onImageClick }) {
   if (!images || images.length === 0) return null;
+  const srcs = images.map(img => (typeof img === "string" ? img : img?.url)).filter(Boolean);
+  // A few photos: larger, centred tiles. The mosaic below needs about eight to fill its rows.
+  if (srcs.length <= 4) {
+    return (
+      <div className="mt-8">
+        <h2 className="mb-6 text-center text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#040617] lg:text-[44px]" style={inter}>
+          Event Gallery
+        </h2>
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+          {srcs.map((src, index) => (
+            <motion.button type="button" key={`${src}-${index}`} onClick={() => onImageClick(src)}
+              aria-label={`Open photo ${index + 1}`}
+              initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.35, delay: index * 0.05 }}
+              className="group aspect-[4/3] w-[calc(50%-4px)] overflow-hidden rounded-[6px] bg-[#E5E6EB] sm:w-[calc(50%-6px)] md:w-[340px] lg:w-[400px]">
+              <img src={src} alt={`Event gallery ${index + 1}`}
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.06] group-hover:brightness-90" />
+            </motion.button>
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="mt-8">
       <h2 className="mb-6 text-center text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#040617] lg:text-[44px]" style={inter}>
