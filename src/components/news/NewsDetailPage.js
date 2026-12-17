@@ -47,7 +47,7 @@ export default function NewsDetailPage({ slug }) {
           setArticle({
             ...articleData,
             date: new Date(articleData.date).toLocaleDateString('en-GB', {
-              day: '2-digit', month: 'long', year: 'numeric'
+              day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC'
             }),
           });
           console.log('✅ Loaded article from CMS:', articleData.title);

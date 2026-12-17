@@ -62,6 +62,7 @@ export default function AnnouncementDetailPage({ slug }) {
               day: "2-digit",
               month: "long",
               year: "numeric",
+              timeZone: "UTC",
             }),
           });
           console.log("✅ Loaded announcement from CMS:", announcementData.title);

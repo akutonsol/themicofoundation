@@ -178,7 +178,7 @@ export default {
     },
     prepare({ title, type, date, media, isFeatured, isActive, approved }) {
       const labels = { news: '📰', newsroom: '📰', upcoming: '📅', event: '✅', announcement: '📢' }
-      const formattedDate = date ? new Date(date).toLocaleDateString() : 'No date'
+      const formattedDate = date ? new Date(date).toLocaleDateString(undefined, { timeZone: 'UTC' }) : 'No date'
       return {
         title: `${approvalStatusPrefix(approved)}${labels[type] || ''} ${title}`,
         subtitle: `${type} - ${formattedDate}${isFeatured ? ' ⭐' : ''}${!isActive ? ' (Inactive)' : ''}`,

@@ -21,7 +21,7 @@ function formatDate(dateStr) {
   if (!dateStr) return "";
   try {
     return new Date(dateStr).toLocaleDateString("en-GB", {
-      day: "2-digit", month: "long", year: "numeric",
+      day: "2-digit", month: "long", year: "numeric", timeZone: "UTC",
     });
   } catch { return dateStr; }
 }

@@ -71,7 +71,7 @@ export default function NewsEvents() {
         if (featuredData) {
           setFeatured({
             id:       featuredData._id,
-            date:     new Date(featuredData.date).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+            date:     new Date(featuredData.date).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' }),
             location: featuredData.location || null,
             title:    featuredData.title,
             desc:     featuredData.excerpt,
@@ -83,7 +83,7 @@ export default function NewsEvents() {
         if (sideData && sideData.length > 0) {
           setSideArticles(sideData.map(article => ({
             id:    article._id,
-            date:  new Date(article.date).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+            date:  new Date(article.date).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' }),
             title: article.title,
             desc:  article.excerpt,
             badge: article.type,

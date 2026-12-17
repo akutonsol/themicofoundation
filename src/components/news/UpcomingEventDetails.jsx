@@ -61,7 +61,7 @@ export default function UpcomingEventDetails({ slug }) {
             ...eventData,
             // slug is already a plain string from our query
             date: new Date(eventData.date).toLocaleDateString('en-GB', {
-              day: '2-digit', month: 'long', year: 'numeric'
+              day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC'
             }),
           });
           console.log('✅ Loaded event from CMS:', eventData.title);
