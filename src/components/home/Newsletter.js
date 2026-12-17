@@ -79,7 +79,7 @@ export default function Newsletter() {
         className="nl-title"
         initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
         viewport={{ once:true }} transition={{ duration:0.6 }}
-        style={{ ...inter, fontWeight:600, color:'#040617', letterSpacing:'-0.48px', margin:'0 0 32px' }}
+        style={{ ...inter, fontWeight:700, color:'#040617', letterSpacing:'-0.48px', margin:'0 0 32px' }}
       >
         Subscribe to Our Newsletter
       </motion.h2>

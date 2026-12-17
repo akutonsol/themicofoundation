@@ -106,9 +106,11 @@ export default function BlockCampaignPopup() {
     if (!open) return
     const onKey = e => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+    // Lock the page, not body: body clips sideways overflow, and locking it unsticks the menu bar.
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); root.style.overflow = prev }
   }, [open])
 
   const price = data?.project?.price || 190
@@ -132,8 +134,8 @@ export default function BlockCampaignPopup() {
           aria-label={`Open: ${data.heading || 'Brick campaign'}`}
           style={{ ...inter, position: 'fixed', right: 0, top: '38%', zIndex: 950, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '14px 9px', borderRadius: '16px 0 0 16px', border: '1px solid rgba(243,175,25,0.55)', borderRight: 'none', background: 'linear-gradient(180deg,#163061 0%,#040617 100%)', color: '#FFFDF9', cursor: 'pointer', boxShadow: '0 14px 34px rgba(4,6,23,0.35)' }}
         >
-          <img src="/images/campaign/brick.webp" alt="" style={{ width: '30px', height: 'auto', display: 'block' }} />
-          <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '13px', fontWeight: 800, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
+          <img src="/images/campaign/brick.webp" alt="" className="campaign-tab-brick" style={{ width: '30px', height: 'auto', display: 'block' }} />
+          <span className="campaign-tab-text" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '13px', fontWeight: 800, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
             {data.buttonText || 'Donate a Brick'}
           </span>
           <span aria-hidden="true" className="campaign-tab-dot" />

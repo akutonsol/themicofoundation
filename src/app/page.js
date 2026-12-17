@@ -19,9 +19,9 @@ export const metadata = { alternates: { canonical: '/' } }
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Navbar />
-      <div className="home-stack">
+      <main className="home-stack">
         <Hero />
         <TrustedBy />
         <FeaturedMessage />
@@ -38,9 +38,9 @@ export default function Home() {
         {/*    <Publications />  */}
         <Newsletter />
         <FAQ />
-      </div>
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }
 

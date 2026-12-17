@@ -357,9 +357,11 @@ export default function ProjectDetailPage({ slug }) {
 
             {/* Logo mode order: logo → story → title (all centered as a block, text left-aligned). */}
             {logoHero ? (
-              <motion.img src={project.titleLogoUrl} alt={project.title}
-                initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                style={{ maxWidth: "min(360px, 74%)", height: "auto", display: "block" }} />
+              <h1 style={{ margin: 0, display: "flex", justifyContent: "center", width: "100%" }}>
+                <motion.img src={project.titleLogoUrl} alt={project.title}
+                  initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ maxWidth: "min(360px, 74%)", height: "auto", display: "block" }} />
+              </h1>
             ) : (
               <motion.h1 initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(34px, 4.2vw, 56px)", fontWeight: 800, color: "#FFFFFF", lineHeight: 1.05, letterSpacing: "-0.035em", margin: 0, maxWidth: "12ch" }}>

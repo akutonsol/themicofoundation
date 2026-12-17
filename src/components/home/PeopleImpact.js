@@ -139,7 +139,7 @@ export default function PeopleImpact() {
             whileInView={{ opacity:1, y:0 }}
             viewport={{ once:true }}
             transition={{ duration:0.6 }}
-            style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:600, color:'#040617', letterSpacing:'-0.6px', lineHeight:1.12, margin:0 }}>
+            style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:700, color:'#040617', letterSpacing:'-0.6px', lineHeight:1.12, margin:0 }}>
             The People Behind the Impact
           </motion.h2>
 
@@ -193,8 +193,8 @@ export default function PeopleImpact() {
 
       {/* MOBILE */}
       <div className="impact-mobile" style={{ flexDirection:'column', gap:'48px', alignItems:'center', padding:'16px 24px 60px', position:'relative', zIndex:1 }}>
-        <h2 style={{ ...inter, fontSize:'30px', fontWeight:600, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', margin:0, textAlign:'center', width:'100%' }}>
-          People Behind Impact
+        <h2 style={{ ...inter, fontSize:'30px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', margin:0, textAlign:'center', width:'100%' }}>
+          The People Behind the Impact
         </h2>
 
         {/* Yellow oval */}

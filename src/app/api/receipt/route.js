@@ -31,7 +31,10 @@ async function generateReceiptPDF(data, contactEmail, taxId) {
     country = 'Jamaica', processedAt,
   } = data
 
-  const displayAmount = typeof amount === 'number' ? '$' + amount.toFixed(2) : String(amount || '0')
+  // Card donations are always charged in US dollars (PowerTranz currency 840).
+  const displayAmount = typeof amount === 'number'
+    ? 'US$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : String(amount || '0')
   const receiptId     = transactionId || ('TXN-' + Date.now() + '-' + (orderId || '').replace('MICO-', ''))
   const dtype         = (donationType || 'General').charAt(0).toUpperCase() + (donationType || 'general').slice(1)
   const locationLine  = [city, state ? (state + ' ' + (zip || '')).trim() : zip, country].filter(Boolean).join(', ')
@@ -44,8 +47,8 @@ async function generateReceiptPDF(data, contactEmail, taxId) {
   const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
   const reg  = await pdfDoc.embedFont(StandardFonts.Helvetica)
 
-  const DARK  = rgb(0.016, 0.024, 0.090)
-  const GOLD  = rgb(1.000, 0.851, 0.000)
+  const DARK  = rgb(0.043, 0.106, 0.212) // navy #0B1B36
+  const GOLD  = rgb(0.953, 0.686, 0.098) // gold #F3AF19
   const GRAY  = rgb(0.435, 0.443, 0.506)
   const LIGHT = rgb(0.961, 0.953, 0.937)
   const GREEN = rgb(0.184, 0.541, 0.271)
