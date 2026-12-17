@@ -128,9 +128,9 @@ async function sendDonorEmail(data, receiptUrl) {
   if (!email) return
   const blockLine = blockCount > 0
     ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#FFFBE6;border:1.5px solid #FFD900;border-radius:12px;margin-bottom:28px;"><tr><td style="padding:18px 24px;">'
-      + '<p style="font-size:15px;font-weight:700;color:#040617;margin:0 0 6px;">&#129521; ' + blockCount + ' block' + (blockCount === 1 ? '' : 's') + ' on the Wall of Honour</p>'
+      + '<p style="font-size:15px;font-weight:700;color:#040617;margin:0 0 6px;">&#129521; ' + blockCount + ' block' + (blockCount === 1 ? '' : 's') + ' on the Miconians Legacy Wall</p>'
       + '<p style="font-size:14px;color:#6F7181;margin:0;line-height:1.6;">' + (wallApproved ? '' : 'Once our team approves it, ') + '<strong style="color:#040617;">' + escapeHtml(engravingName) + '</strong> ' + (wallApproved ? 'is now' : 'will be') + ' engraved on '
-      + (blockCount === 1 ? 'your block' : 'each of your ' + blockCount + ' blocks') + ' on our Wall of Honour.</p>'
+      + (blockCount === 1 ? 'your block' : 'each of your ' + blockCount + ' blocks') + ' on our Miconians Legacy Wall.</p>'
       + '</td></tr></table>'
     : ''
   const displayAmount = typeof amount === 'number' ? '$' + amount.toFixed(2) : String(amount || '0')
@@ -226,7 +226,7 @@ async function sendAdminEmail(data) {
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Email</td><td style="color:#040617;">${escapeHtml(donorEmail)}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Amount</td><td style="color:#040617;font-weight:700;font-size:18px;">${displayAmount}</td></tr>
     ${projectTitle ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Project</td><td style="color:#040617;">' + escapeHtml(projectTitle) + '</td></tr>' : ''}
-    ${blockCount > 0 ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Blocks</td><td style="color:#040617;font-weight:600;">' + blockCount + ' — engraving &ldquo;' + escapeHtml(engravingName) + '&rdquo; ' + (wallApproved ? '(on the wall now; to hide it, open Studio: Brick Campaigns &rarr; On the Wall of Honour)' : '(approve in Studio: Brick Campaigns &rarr; Not on the Wall)') + '</td></tr>' : ''}
+    ${blockCount > 0 ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Blocks</td><td style="color:#040617;font-weight:600;">' + blockCount + ' — engraving &ldquo;' + escapeHtml(engravingName) + '&rdquo; ' + (wallApproved ? '(on the wall now; to hide it, open Studio: Brick Campaigns &rarr; On the Miconians Legacy Wall)' : '(approve in Studio: Brick Campaigns &rarr; Not on the Wall)') + '</td></tr>' : ''}
     ${donationType ? '<tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Type</td><td style="color:#040617;text-transform:capitalize;">' + escapeHtml(donationType) + '</td></tr>' : ''}
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Order ID</td><td style="color:#040617;font-family:monospace;">${orderId}</td></tr>
     <tr style="border-bottom:1px solid #E5E6EB;"><td style="color:#6F7181;">Transaction ID</td><td style="color:#040617;font-family:monospace;font-size:12px;">${transactionId || '-'}</td></tr>

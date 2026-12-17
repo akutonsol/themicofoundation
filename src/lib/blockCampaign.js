@@ -107,7 +107,7 @@ export async function getCampaignPageData(slug) {
       intro:         project.campaign.intro || '',
       buildingStory: project.campaign.buildingStory || '',
       blockImage:    project.campaign.blockImage || null,
-      wallTitle:     project.campaign.wallTitle || 'Wall of Honour',
+      wallTitle:     project.campaign.wallTitle || 'Miconians Legacy Wall',
       wallIntro:     project.campaign.wallIntro || '',
     },
     settings,

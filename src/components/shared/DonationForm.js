@@ -23,9 +23,11 @@ function ArrowIcon({ size = 24, color = "#040617" }) {
 const TOTAL_DESKTOP   = 40;
 const TOTAL_MOBILE    = 24;
 
+// "$5.5M", "$15M", "$200K" (one decimal at most, trailing .0 dropped)
 const formatCurrency = (n) => {
-  if (n >= 1000000) return "$" + Math.round(n/1000000) + "M";
-  if (n >= 1000)    return "$" + Math.round(n/1000) + "K";
+  const short = (v, unit) => "$" + (Math.round(v * 10) / 10) + unit;
+  if (n >= 1000000) return short(n / 1000000, "M");
+  if (n >= 1000)    return short(n / 1000, "K");
   return "$" + n;
 };
 
@@ -536,12 +538,12 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
       {block && (
         <div style={{backgroundColor:"#FFFBE6",border:"1.5px solid #F3AF19",borderRadius:"16px",padding:"18px 20px",width:"100%",maxWidth:"420px",textAlign:"left"}}>
           <p style={{...inter,fontSize:"16px",fontWeight:700,color:"#040617",margin:"0 0 6px"}}>
-            {block.count} block{block.count === 1 ? "" : "s"} for the Wall of Honour
+            {block.count} block{block.count === 1 ? "" : "s"} for the Miconians Legacy Wall
           </p>
           <p style={{...inter,fontSize:"15px",color:"#6F7181",lineHeight:1.55,margin:"0 0 12px"}}>
             {block.autoApprove ? "" : "Once our team approves it, "}<strong style={{color:"#040617"}}>{block.engravingName}</strong> {block.autoApprove ? "is being added to the wall, engraved on" : "will be engraved on"} {block.count === 1 ? "your block" : `each of your ${block.count} blocks`}.
           </p>
-          <a href={block.wallHref} style={{...inter,fontSize:"15px",fontWeight:600,color:"#040617",textDecoration:"underline"}}>View the Wall of Honour →</a>
+          <a href={block.wallHref} style={{...inter,fontSize:"15px",fontWeight:600,color:"#040617",textDecoration:"underline"}}>View the Miconians Legacy Wall →</a>
         </div>
       )}
       <div style={{backgroundColor:"#F5F3EE",borderRadius:"16px",padding:"20px",textAlign:"left",width:"100%",maxWidth:"360px"}}>
@@ -1021,7 +1023,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
     const p = projectsData?.[currentProject];
     if (blockCampaign) return {
       url: origin + "/campaign/" + blockCampaign.slug,
-      text: `I just gave ${blocks} brick${blocks === 1 ? "" : "s"} to help rebuild the Buxton Building at The Mico! 🧱 Add your name to the Wall of Honour:`,
+      text: `I just gave ${blocks} brick${blocks === 1 ? "" : "s"} to help rebuild the Buxton Building at The Mico! 🧱 Add your name to the Miconians Legacy Wall:`,
     };
     return {
       url: origin + (p?.slug ? "/projectdetail/" + p.slug : "/donate"),

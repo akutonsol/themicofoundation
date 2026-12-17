@@ -25,11 +25,13 @@ const staticProjects = [
   },
 ];
 
+// "US$5.5M", "US$15M", "US$200K" (one decimal at most, trailing .0 dropped)
 function formatCurrency(amount) {
   if (!amount) return "US$0";
-  if (amount >= 1000000) return `US$${Math.round(amount / 1000000)}M`;
-  if (amount >= 1000) return `US$${Math.round(amount / 1000)}K`;
-  return `US$${amount}`;
+  const short = (v, unit) => "US$" + (Math.round(v * 10) / 10) + unit;
+  if (amount >= 1000000) return short(amount / 1000000, "M");
+  if (amount >= 1000) return short(amount / 1000, "K");
+  return "US$" + amount;
 }
 
 function useCountUp(target, duration = 1800) {

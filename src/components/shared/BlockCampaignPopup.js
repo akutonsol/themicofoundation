@@ -189,7 +189,7 @@ export default function BlockCampaignPopup() {
                     {data.heading || 'Put your name on Buxton'}
                   </h2>
                   <p style={{ ...inter, fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.65, color: 'rgba(255,253,249,0.72)', maxWidth: '540px', margin: '0 auto 22px' }}>
-                    {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Wall of Honour.'}
+                    {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Miconians Legacy Wall.'}
                   </p>
                   <a href={href} onClick={close} className="cta-donate"
                     style={{ ...inter, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: 'min(360px, 100%)', boxSizing: 'border-box', marginTop: '24px', padding: '17px 32px', borderRadius: '100px', background: 'linear-gradient(180deg,#FFE545 0%,#F3AF19 100%)', color: '#040617', fontSize: '17px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 14px 34px rgba(243,175,25,0.28)' }}>
@@ -213,7 +213,7 @@ export default function BlockCampaignPopup() {
                   {data.heading || 'Put your name on Buxton'}
                 </h2>
                 <p style={{ ...inter, fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.65, color: 'rgba(255,253,249,0.72)', maxWidth: '540px', margin: '0 auto 22px' }}>
-                  {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Wall of Honour.'}
+                  {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Miconians Legacy Wall.'}
                 </p>
                 <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
                   {data.videoUrl ? (

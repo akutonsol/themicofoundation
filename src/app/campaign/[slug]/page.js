@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   const hero = data.project.image ? urlFor(data.project.image).width(1200).height(630).fit("crop").url() : undefined;
   return pageMeta({
     title: data.content.headline,
-    description: clip(data.content.intro) || `Donate a block to ${data.project.title} and have your name engraved on the Wall of Honour.`,
+    description: clip(data.content.intro) || `Donate a block to ${data.project.title} and have your name engraved on the Miconians Legacy Wall.`,
     path: `/campaign/${slug}`, image: hero,
   });
 }
@@ -36,7 +36,7 @@ export default async function CampaignPage({ params }) {
   const storyParas = (content.buildingStory ||
     `Each block on this page stands for a real part of the building restored through ${project.title}. ` +
     `Every block given goes directly towards restoring the building.\n\n` +
-    `When you donate, your name is engraved on every block you give, on our permanent Wall of Honour, so your part in this landmark's story is remembered.`
+    `When you donate, your name is engraved on every block you give, on our permanent Miconians Legacy Wall, so your part in this landmark's story is remembered.`
   ).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 
   const blockCampaign = {
@@ -114,7 +114,7 @@ export default async function CampaignPage({ params }) {
                   : `Thank you to everyone who helped restore the ${project.title}. You can still support the project with a general donation.`}
               </p>
               <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-                <a href={wallHref} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", background: "#0B1B36", color: "#F3AF19", fontWeight: 700, textDecoration: "none" }}>View the Wall of Honour</a>
+                <a href={wallHref} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", background: "#0B1B36", color: "#F3AF19", fontWeight: 700, textDecoration: "none" }}>View the Miconians Legacy Wall</a>
                 {status !== "upcoming" && (
                   <a href={`/projectdetail/${project.slug}`} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", border: "1px solid #040617", color: "#040617", fontWeight: 600, textDecoration: "none" }}>Support the project</a>
                 )}

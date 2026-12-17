@@ -23,8 +23,8 @@ export default function CampaignCallout({ data }) {
           </h2>
           <p style={{ ...inter, fontSize: "17px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)", margin: "0 0 24px", maxWidth: "620px" }}>
             {open
-              ? `Give a block for $${settings.price.toLocaleString()} and have your name engraved on the ${project.title} Wall of Honour. ${totals.claimed.toLocaleString()} block${totals.claimed === 1 ? "" : "s"} given so far.`
-              : `${totals.claimed.toLocaleString()} blocks were given. See every donor honoured on the Wall of Honour.`}
+              ? `Give a block for $${settings.price.toLocaleString()} and have your name engraved on the Miconians Legacy Wall. ${totals.claimed.toLocaleString()} block${totals.claimed === 1 ? "" : "s"} given so far.`
+              : `${totals.claimed.toLocaleString()} blocks were given. See every donor honoured on the Miconians Legacy Wall.`}
           </p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
             {open && (
@@ -33,7 +33,7 @@ export default function CampaignCallout({ data }) {
               </a>
             )}
             <a href={`/campaign/${project.slug}/wall`} style={{ ...inter, padding: "14px 26px", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.3)", color: "white", fontSize: "15px", fontWeight: 600, textDecoration: "none" }}>
-              View the Wall of Honour
+              View the Miconians Legacy Wall
             </a>
           </div>
         </div>

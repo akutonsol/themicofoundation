@@ -159,13 +159,13 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
         <input type="checkbox" checked={!anonymous} disabled={locked} onChange={e => setAnonymous(!e.target.checked)}
           style={{ width: "20px", height: "20px", accentColor: "#040617", marginTop: "2px", flexShrink: 0 }} />
         <span style={{ ...inter, fontSize: "15px", color: "#040617", lineHeight: 1.5 }}>
-          <strong>Engrave my name</strong> on the Wall of Honour
+          <strong>Engrave my name</strong> on the Miconians Legacy Wall
           <span style={{ display: "block", color: "#6F7181", fontSize: "14px" }}>Leave unticked to show as Anonymous. Your receipt will still be issued in your name.</span>
         </span>
       </label>
 
       <a href={campaign.wallHref} style={{ ...inter, fontSize: "15px", fontWeight: 600, color: "#040617", textDecoration: "underline", alignSelf: "flex-start" }}>
-        View the Wall of Honour →
+        View the Miconians Legacy Wall →
       </a>
       </>)}
     </div>

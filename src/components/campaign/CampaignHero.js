@@ -92,7 +92,7 @@ export default function CampaignHero({ data, heroImageUrl }) {
               </a>
             )}
             <a href={wallHref} style={{ ...inter, display: "inline-flex", alignItems: "center", gap: "10px", padding: "16px 28px", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.3)", color: "white", fontSize: "16px", fontWeight: 600, textDecoration: "none" }}>
-              View the Wall of Honour
+              View the Miconians Legacy Wall
             </a>
           </div>
         </motion.div>

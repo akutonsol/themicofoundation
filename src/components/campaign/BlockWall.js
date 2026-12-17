@@ -93,7 +93,7 @@ export default function BlockWall({ engraved, pendingBlocks, totalBlocks, campai
         background: "radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px) 0 0/5px 5px, linear-gradient(180deg,#D8CDBC 0%,#C9BCA8 100%)",
         boxShadow: "inset 0 2px 10px rgba(60,40,20,0.25)",
       }}>
-        <div ref={wrapRef} role="list" aria-label="Wall of Honour" style={{ display: "flex", flexDirection: "column", gap: `${GAP}px` }}>
+        <div ref={wrapRef} role="list" aria-label="Miconians Legacy Wall" style={{ display: "flex", flexDirection: "column", gap: `${GAP}px` }}>
           {courses.map((row, r) => {
             const odd = r % 2 === 1;
             return (

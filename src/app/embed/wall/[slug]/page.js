@@ -10,7 +10,7 @@ import { getWallData } from "@/lib/blockCampaign";
 import { SITE_URL as SITE } from "@/lib/siteUrl";
 const font = { fontFamily: "'Manrope', sans-serif" };
 
-export const metadata = { title: "Wall of Honour", robots: { index: false, follow: false } };
+export const metadata = { title: "Miconians Legacy Wall", robots: { index: false, follow: false } };
 
 export default async function EmbedWallPage({ params, searchParams }) {
   const { slug } = await params;
