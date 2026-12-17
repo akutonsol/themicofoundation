@@ -24,27 +24,35 @@ const staticProjects = [
 const GOLD = "#F3AF19";
 const NAVY = "#0B1B36";
 
-function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave }) {
+function AccordionItem({ project, isOpen, onToggle, showImage, onHover, onLeave }) {
   return (
     <div className={`fpa-item relative border-b border-[#0B1B36]/10${isOpen ? " is-open" : ""}`} onMouseEnter={onHover} onMouseLeave={onLeave}>
       <button type="button" onClick={onToggle} aria-expanded={isOpen} className="fpa-btn w-full py-7 text-left sm:py-8">
         <div className="grid grid-cols-[1fr_52px] items-center gap-6 sm:gap-8">
-          <div>
+          {/* On large screens the photo sits on the right, so the wording stops short of it */}
+          <div className={project.image ? "lg:pr-[380px]" : undefined}>
             <h3 className="fpa-title text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[32px] lg:text-[38px]" style={inter}>
               {project.title}
             </h3>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.p
+                <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-4 max-w-[760px] overflow-hidden text-[17px] leading-[1.7] text-[#4A4D5E] sm:text-[19px]"
-                  style={inter}
+                  className="overflow-hidden"
                 >
-                  {project.description}
-                </motion.p>
+                  <p className="mt-4 max-w-[760px] text-[17px] leading-[1.7] text-[#4A4D5E] sm:text-[19px]" style={inter}>
+                    {project.description}
+                  </p>
+                  {/* Smaller screens: the photo sits under the wording */}
+                  {project.image && (
+                    <div className="mt-5 aspect-[1.15/1] max-w-[420px] overflow-hidden rounded-[14px] border border-[#F3AF19]/40 lg:hidden">
+                      <img src={project.image} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                    </div>
+                  )}
+                </motion.div>
               )}
             </AnimatePresence>
           </div>
@@ -60,7 +68,7 @@ function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave 
         </div>
       </button>
       <AnimatePresence>
-        {isHovered && project.image && (
+        {showImage && project.image && (
           <motion.div
             initial={{ opacity: 0, scale: 0.96, x: 24 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -81,7 +89,8 @@ function AccordionItem({ project, isOpen, onToggle, isHovered, onHover, onLeave 
 }
 
 export default function ProjectSponsorsSection() {
-  const [openId, setOpenId] = useState(null);
+  // The first project starts open, with its photo showing
+  const [openId, setOpenId] = useState(staticProjects[0].id);
   const [hoveredId, setHoveredId] = useState(null);
   const [projects, setProjects] = useState(staticProjects);
 
@@ -90,6 +99,7 @@ export default function ProjectSponsorsSection() {
       .fetch('*[_type == "projectInitiative"] | order(order asc) { _id, title, description, "image": image.asset->url }')
       .then(data => {
         if (data && data.length > 0) {
+          setOpenId(data[0]._id);
           setProjects(data.map(p => ({
             id: p._id,
             title: p.title,
@@ -135,7 +145,7 @@ export default function ProjectSponsorsSection() {
               project={project}
               isOpen={openId === project.id}
               onToggle={() => toggleItem(project.id)}
-              isHovered={hoveredId === project.id}
+              showImage={hoveredId ? hoveredId === project.id : openId === project.id}
               onHover={() => setHoveredId(project.id)}
               onLeave={() => setHoveredId(null)}
             />

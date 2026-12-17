@@ -32,7 +32,7 @@ export const getProject = cache(slug => safe(client.fetch(
 export const sitemapEntries = () => safe(client.fetch(`{
   "projects": *[_type == "project" && approved == true && defined(slug.current)]{ "slug": slug.current, _updatedAt },
   "campaigns": *[_type == "project" && approved == true && blockCampaign.enabled == true && defined(slug.current)]{ "slug": slug.current, _updatedAt },
-  "news": *[_type == "newsEvent" && type != "announcement" && approved == true && defined(slug.current)]{ "slug": slug.current, type, _updatedAt },
-  "announcements": *[_type == "newsEvent" && type == "announcement" && approved == true && defined(slug.current)]{ "slug": slug.current, _updatedAt },
+  "news": *[_type == "newsEvent" && type != "announcement" && approved == true && isActive != false && defined(slug.current)]{ "slug": slug.current, type, _updatedAt },
+  "announcements": *[_type == "newsEvent" && type == "announcement" && approved == true && isActive != false && defined(slug.current)]{ "slug": slug.current, _updatedAt },
   "messages": *[_type == "teamMessage" && approved == true && defined(slug.current)]{ "slug": slug.current, _updatedAt }
 }`))
