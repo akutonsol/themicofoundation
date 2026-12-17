@@ -351,12 +351,17 @@ export default function MagazineSection() {
     <>
       <style>{`
         .mag-card-wrap:hover .mag-hover-overlay { opacity: 1 !important; }
+        @media (max-width: 640px) {
+          .mag-head { flex-direction: column; align-items: flex-start !important; gap: 16px !important; }
+          .mag-head-sub { text-align: left !important; margin: 0; }
+        }
       `}</style>
 
       <section style={{ backgroundColor:"#FAF9F6", padding:"clamp(80px,10vw,120px) clamp(24px,5vw,80px)", position:"relative", overflow:"hidden" }}>
         <motion.div
           initial={{ opacity:0, y:24 }} whileInView={{ opacity:1, y:0 }}
           viewport={{ once:true }} transition={{ duration:0.6 }}
+          className="mag-head"
           style={{ display:"flex", alignItems:"flex-end", justifyContent:"space-between", gap:"32px", marginBottom:"clamp(40px,6vw,64px)", maxWidth:"1650px", margin:"0 auto clamp(40px,6vw,64px)" }}>
           <div>
             <p style={{ ...inter, fontSize:"13px", fontWeight:700, letterSpacing:"0.22em", textTransform:"uppercase", color:"#C98A06", margin:"0 0 14px", display:"flex", alignItems:"center", gap:"12px" }}>
@@ -367,7 +372,7 @@ export default function MagazineSection() {
               Annual Reports
             </h2>
           </div>
-          <p style={{ ...inter, fontSize:"clamp(16px,1.6vw,20px)", color:"#7A7D8B", lineHeight:1.65, maxWidth:"480px", textAlign:"right" }}>
+          <p className="mag-head-sub" style={{ ...inter, fontSize:"clamp(16px,1.6vw,20px)", color:"#7A7D8B", lineHeight:1.65, maxWidth:"480px", textAlign:"right" }}>
             Read our latest publications, annual reports, and updates from The Mico Foundation.
           </p>
         </motion.div>

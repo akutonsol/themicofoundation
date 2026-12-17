@@ -136,19 +136,24 @@ export default function ContactUs() {
           <motion.div
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.65, delay: 0.08 }}
-            style={{ justifySelf: "end", maxWidth: 460, borderLeft: "1px solid rgba(4,6,23,0.07)", paddingLeft: 32 }}
+            className="contact-info"
+            style={{ justifySelf: "end", maxWidth: 460, minWidth: 0, borderLeft: "1px solid rgba(4,6,23,0.07)", paddingLeft: 32 }}
           >
-            <p style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: "0 0 14px" }}>
+            <p className="contact-line" style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: "0 0 14px" }}>
               <MapPin size={24} color="#040617" />
-              {settings.address}
+              <span>{settings.address}</span>
             </p>
-            <p style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: "0 0 14px" }}>
+            <p className="contact-line" style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: "0 0 14px" }}>
               <Mail size={24} color="#040617" />
-              {settings.email || siteEmail}
+              {/* Narrow phones: the address may break before the @ rather than mid-word */}
+              <span>{(() => { const e = settings.email || siteEmail; const at = e.indexOf("@"); return at > 0 ? <>{e.slice(0, at)}<wbr />{e.slice(at)}</> : e; })()}</span>
             </p>
-            <p style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: 0 }}>
+            <p className="contact-line" style={{ ...inter, display: "flex", alignItems: "center", gap: 16, fontSize: 21, color: "#7A7D8B", margin: 0 }}>
               <Phone size={24} color="#040617" />
-              {settings.phones.join('\u00a0\u00a0\u00a0')}
+              {/* Each number stays whole; on narrow screens the second one moves to its own line */}
+              <span style={{ display: "flex", flexWrap: "wrap", columnGap: 18 }}>
+                {settings.phones.map((p, i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{p}</span>)}
+              </span>
             </p>
           </motion.div>
         </div>
@@ -212,10 +217,18 @@ export default function ContactUs() {
       </div>
 
       <style>{`
+        .contact-line svg { flex-shrink: 0; }
+        .contact-line > span { min-width: 0; overflow-wrap: anywhere; }
         @media (max-width: 1024px) {
           .contact-wrapper { padding: 0 24px !important; }
-          .contact-grid { grid-template-columns: 1fr !important; }
+          .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .contact-info { justify-self: stretch !important; }
           .contact-title { font-size: 26px !important; }
+        }
+        @media (max-width: 640px) {
+          .contact-info { padding-left: 20px !important; }
+          .contact-line { font-size: 18px !important; align-items: flex-start !important; }
+          .contact-line svg { margin-top: 2px; }
         }
       `}</style>
     </section>

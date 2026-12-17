@@ -48,22 +48,26 @@ function Field({ label, children }) {
   )
 }
 
-function PubThumb({ pub, width = '355px', height = '230px' }) {
+// The cover is drawn for a 355 x 230 box. Sizes are in container units (cqw) so the
+// whole cover scales down with the card on phones instead of being cut off.
+const cq = px => `${(px / 355 * 100).toFixed(2)}cqw`
+
+function PubThumb({ pub }) {
   const theme = THEMES[pub.theme] || THEMES.yellow
   return (
-    <div style={{ width, height, borderRadius: '8px', overflow: 'hidden', backgroundColor: theme.bg, position: 'relative', flexShrink: 0 }}>
-      <p style={{ ...inter, position: 'absolute', top: '-7px', left: '50%', transform: 'translateX(-50%)', fontSize: '65px', fontWeight: 800, color: theme.textColor, opacity: 0.23, letterSpacing: '-0.02em', lineHeight: '90px', textAlign: 'center', width: '350px', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap' }}>
+    <div style={{ width: '355px', maxWidth: '100%', aspectRatio: '355 / 230', containerType: 'inline-size', borderRadius: '8px', overflow: 'hidden', backgroundColor: theme.bg, position: 'relative', flexShrink: 0 }}>
+      <p style={{ ...inter, position: 'absolute', top: cq(-7), left: '50%', transform: 'translateX(-50%)', fontSize: cq(65), fontWeight: 800, color: theme.textColor, opacity: 0.23, letterSpacing: '-0.02em', lineHeight: cq(90), textAlign: 'center', width: cq(350), textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap' }}>
         {pub.topLabel}
       </p>
-      <p style={{ ...inter, position: 'absolute', bottom: '74px', left: '50%', transform: 'translate(-50%, 100%)', fontSize: '65px', fontWeight: 800, color: theme.textColor, opacity: 0.23, letterSpacing: '-0.02em', lineHeight: '90px', textAlign: 'center', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap' }}>
+      <p style={{ ...inter, position: 'absolute', bottom: cq(74), left: '50%', transform: 'translate(-50%, 100%)', fontSize: cq(65), fontWeight: 800, color: theme.textColor, opacity: 0.23, letterSpacing: '-0.02em', lineHeight: cq(90), textAlign: 'center', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap' }}>
         {pub.bottomLabel}
       </p>
-      <div style={{ position: 'absolute', left: '-19px', top: '140px', width: '38px', height: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: '27px', height: '27px', backgroundColor: theme.cornerBg, transform: 'rotate(-45deg)' }} />
+      <div style={{ position: 'absolute', left: cq(-19), top: cq(140), width: cq(38), height: cq(38), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ width: cq(27), height: cq(27), backgroundColor: theme.cornerBg, transform: 'rotate(-45deg)' }} />
       </div>
-      <div style={{ position: 'absolute', top: '70px', left: 0, width: '294px', backgroundColor: theme.bannerBg, display: 'flex', alignItems: 'center', gap: '16px', padding: '0 16px', height: '90px', boxShadow: '0px 27px 27px 0px rgba(0,0,0,0.13),0px 7px 15px 0px rgba(0,0,0,0.15)' }}>
-        <img src={theme.star} alt="" style={{ width: '45px', height: '45px', flexShrink: 0 }} />
-        <span style={{ ...inter, fontSize: '75px', fontWeight: 800, color: theme.bannerText, letterSpacing: '-0.75px', lineHeight: '90px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>TMF</span>
+      <div style={{ position: 'absolute', top: cq(70), left: 0, width: cq(294), backgroundColor: theme.bannerBg, display: 'flex', alignItems: 'center', gap: cq(16), padding: `0 ${cq(16)}`, height: cq(90), boxShadow: '0px 27px 27px 0px rgba(0,0,0,0.13),0px 7px 15px 0px rgba(0,0,0,0.15)' }}>
+        <img src={theme.star} alt="" style={{ width: cq(45), height: cq(45), flexShrink: 0 }} />
+        <span style={{ ...inter, fontSize: cq(75), fontWeight: 800, color: theme.bannerText, letterSpacing: '-0.01em', lineHeight: cq(90), textTransform: 'uppercase', whiteSpace: 'nowrap' }}>TMF</span>
       </div>
     </div>
   )
@@ -216,7 +220,7 @@ export default function ResourceCenter() {
         }
         @media (max-width: 900px) {
           .rc-padding { padding: 48px 24px !important; }
-          .pub-card { flex-direction: column !important; align-items: flex-start !important; }
+          .pub-card { flex-direction: column !important; align-items: stretch !important; }
         }
       `}</style>
 
