@@ -215,13 +215,17 @@ export default function ProjectDetailPage({ slug }) {
         .pd-dm-modal { display:grid; grid-template-columns:0.95fr 1.05fr; }
         @media (max-width:820px) { .pd-dm-modal { grid-template-columns:1fr; } .pd-dm-img { min-height:240px !important; } }
 
-        .pd-hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; }
+        .pd-hero { min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); position:relative; }
         .pd-used-head { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; margin-bottom:clamp(48px,6vw,80px); }
         @media (max-width: 900px) {
-          .pd-hero { grid-template-columns:1fr; min-height:auto; }
+          .pd-hero { grid-template-columns:minmax(0,1fr); min-height:auto; }
           .pd-hero-img { height:56vh; min-height:320px; order:-1; }
           .pd-hero-text { justify-content:flex-start !important; gap:44px; padding-top:96px !important; padding-bottom:56px !important; }
           .pd-used-head { grid-template-columns:1fr !important; gap:24px !important; }
+        }
+        @media (max-width: 480px) {
+          .pd-next { padding:22px 20px !important; gap:16px !important; }
+          .pd-next-arrow { width:44px !important; height:44px !important; }
         }
       `}</style>
 
@@ -531,8 +535,8 @@ export default function ProjectDetailPage({ slug }) {
       {nextProject && (
         <section style={{ background: "#0B1B36", padding: "clamp(48px,6vw,80px) clamp(24px,5vw,80px)", borderTop: "1px solid rgba(255,255,255,0.04)" }}>
           <div style={{ maxWidth: "1400px", margin: "0 auto", display: "flex", justifyContent: "flex-end" }}>
-            <Link href={`/projectdetail/${nextProject.slug}`} className="pd-next" style={{ display: "flex", alignItems: "center", gap: "28px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "20px", padding: "28px 36px", textDecoration: "none", boxShadow: "var(--shadow-dark-3)", transition: "background 0.25s, transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized)" }}>
-              <div>
+            <Link href={`/projectdetail/${nextProject.slug}`} className="pd-next" style={{ display: "flex", alignItems: "center", gap: "28px", maxWidth: "100%", boxSizing: "border-box", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "20px", padding: "28px 36px", textDecoration: "none", boxShadow: "var(--shadow-dark-3)", transition: "background 0.25s, transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized)" }}>
+              <div style={{ minWidth: 0 }}>
                 <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.25)", textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 8px" }}>Next Project</p>
                 <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(22px,2.8vw,36px)", color: "#FFFFFF", margin: 0, lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.02em" }}>{nextProject.title}</p>
               </div>
