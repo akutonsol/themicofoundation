@@ -474,9 +474,9 @@ export default function Hero() {
         <motion.div initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6 }}
           style={{ display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', width:'100%' }}>
           <div style={{ display:'flex', flexDirection:'column', gap:'12px', textAlign:'center', width:'100%' }}>
-            <h1 style={{ fontFamily:"'Manrope',sans-serif", fontSize:'52px', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:1.05, margin:0, textTransform:'capitalize', textAlign:'center', width:'100%' }}>
+            <div role="heading" aria-level={1} style={{ fontFamily:"'Manrope',sans-serif", fontSize:'52px', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:1.05, margin:0, textTransform:'capitalize', textAlign:'center', width:'100%' }}>
               {headline}
-            </h1>
+            </div>
             <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.3px', lineHeight:'1.3', margin:0, textAlign:'center' }}>
               {subheadline}
             </p>

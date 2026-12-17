@@ -37,7 +37,7 @@ export default async function LegalPage({ page }) {
       <Navbar />
       <main className="bg-[#FAF9F6] px-6 pb-20 pt-32 sm:px-10">
         <article className="mx-auto max-w-[820px] text-[17px] leading-[1.7] text-[#3A3D4B]" style={font}>
-          <h1 className="text-[36px] font-semibold leading-tight tracking-[-0.02em] text-[#040617] sm:text-[44px]">{doc.title}</h1>
+          <h1 className="text-[34px] font-semibold leading-tight tracking-[-0.02em] text-[#040617] sm:text-[44px]">{doc.title}</h1>
           {updated && <p className="mt-3 text-[15px] text-[#8A8E9D]">Last updated: {updated}</p>}
           {doc.intro && <div className="mt-8"><Body text={doc.intro} email={email} /></div>}
           {(doc.sections || []).map((s, i) => (

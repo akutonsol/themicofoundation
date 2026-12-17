@@ -86,7 +86,6 @@ export default function MessageDetail({ slug }) {
         @media (max-width: 900px) {
           .md-section { padding: 40px 28px 60px; }
           .md-left { float: none !important; width: 100% !important; margin-right: 0 !important; }
-          .md-heading { font-size: 40px !important; }
         }
 
         .md-nav-arrow {

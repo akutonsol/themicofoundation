@@ -32,7 +32,7 @@ function Countdown({ targetIso, label }) {
       <p style={{ ...inter, fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", margin: "0 0 10px" }}>{label}</p>
       <div style={{ display: "flex", gap: "10px" }}>
         {units.map(([k, l]) => (
-          <div key={k} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "10px 0", width: "72px", textAlign: "center" }}>
+          <div key={k} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "10px 0", flex: "1 1 0", minWidth: 0, maxWidth: "72px", textAlign: "center" }}>
             <div style={{ ...inter, fontSize: "28px", fontWeight: 700, color: "#F3AF19", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
               {c ? String(c[k]).padStart(2, "0") : "--"}
             </div>
@@ -148,6 +148,7 @@ export default function CampaignHero({ data, heroImageUrl }) {
         </motion.div>
       </div>
       <style>{`
+        .camp-hero > * { min-width: 0; }
         @media (max-width: 1024px) { .camp-hero { grid-template-columns: 1fr !important; padding-top: 64px !important; padding-bottom: 64px !important; gap: 36px !important; } }
       `}</style>
     </section>
