@@ -10,13 +10,15 @@ export const metadata = pageMeta({ title: 'Endowments', description: 'Endowments
 
 export default function EndowmentPage() {
   return (
-    <main>
+    <>
       <Navbar />
-      <EndowmentLegacy />   {/* hero + cards section (under the banner) */}
-      <EndowmentTypes />
-      <MarqueeLines />
-      {/* <EndowmentHero /> — "A legacy shaped by you" stats section, hidden */}
+      <main>
+        <EndowmentLegacy />   {/* hero + cards section (under the banner) */}
+        <EndowmentTypes />
+        <MarqueeLines />
+        {/* <EndowmentHero /> — "A legacy shaped by you" stats section, hidden */}
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

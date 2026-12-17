@@ -86,9 +86,10 @@ export default function EndowmentLegacy({ variant = 'both' }) {
     if (!active) return
     const onKey = e => { if (e.key === 'Escape') setActive(null) }
     window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); root.style.overflow = prev }
   }, [active])
 
   const cards = (content.legacyCards?.length ? content.legacyCards : DEFAULTS.legacyCards)
@@ -152,10 +153,10 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .elm-head-icon svg { width:100%; height:100%; }
         .elm-head h3 { font-family:'Manrope',sans-serif; font-size: clamp(24px,3vw,32px); font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin:0; }
         .elm-body { padding: clamp(26px,3vw,36px) clamp(26px,3vw,40px) clamp(30px,3.5vw,40px); }
-        .elm-desc { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.3vw,17px); line-height:1.75; color:#3A3D4A; margin:0 0 22px; text-align: justify; }
+        .elm-desc { font-family:'Manrope',sans-serif; font-size: clamp(15px,1.3vw,17px); line-height:1.75; color:#3A3D4A; margin:0 0 22px; text-align: left; }
         .elm-tax { border-top:1px solid rgba(4,6,23,0.09); padding-top:16px; margin:0 0 26px; }
         .elm-tax-title { font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; letter-spacing:0.01em; color:#040617; margin:0 0 5px; }
-        .elm-tax-body { font-family:'Manrope',sans-serif; font-size:14px; line-height:1.6; color:#3A3D4A; margin:0; text-align: justify; }
+        .elm-tax-body { font-family:'Manrope',sans-serif; font-size:14px; line-height:1.6; color:#3A3D4A; margin:0; text-align: left; }
         .elm-cta { display:inline-flex; align-items:center; gap:10px; background:#0B1B36; color:#F3AF19; font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; padding:14px 26px; border-radius:100px; text-decoration:none; transition: background .2s, transform .2s; }
         .elm-cta:hover { background:#12162b; transform: translateY(-2px); }
         .elm-close { position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; border:none; background:rgba(255,255,255,0.85); color:#141210; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:22px; line-height:1; }
@@ -213,14 +214,14 @@ export default function EndowmentLegacy({ variant = 'both' }) {
           <>
             <motion.div className="elm-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={() => setActive(null)} />
             <div className="elm-wrap" onClick={() => setActive(null)}>
-              <motion.div className="elm-modal" onClick={e => e.stopPropagation()}
+              <motion.div className="elm-modal" role="dialog" aria-modal="true" aria-labelledby="elm-title" onClick={e => e.stopPropagation()}
                 initial={{ opacity: 0, y: 26, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: 0.98 }}
                 transition={{ type: 'spring', damping: 26, stiffness: 260 }}
               >
-                <button type="button" className="elm-close" onClick={() => setActive(null)} aria-label="Close">×</button>
+                <button type="button" className="elm-close" onClick={() => setActive(null)} aria-label="Close">&times;</button>
                 <div className="elm-head" style={{ background: active.color.bg, color: active.color.fg, borderBottom: active.color.border }}>
                   <div className="elm-head-icon">{ICONS[active.icon] || ICONS.family}</div>
-                  <h3>{active.label}</h3>
+                  <h3 id="elm-title">{active.label}</h3>
                 </div>
                 <div className="elm-body">
                   <p className="elm-desc">{active.description || 'Details for this endowment type will be available soon.'}</p>
@@ -230,7 +231,11 @@ export default function EndowmentLegacy({ variant = 'both' }) {
                       {content.legacyTaxBody && <p className="elm-tax-body">{content.legacyTaxBody}</p>}
                     </div>
                   )}
-                  <a href="#endowment-form" className="elm-cta" onClick={() => setActive(null)}>
+                  <a href="#endowment-form" className="elm-cta" onClick={e => {
+                    e.preventDefault()
+                    setActive(null)
+                    window.dispatchEvent(new CustomEvent('open-endowment-form', { detail: { type: active.label } }))
+                  }}>
                     Start this endowment
                     <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </a>

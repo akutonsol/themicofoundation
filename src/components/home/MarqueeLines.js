@@ -84,7 +84,8 @@ export default function MarqueeLines() {
   const greenX  = useTransform(scrollYProgress, [0, 1], ['8%', '-8%'])
 
   return (
-    <section ref={ref} style={{ backgroundColor: '#FFFDF9', overflow: 'hidden', position: 'relative' }}>
+    // Decorative band: the slogan repeats to keep it scrolling, so screen readers skip it
+    <section ref={ref} aria-hidden="true" style={{ backgroundColor: '#FFFDF9', overflow: 'hidden', position: 'relative' }}>
       <style>{`
 
         /* ── DESKTOP ── */
