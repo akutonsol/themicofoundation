@@ -23,6 +23,17 @@ export default function DonatePageClient() {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
+  // On phones the form is a full-screen panel, so hold the page behind it still.
+  // Lock the root element, not <body>: html clips overflow-x, so a body lock
+  // would turn <body> into the scroller and unstick the navbar.
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 767px)").matches) return;
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => { root.style.overflow = prevOverflow; };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
@@ -44,6 +55,9 @@ export default function DonatePageClient() {
         .dp-sheet { position:absolute; inset:0; z-index:40; background:#FFFDF9; overflow-y:auto; }
         .dp-close { position:sticky; top:16px; margin:16px 24px -60px auto; z-index:5; width:44px; height:44px; border-radius:50%; border:1px solid #E5E6EB; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 14px rgba(4,6,23,.12); }
         .dp-close:hover { background:#F3AF19; border-color:#F3AF19; }
+        @media (max-width: 767px) {
+          .dp-sheet { position:fixed; top:var(--dp-nav, 108px); left:0; right:0; bottom:0; }
+        }
         @media (min-width: 768px) {
           .dp-stage { height: calc(100dvh - var(--dp-nav, 108px)); }
           .dp-hero { flex:1 1 0; }

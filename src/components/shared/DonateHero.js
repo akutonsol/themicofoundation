@@ -65,6 +65,8 @@ export default function DonateHero() {
             radial-gradient(1px 1px at 48% 96%, rgba(235,203,139,.6), transparent 60%),
             radial-gradient(ellipse at 50% 112%, rgba(235,203,139,.16), transparent 45%),
             linear-gradient(180deg, #17253f 0%, #1e3058 45%, #242e47 100%); }
+        .dh-heading { margin:0; font-weight:inherit; }
+        .dh-heading .dh-title, .dh-heading .dh-sub { display:block; }
         .dh-title { font-family:'Cormorant SC', serif; font-weight:500; font-size:clamp(26px, 3.1vw, 62px); line-height:1.1; letter-spacing:.02em; margin:0; }
         .dh-sub { font-family:'Cormorant SC', serif; font-weight:500; font-size:clamp(14px, 1.55vw, 31px); letter-spacing:.04em; margin:.35em 0 0; }
         .dh-logo { width:clamp(110px, 13vw, 260px); height:auto; margin: clamp(10px, 1.6vw, 32px) 0 clamp(6px, 1vw, 20px); -webkit-mask-image:radial-gradient(ellipse at center, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse at center, #000 58%, transparent 100%); }
@@ -96,8 +98,10 @@ export default function DonateHero() {
         </motion.div>
 
         <motion.div className="dh-panel" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
-          <h1 className="dh-title">{c.title}</h1>
-          <p className="dh-sub">{c.subtitle}</p>
+          <h1 className="dh-heading">
+            <span className="dh-title">{c.title}</span>{" "}
+            <span className="dh-sub">{c.subtitle}</span>
+          </h1>
           <img className="dh-logo" src={c.logoUrl} alt={c.logoAlt} />
           <p className="dh-script">{c.script}</p>
           <p className="dh-tag">{c.tagline}</p>

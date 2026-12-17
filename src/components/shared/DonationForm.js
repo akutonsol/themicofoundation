@@ -348,7 +348,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
       {projects.length > 1 && (
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",position:"relative",zIndex:1}}>
           <div style={{display:"flex",alignItems:"center",gap:"16px",opacity:0.6}}>
-            <span style={{...inter,fontSize:"20px",color:"#040617"}}>Last Project</span>
+            <span style={{...inter,fontSize:"20px",color:"#040617"}}>Previous Project</span>
             <button onClick={onPrev} style={{width:"44px",height:"44px",border:"2px solid #040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",background:"none",cursor:"pointer"}}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#040617" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </button>
