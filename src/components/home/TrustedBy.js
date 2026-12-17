@@ -56,7 +56,6 @@ export default function TrustedBy() {
   return (
     <section style={{ backgroundColor: '#FFFDF9', overflow: 'hidden', position: 'relative', padding: '0' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600&display=swap');
 
         @keyframes marquee-scroll {
           0%   { transform: translateX(0); }
@@ -75,7 +74,7 @@ export default function TrustedBy() {
 
         .trusted-heading {
           display: block;
-          font-family: 'Sora', sans-serif;
+          font-family: 'Manrope', sans-serif;
           font-size: 32px;
           font-weight: 600;
           color: #040617;
@@ -116,7 +115,7 @@ export default function TrustedBy() {
         @media (max-width: 768px) {
           .trusted-heading {
             display: block !important;
-            font-family: 'Sora', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-size: 32px;
             font-weight: 600;
             color: #040617;

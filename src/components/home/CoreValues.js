@@ -157,7 +157,7 @@ export default function CoreValues() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 style={{ ...inter, fontSize: 'clamp(28px, 3vw, 42px)', fontWeight: 700, color: '#040617', letterSpacing: '-0.5px', lineHeight: 1.1, margin: '0 0 10px' }}>
+            <h2 style={{ ...inter, fontSize: 'clamp(30px, 3vw, 44px)', fontWeight: 700, color: '#040617', letterSpacing: '-0.5px', lineHeight: 1.1, margin: '0 0 10px' }}>
               Core <span style={{ color: '#F3AF19' }}>Values</span>
             </h2>
             <p style={{ ...inter, fontSize: 'clamp(15px, 1vw, 18px)', color: '#6F7181', margin: '0 auto', maxWidth: '620px', lineHeight: 1.6 }}>

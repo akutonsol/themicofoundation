@@ -20,7 +20,7 @@ const MILESTONE_LINKS = [
 ]
 
 const sans = { fontFamily: "'Manrope', sans-serif" }
-const serif = { fontFamily: "'Playfair Display', Georgia, serif" }
+const serif = { fontFamily: "'Manrope', sans-serif" }
 
 function Arrow({ size = 18 }) {
   return (
@@ -125,7 +125,7 @@ export default function FoundationStory() {
   return (
     <section className="fs-section" aria-label="About The Mico Foundation">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
         .fs-section { --fs-navy: #0B1F45; --fs-navy-deep: #06142F; --fs-ivory: #FFF9EC; --fs-gold: #F3AF19; --fs-gold-deep: #B8860B; --fs-ink: #040617; --fs-body: #3F4150; --fs-line: #EADFC6;
           display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); background: var(--fs-ivory); min-height: 760px; }
@@ -140,7 +140,7 @@ export default function FoundationStory() {
         .fs-brand-rule { width: 1px; align-self: stretch; background: rgba(255,255,255,0.28); }
         .fs-heritage { margin: 0; max-width: 190px; font-size: 14px; font-weight: 700; letter-spacing: 0.28em; line-height: 1.75; text-transform: uppercase; }
         .fs-heritage::after { content: ''; display: block; width: 96px; height: 3px; margin-top: 12px; background: var(--fs-gold); border-radius: 2px; }
-        .fs-headline { margin: 0; color: #FFFFFF; font-weight: 700; font-size: clamp(32px, 2.6vw, 46px); line-height: 1.08; letter-spacing: -0.5px; }
+        .fs-headline { margin: 0; color: #FFFFFF; font-weight: 800; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.5px; }
         .fs-gold { color: var(--fs-gold); }
         .fs-intro { margin: 0; max-width: 560px; font-size: clamp(17px, 1.25vw, 21px); line-height: 1.6; color: rgba(255,255,255,0.86); }
         .fs-cta { display: inline-flex; align-items: center; gap: 14px; width: fit-content; padding: 17px 34px; border-radius: 999px; text-decoration: none; font-size: 17px; font-weight: 700; color: var(--fs-ink);
@@ -181,7 +181,7 @@ export default function FoundationStory() {
         .fs-milestone { display: block; text-decoration: none; color: inherit; transition: transform 0.2s; }
         .fs-milestone:hover { transform: translateY(-3px); }
         .fs-milestone:hover .fs-year { color: var(--fs-gold-deep); }
-        .fs-year { display: block; font-size: clamp(36px, 3vw, 52px); font-weight: 700; line-height: 1.05; color: var(--fs-ink); transition: color 0.2s; }
+        .fs-year { display: block; font-size: clamp(36px, 3vw, 52px); font-weight: 800; line-height: 1.05; color: var(--fs-ink); transition: color 0.2s; }
         .fs-label { display: block; margin-top: 6px; max-width: 16ch; font-size: clamp(15px, 1vw, 17px); line-height: 1.45; color: #5A5C6B; }
         /* Quote sits on its own row under the milestones, or beside them when the panel is wide enough */
         .fs-quote { flex-basis: 100%; display: flex; align-items: center; gap: 20px; margin: 0; padding-top: 24px; border-top: 1px solid var(--fs-line); color: var(--fs-gold); }
@@ -206,7 +206,7 @@ export default function FoundationStory() {
         @media (max-width: 768px) {
           .fs-brand img { width: 92px; }
           .fs-heritage { font-size: 12px; }
-          .fs-headline { font-size: 32px; }
+          .fs-headline { font-size: 30px; }
           .fs-cta { width: 100%; justify-content: center; }
           .fs-mv { grid-template-columns: 1fr; gap: 36px; }
           .fs-mv-rule { height: 1px; background: linear-gradient(90deg, rgba(243,175,25,0) 0%, var(--fs-gold) 20%, var(--fs-gold) 80%, rgba(243,175,25,0) 100%); }

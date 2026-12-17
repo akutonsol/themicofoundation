@@ -33,9 +33,9 @@ function Badge({ type, small = false, starSrc }) {
   const isNewsroom  = type === 'newsroom'
   const src         = starSrc || imgStar
   return (
-    <div style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'5px 20px', backgroundColor: isNewsroom ? '#5EDA71' : '#F3AF19', position:'relative' }}>
-      <img src={src} alt="" style={{ width:'25px', height:'25px', flexShrink:0 }} />
-      <span style={{ ...inter, fontSize:'17px', fontWeight:600, color:'#040617', letterSpacing:'-0.1px', lineHeight:'24px', whiteSpace:'nowrap', textTransform:'capitalize' }}>
+    <div style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'5px 20px', backgroundColor: isNewsroom ? '#0B1B36' : '#F3AF19', position:'relative' }}>
+      <img src={src} alt="" style={{ width:'25px', height:'25px', flexShrink:0, filter: isNewsroom ? 'brightness(0) invert(1)' : 'none' }} />
+      <span style={{ ...inter, fontSize:'17px', fontWeight:600, color: isNewsroom ? '#F3AF19' : '#040617', letterSpacing:'-0.1px', lineHeight:'24px', whiteSpace:'nowrap', textTransform:'capitalize' }}>
         {displayType}
       </span>
       <div style={{ position:'absolute', bottom:'-10px', left:'-8px', width:0, height:0, borderLeft:'10px solid transparent', borderRight:'10px solid transparent', borderTop:`10px solid ${isNewsroom ? '#1D7C2B' : '#998200'}` }} />
@@ -128,7 +128,7 @@ export default function NewsEvents() {
         <img src={imgSparkle} alt="" style={{ position:'absolute', top:'713px', left:'-22px', width:'523px', pointerEvents:'none', opacity:0.3, zIndex:0 }} />
 
         <motion.h2 initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6 }}
-          style={{ ...inter, fontSize:'clamp(1.9rem,3vw,2.625rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'96.93%', textAlign:'center', margin:'0 0 60px', textTransform:'capitalize', position:'relative', zIndex:1 }}>
+          style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'96.93%', textAlign:'center', margin:'0 0 60px', textTransform:'capitalize', position:'relative', zIndex:1 }}>
           Live News &amp; Events
         </motion.h2>
 
@@ -198,7 +198,7 @@ export default function NewsEvents() {
 
       {/* ── MOBILE ──────────────────────────────────────────────────────────── */}
       <div className="news-mobile" style={{ flexDirection:'column', gap:'18px', alignItems:'center', padding:'48px 24px 60px', position:'relative', zIndex:1 }}>
-        <h2 style={{ ...inter, fontSize:'32px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', textAlign:'center', margin:0, width:'100%' }}>
+        <h2 style={{ ...inter, fontSize:'30px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', textAlign:'center', margin:0, width:'100%' }}>
           Live News &amp; Events
         </h2>
 

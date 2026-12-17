@@ -55,7 +55,7 @@ export default function Newsletter() {
 
         @media (min-width: 768px) {
           .nl-section { padding: 80px clamp(24px, 8vw, 165px); }
-          .nl-title   { font-size: clamp(30px, 3vw, 42px); line-height: 1.12; }
+          .nl-title   { font-size: clamp(30px, 3vw, 44px); line-height: 1.12; }
           .nl-form    { flex-direction: row; align-items: flex-end; gap: 16px; }
           .nl-fields  { flex-direction: row; gap: 16px; flex: 1; }
           .nl-btn     { width: auto; min-width: 160px; flex-shrink: 0; }

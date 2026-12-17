@@ -13,15 +13,15 @@ const C = {
   white:    '#FFFFFF',
   ivory:    '#FFF9EC',
   ink:      '#171717',
-  navy:     '#243F83',
+  navy:     '#0B1B36',
   muted:    '#777777',
   divider:  '#E5E5E5',
-  lavender: '#E9EAFE',
+  lavender: '#FDF3DC',
   page:     '#FDFCFA',
 }
 
 const sans  = { fontFamily: "'Manrope', sans-serif" }
-const serif = { fontFamily: "'Playfair Display', Georgia, serif" }
+const serif = { fontFamily: "'Manrope', sans-serif" }
 
 // Questions shown in the panel, picked by id from the home page FAQ list.
 const FAQ_IDS = [3, 4, 5]
@@ -141,7 +141,7 @@ export default function WaysToDonate() {
   return (
     <section style={{ backgroundColor: C.page }} aria-labelledby="mwg-left-title">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&family=Playfair+Display:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap');
         .mwg-wrap { max-width: 1450px; margin: 0 auto; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 56px); }
         .mwg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.6vw, 56px); align-items: stretch; }
         .mwg-panel { border-radius: 32px; box-shadow: 0 2px 6px rgba(23,23,23,0.04), 0 18px 48px rgba(23,23,23,0.07); height: 800px; display: flex; flex-direction: column; overflow: hidden; }
@@ -228,7 +228,7 @@ export default function WaysToDonate() {
           <motion.div className="mwg-panel" style={{ background: C.white }}
             initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, delay: 0.16 }}>
             <div className="mwg-scroll">
-              <h2 style={{ ...serif, fontWeight: 700, fontSize: 'clamp(28px, 2.2vw, 32px)', lineHeight: 1.2, color: C.navy, margin: '0 0 8px' }}>Donate FAQs</h2>
+              <h2 style={{ ...serif, fontWeight: 800, fontSize: 'clamp(28px, 2.2vw, 32px)', lineHeight: 1.2, color: C.navy, margin: '0 0 8px' }}>Donate FAQs</h2>
               <div>
                 {faqs.map((f, i) => (
                   <FaqItem key={f.id} id={`mwg-faq-${f.id}`} q={f.q} a={f.a}
@@ -241,7 +241,7 @@ export default function WaysToDonate() {
               <div style={{ height: '1.5px', background: C.ink, margin: '30px 0 34px' }} />
 
               <div style={{ background: C.lavender, borderRadius: '6px', padding: '30px 28px 28px' }}>
-                <h3 style={{ ...serif, fontWeight: 700, fontSize: 'clamp(26px, 2vw, 30px)', lineHeight: 1.2, color: C.navy, margin: '0 0 14px' }}>More ways to support</h3>
+                <h3 style={{ ...serif, fontWeight: 800, fontSize: 'clamp(26px, 2vw, 30px)', lineHeight: 1.2, color: C.navy, margin: '0 0 14px' }}>More ways to support</h3>
                 <p style={{ ...sans, fontSize: '17px', lineHeight: 1.6, color: C.ink, margin: '0 0 16px' }}>
                   Join The Mico Community to stay connected, receive updates and support the work of The Mico Foundation.
                 </p>

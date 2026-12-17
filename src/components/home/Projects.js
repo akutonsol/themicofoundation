@@ -56,7 +56,7 @@ export function ProjectsIntro() {
       <p style={{ display: 'inline-flex', alignItems: 'center', gap: 14, margin: '0 0 14px', fontSize: 13, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#040617' }}>
         <span aria-hidden="true" style={{ width: 40, height: 2, borderRadius: 2, background: '#F3AF19' }} />Our Projects
       </p>
-      <h2 id="pj-heading" style={{ fontSize: 'clamp(28px, 3vw, 42px)', fontWeight: 700, color: '#040617', letterSpacing: '-0.5px', lineHeight: 1.1, margin: '0 0 10px' }}>
+      <h2 id="pj-heading" style={{ fontSize: 'clamp(30px, 3vw, 44px)', fontWeight: 700, color: '#040617', letterSpacing: '-0.5px', lineHeight: 1.1, margin: '0 0 10px' }}>
         Creating Lasting <span style={{ color: '#F3AF19' }}>Impact</span>
       </h2>
       <p style={{ fontSize: 'clamp(15px, 1vw, 18px)', color: '#6F7181', margin: '0 auto', maxWidth: 720, lineHeight: 1.6 }}>

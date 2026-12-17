@@ -207,7 +207,7 @@ export default function FeaturedMessage() {
           </div>
 
           {/* Heading */}
-          <h2 style={{ ...inter, fontSize:'clamp(2rem,3.2vw,2.75rem)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'0.95', margin:'0 0 40px' }}>
+          <h2 style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'0.95', margin:'0 0 40px' }}>
             Message from<br />
             <span style={{ color:'#F3AF19' }}>the Foundation</span>
           </h2>
@@ -215,7 +215,7 @@ export default function FeaturedMessage() {
           {/* Large quote */}
           <div style={{ position:'relative', marginBottom:'36px' }}>
             {/* Giant quote mark */}
-            <div style={{ fontSize:'120px', lineHeight:1, color:'#F3AF19', opacity:0.12, fontFamily:'Georgia, serif', position:'absolute', top:'-20px', left:'-10px', pointerEvents:'none', userSelect:'none' }}>
+            <div style={{ fontSize:'120px', lineHeight:1, color:'#F3AF19', opacity:0.12, fontFamily:"'Manrope', sans-serif", position:'absolute', top:'-20px', left:'-10px', pointerEvents:'none', userSelect:'none' }}>
               "
             </div>
             <blockquote style={{ ...inter, fontSize:'26px', fontWeight:400, color:'#040617', lineHeight:'1.8', margin:0, paddingLeft:'20px', borderLeft:'3px solid #F3AF19', fontStyle:'italic' }}>
@@ -273,7 +273,7 @@ export default function FeaturedMessage() {
           <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(243,175,25,0.1)', border:'1px solid rgba(243,175,25,0.25)', padding:'6px 14px', borderRadius:'100px', letterSpacing:'0.12em', textTransform:'uppercase', display:'inline-block', marginBottom:'20px' }}>
             Message from Chairman of the Board
           </span>
-          <h2 style={{ ...inter, fontSize:'32px', fontWeight:800, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
+          <h2 style={{ ...inter, fontSize:'30px', fontWeight:800, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
             Message from<br />
             <span style={{ color:'#F3AF19' }}>the Foundation</span>
           </h2>

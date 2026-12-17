@@ -61,8 +61,8 @@ export default function FAQ() {
         {/* Header */}
         <div className="flex flex-col gap-4 items-center text-center">
           {/* Decorative ? — sits in the flow above the heading so it never overlaps it */}
-          <span aria-hidden="true" style={{ ...inter, color: '#FFF099' }} className="block select-none text-[72px] md:text-[104px] font-semibold leading-[0.8] m-0">?</span>
-          <h2 style={{ ...inter }} className="text-[28px] md:text-[40px] font-semibold text-[#040617] tracking-[-0.6px] leading-[36px] md:leading-[48px] m-0">
+          <span aria-hidden="true" style={{ ...inter, color: 'rgba(243,175,25,0.3)' }} className="block select-none text-[72px] md:text-[104px] font-semibold leading-[0.8] m-0">?</span>
+          <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", lineHeight: 1.15 }} className="font-semibold text-[#040617] tracking-[-0.6px] m-0">
             Frequently Asked Questions
           </h2>
           <p style={{ ...inter }} className="text-base md:text-[19px] text-[#6F7181] tracking-[0.2px] leading-relaxed md:leading-[30px] m-0">
