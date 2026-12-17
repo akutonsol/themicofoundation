@@ -205,6 +205,8 @@ export default function ProjectDetailPage({ slug }) {
 
         .pd-hero-stat { padding:20px 24px; }
         @media (max-width:480px) { .pd-hero-stat { padding:18px 16px; } }
+        .pd-used-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+        @media (max-width:560px) { .pd-used-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .pd-used-stat:last-child { grid-column:1 / -1; } }
         .pd-story-p { text-align:justify; }
         @media (max-width:640px) { .pd-story-p { text-align:left; } }
 
@@ -489,8 +491,8 @@ export default function ProjectDetailPage({ slug }) {
               style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, color: "#FFFFFF", margin: 0, lineHeight: 1.1, letterSpacing: "-0.035em" }}>
               How Your<br /><em style={{ color: "#F3AF19", fontStyle: "normal" }}>Donation</em><br />Is Used
             </motion.h2>
-            <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }}
-              style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(16px,1.6vw,20px)", color: "rgba(255,255,255,0.4)", lineHeight: 1.7, margin: 0, fontWeight: 300, textAlign: "justify" }}>
+            <motion.p className="pd-story-p" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }}
+              style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(16px,1.6vw,20px)", color: "rgba(255,255,255,0.4)", lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
               Every dollar donated goes directly toward restoring and transforming {project.title} into a world-class educational institution.
             </motion.p>
           </div>
@@ -509,13 +511,13 @@ export default function ProjectDetailPage({ slug }) {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1px", background: "rgba(255,255,255,0.04)", borderRadius: "20px", overflow: "hidden", marginTop: "48px" }}>
+            className="pd-used-grid" style={{ display: "grid", gap: "1px", background: "rgba(255,255,255,0.04)", borderRadius: "20px", overflow: "hidden", marginTop: "48px" }}>
             {[
               { label: "Fundraising Goal", value: project.goal, prefix: "", suffix: "" },
               { label: "Total Raised", value: project.raised, prefix: "", suffix: "" },
               { label: "Percent Funded", value: project.progress, prefix: "", suffix: "%" },
             ].map((s, i) => (
-              <div key={i} style={{ padding: "32px 24px", background: i === 1 ? "rgba(243,175,25,0.08)" : "#102445", borderLeft: i > 0 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+              <div key={i} className="pd-used-stat" style={{ padding: "32px 24px", background: i === 1 ? "rgba(243,175,25,0.08)" : "#102445", borderLeft: i > 0 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
                 <StatCounter value={s.value} label={s.label} prefix={s.prefix} suffix={s.suffix} />
               </div>
             ))}
