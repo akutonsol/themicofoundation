@@ -55,7 +55,7 @@ function ToggleTabs({ activeTab, setActiveTab }) {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`min-w-[180px] rounded-[18px] px-8 py-4 text-[20px] font-semibold tracking-[-0.03em] transition ${
+            className={`min-w-[130px] rounded-[18px] px-6 py-3 text-[18px] sm:min-w-[180px] sm:px-8 sm:py-4 sm:text-[20px] font-semibold tracking-[-0.03em] transition ${
               activeTab === tab ? "bg-[#F3AF19] text-[#040617]" : "text-[#7A7D8B]"
             }`}
             style={inter}
@@ -84,8 +84,8 @@ function NewsCard({ item }) {
               ? <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
               : <div className="h-full w-full bg-[#E5E6EB]" />
             }
-            <div className="absolute left-0 top-0 flex items-center gap-2 px-5 py-3" style={{ backgroundColor: "#2EE66B" }}>
-              <span className="text-[16px] font-semibold text-[#040617]" style={inter}>
+            <div className="absolute left-0 top-0 flex items-center gap-2 px-5 py-3" style={{ backgroundColor: "#0B1B36" }}>
+              <span className="text-[16px] font-semibold text-[#F3AF19]" style={inter}>
                 ✦ {item.category || "Newsroom"}
               </span>
             </div>
@@ -105,7 +105,7 @@ function NewsCard({ item }) {
             >
               {item.title}
             </h3>
-            <p className="mt-4 max-w-[980px] text-justify text-[20px] leading-[1.55] text-[#7A7D8B] sm:text-[22px]" style={inter}>
+            <p className="mt-4 max-w-[980px] text-left sm:text-justify text-[20px] leading-[1.55] text-[#7A7D8B] sm:text-[22px]" style={inter}>
               {item.excerpt}
             </p>
           </div>
@@ -156,7 +156,7 @@ function EventLayout({ item, badge, badgeColor, badgeTextColor, children }) {
             >
               {item.title}
             </h3>
-            <p className="mt-4 text-justify text-[20px] leading-[1.5] text-[#7A7D8B]" style={inter}>
+            <p className="mt-4 text-left sm:text-justify text-[20px] leading-[1.5] text-[#7A7D8B]" style={inter}>
               {item.description || item.excerpt}
             </p>
           </div>
@@ -241,9 +241,15 @@ export default function NewsEventsPage() {
   }, []);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#FAF9F6] px-5 py-14 sm:px-8 lg:px-12">
+    <main className="relative min-h-screen overflow-hidden bg-[#FAF9F6] px-5 py-14 sm:px-8 lg:px-12">
       <BackgroundGrid />
       <div className="relative mx-auto max-w-[1560px]">
+        <h1
+          className="mb-8 text-center text-[clamp(34px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#040617]"
+          style={inter}
+        >
+          News &amp; Events
+        </h1>
         <ToggleTabs activeTab={activeTab} setActiveTab={setActiveTab} />
 
         <AnimatePresence mode="wait">
@@ -272,7 +278,7 @@ export default function NewsEventsPage() {
               transition={{ duration: 0.3 }}
             >
               <h2
-                className="mb-8 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[36px] lg:text-[44px]"
+                className="mb-8 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] lg:text-[44px]"
                 style={inter}
               >
                 Upcoming Events
@@ -286,7 +292,7 @@ export default function NewsEventsPage() {
               )}
 
               <h2
-                className="mb-8 mt-20 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[36px] lg:text-[44px]"
+                className="mb-8 mt-20 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] lg:text-[44px]"
                 style={inter}
               >
                 Ended Events
@@ -302,6 +308,6 @@ export default function NewsEventsPage() {
           )}
         </AnimatePresence>
       </div>
-    </section>
+    </main>
   );
 }
