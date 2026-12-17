@@ -41,16 +41,29 @@ function BackgroundGrid() {
 }
 
 function ImageLightbox({ image, onClose }) {
+  useEffect(() => {
+    if (!image) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [image, onClose]);
+
   return (
     <AnimatePresence>
       {image && (
-        <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 px-5 py-8"
+        <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[rgba(11,27,54,0.92)] px-5 py-8"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-          <motion.div className="relative max-h-[90vh] w-full max-w-[1200px] overflow-hidden rounded-[22px] bg-black"
+          <motion.div className="relative max-h-[90vh] w-full max-w-[1200px] overflow-hidden rounded-[22px] bg-[#0B1B36]"
             initial={{ scale: 0.92, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.92, opacity: 0, y: 20 }} transition={{ duration: 0.28 }}
             onClick={e => e.stopPropagation()}>
-            <button onClick={onClose}
+            <button onClick={onClose} aria-label="Close photo"
               className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black transition hover:bg-[#FFC53D]">
               <X className="h-6 w-6" />
             </button>
@@ -66,7 +79,7 @@ function GalleryGrid({ images, onImageClick }) {
   if (!images || images.length === 0) return null;
   return (
     <div className="mt-8">
-      <h2 className="mb-6 text-center text-[28px] font-semibold tracking-[-0.04em] text-[#040617] sm:text-[34px]" style={inter}>
+      <h2 className="mb-6 text-center text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#040617] lg:text-[44px]" style={inter}>
         Event Gallery
       </h2>
       <div className="grid auto-rows-[150px] grid-cols-2 gap-2 sm:auto-rows-[190px] md:grid-cols-4 lg:grid-cols-7 lg:auto-rows-[180px]">
@@ -116,19 +129,18 @@ export default function EventDetailPage() {
         }
       }`)
       .then(events => {
-        if (!events?.length) { setLoading(false); return; }
-        const idx = events.findIndex(e => e.slug === slug);
-        const safeIdx = idx === -1 ? 0 : idx;
-        const current = events[safeIdx];
+        const idx = (events || []).findIndex(e => e.slug === slug);
+        if (idx === -1) { setEvent(null); setPrevEvent(null); setNextEvent(null); setLoading(false); return; }
+        const current = events[idx];
         setEvent({ ...current, date: formatDate(current.date) });
-        if (safeIdx > 0) setPrevEvent({ ...events[safeIdx - 1], date: formatDate(events[safeIdx - 1].date) });
-        if (safeIdx < events.length - 1) setNextEvent({ ...events[safeIdx + 1], date: formatDate(events[safeIdx + 1].date) });
+        setPrevEvent(idx > 0 ? { ...events[idx - 1], date: formatDate(events[idx - 1].date) } : null);
+        setNextEvent(idx < events.length - 1 ? { ...events[idx + 1], date: formatDate(events[idx + 1].date) } : null);
         setLoading(false);
       })
       .catch(err => { console.error("EventDetailPage error:", err); setLoading(false); });
   }, [slug]);
 
-  if (loading) {
+  if (loading && slug) {
     return (
       <section className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
         <p className="text-[20px] text-[#8A8E9D]" style={inter}>Loading event...</p>
@@ -136,12 +148,12 @@ export default function EventDetailPage() {
     );
   }
 
-  if (!event) {
+  if (!slug || !event) {
     return (
       <section className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
         <div className="text-center">
           <p className="text-[20px] text-[#8A8E9D]" style={inter}>Event not found.</p>
-          <Link href="/news" className="mt-4 inline-block text-[#F3AF19] underline" style={inter}>Back to Events</Link>
+          <Link href="/news" className="mt-4 inline-block font-semibold text-[#0B1B36] underline decoration-[#F3AF19] decoration-2 underline-offset-4" style={inter}>Back to Events</Link>
         </div>
       </section>
     );
@@ -156,7 +168,7 @@ export default function EventDetailPage() {
       <BackgroundGrid />
       <div className="relative mx-auto max-w-[1500px]">
         <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
-          className="max-w-[1320px] text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-[#040617] sm:text-[44px] lg:text-[56px]" style={inter}>
+          className="max-w-[1320px] text-[clamp(34px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#040617]" style={inter}>
           {event.title}
         </motion.h1>
 
@@ -172,7 +184,7 @@ export default function EventDetailPage() {
 
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.08 }}
           className="mt-6 border-l border-[#E5E6EB] pl-5">
-          <p className="max-w-[1400px] text-[22px] leading-[1.6] tracking-[-0.02em] text-[#7A7D8B] sm:text-[26px]" style={inter}>
+          <p className="max-w-[1400px] text-[22px] leading-[1.6] tracking-[-0.02em] text-[#1A1D28] sm:text-[26px]" style={inter}>
             {event.description || event.excerpt}
           </p>
         </motion.div>
@@ -180,6 +192,7 @@ export default function EventDetailPage() {
         <GalleryGrid images={galleryImages} onImageClick={setSelectedImage} />
         <ImageLightbox image={selectedImage} onClose={() => setSelectedImage(null)} />
 
+        {(prevEvent || nextEvent) && (
         <div className="mt-14 flex flex-col gap-6 border-t border-black/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {prevEvent ? (
@@ -192,9 +205,7 @@ export default function EventDetailPage() {
                   <p className="text-[17px] text-[#7A7D8B]" style={inter}>{prevEvent.title}</p>
                 </div>
               </Link>
-            ) : (
-              <p className="text-[20px] font-semibold text-[#7A7D8B]" style={inter}>This Is First Event</p>
-            )}
+            ) : null}
           </div>
           <div>
             {nextEvent ? (
@@ -207,11 +218,10 @@ export default function EventDetailPage() {
                   <p className="text-[17px] text-[#7A7D8B]" style={inter}>{nextEvent.title}</p>
                 </div>
               </Link>
-            ) : (
-              <p className="text-right text-[20px] font-semibold text-[#7A7D8B]" style={inter}>This Is Last Event</p>
-            )}
+            ) : null}
           </div>
         </div>
+        )}
       </div>
     </section>
   );
