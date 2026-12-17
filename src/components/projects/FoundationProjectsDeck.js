@@ -43,15 +43,24 @@ function ProjectRow({ project, index, isActive, onClick }) {
 }
 
 function DetailModal({ project, onClose }) {
+  // Stop the page behind from scrolling while the popup is open
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(12px)', padding: '24px' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(11,27,54,0.85)', backdropFilter: 'blur(12px)', padding: '24px' }}
       onClick={onClose}>
       <motion.div initial={{ scale: 0.94, y: 24, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} exit={{ scale: 0.94, y: 24, opacity: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} onClick={e => e.stopPropagation()}
         className="proj-modal-card"
         style={{ width: '100%', maxWidth: '1100px', maxHeight: '90vh', overflowY: 'auto', background: NAVY_CARD, borderRadius: '28px', border: '1px solid rgba(243,175,25,0.22)', boxShadow: 'var(--shadow-dark-4)', display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-        <div className="proj-modal-img" style={{ position: 'relative', minHeight: '520px', background: '#0d1b2e' }}>
+        <div className="proj-modal-img" style={{ position: 'relative', minHeight: '520px', background: NAVY }}>
           {project.image && <img src={project.image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', position: 'absolute', inset: 0 }} />}
           <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to right, transparent 60%, ${NAVY_CARD})` }} />
           <div style={{ position: 'absolute', top: '24px', left: '24px' }}>
@@ -161,7 +170,7 @@ export default function FoundationProjectsDeck() {
                 <span style={{ display: 'block', width: '32px', height: '2px', background: GOLD }} />
                 Active Initiatives
               </p>
-              <h2 style={{ ...inter, fontSize: 'clamp(40px,5.4vw,80px)', fontWeight: 700, lineHeight: 1.02, letterSpacing: '-0.04em', color: '#FFFFFF', margin: 0 }}>
+              <h1 style={{ ...inter, fontSize: 'clamp(40px,5.4vw,80px)', fontWeight: 700, lineHeight: 1.02, letterSpacing: '-0.04em', color: '#FFFFFF', margin: 0 }}>
                 Building The Future<br />
                 <span style={{ color: GOLD, position: 'relative', display: 'inline-block', paddingBottom: '0.18em' }}>
                   Through Projects.
@@ -169,7 +178,7 @@ export default function FoundationProjectsDeck() {
                     <path d="M3 13 C 80 3, 190 2, 297 9" fill="none" stroke={GOLD} strokeWidth="4" strokeLinecap="round" />
                   </svg>
                 </span>
-              </h2>
+              </h1>
             </div>
             <p className="fp-intro" style={{ ...inter, fontSize: 'clamp(16px,1.3vw,19px)', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, maxWidth: '440px', margin: 0 }}>
               Transformational initiatives supporting education, restoration, and infrastructure development.

@@ -121,7 +121,7 @@ export default function ProjectSponsorsSection() {
             <span style={{ display: "block", width: "32px", height: "2px", background: GOLD }} />
             All Projects
           </p>
-          <h2 className="text-[36px] font-bold leading-[1.05] tracking-[-0.04em] text-[#0B1B36] sm:text-[48px] lg:text-[60px]" style={inter}>
+          <h2 className="text-[clamp(30px,3vw,44px)] font-bold leading-[1.1] tracking-[-0.04em] text-[#0B1B36]" style={inter}>
             Foundation Projects
           </h2>
           <p className="mt-5 max-w-[720px] text-[17px] leading-[1.7] text-[#6F7181] sm:text-[19px]" style={inter}>

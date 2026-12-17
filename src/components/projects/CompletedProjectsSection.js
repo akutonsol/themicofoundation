@@ -41,21 +41,22 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
       if (e.key === "ArrowLeft") onPrev();
     };
     document.addEventListener("keydown", handler);
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", handler); document.body.style.overflow = ""; };
+    return () => { document.removeEventListener("keydown", handler); document.body.style.overflow = prevOverflow; };
   }, [onClose, onNext, onPrev]);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.88)', backdropFilter: 'blur(12px)', padding: '24px' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(11,27,54,0.88)', backdropFilter: 'blur(12px)', padding: '24px' }}
       onClick={onClose}>
       <motion.div initial={{ scale: 0.96, y: 18, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} exit={{ scale: 0.96, opacity: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{ width: '100%', maxWidth: '1400px', background: '#0A1628', borderRadius: '20px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'var(--shadow-dark-4)' }}
+        style={{ width: '100%', maxWidth: '1400px', background: '#102445', borderRadius: '20px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'var(--shadow-dark-4)' }}
         onClick={e => e.stopPropagation()}>
-        <div style={{ position: 'relative', aspectRatio: '16/9', width: '100%', background: '#0d1b2e' }}>
+        <div style={{ position: 'relative', aspectRatio: '16/9', width: '100%', background: '#0B1B36' }}>
           {image?.url && <img src={image.url} alt={image.alt || project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
-          <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>✕</button>
+          <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(11,27,54,0.6)', backdropFilter: 'blur(8px)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>✕</button>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <div>
@@ -77,12 +78,12 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
 function ProjectImage({ image, index, className = "", onOpen, accent }) {
   return (
     <motion.button type="button" variants={imageVariants} onClick={() => onOpen(index)}
-      className={`group relative overflow-hidden rounded-[10px] bg-[#0d1b2e] text-left ${className}`}
+      className={`group relative overflow-hidden rounded-[10px] bg-[#102445] text-left ${className}`}
       style={{ boxShadow: 'var(--shadow-dark-2)' }}
       whileHover={{ y: -3 }} transition={{ duration: 0.22 }}>
       <div className="relative h-full w-full">
         {image?.url && <img src={image.url} alt={image.alt || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.5s ease' }} />}
-        <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
+        <div className="absolute inset-0 bg-[#0B1B36]/0 transition-colors duration-300 group-hover:bg-[#0B1B36]/20" />
         <div className="pointer-events-none absolute bottom-3 right-3 rounded-full px-3 py-1 text-xs font-semibold text-[#040617] opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: accent }}>View</div>
       </div>
     </motion.button>
@@ -125,7 +126,7 @@ function GalleryMobile({ project, onOpen }) {
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:hidden">
         {project.images.map((img, i) => (
           <motion.button key={`${project.id}-${i}`} type="button" variants={imageVariants} onClick={() => onOpen(i)}
-            className="group relative min-w-[84%] snap-center overflow-hidden rounded-[12px] bg-[#0d1b2e] aspect-[1/1.15]">
+            className="group relative min-w-[84%] snap-center overflow-hidden rounded-[12px] bg-[#102445] aspect-[1/1.15]">
             {img?.url && <img src={img.url} alt={img.alt || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
           </motion.button>
         ))}
