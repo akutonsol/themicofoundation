@@ -13,7 +13,7 @@ const imgMobileStarYellow =  "/images/home-static/marquee-spot.png"
 const TEXT   = 'Together For a Better Future'
 const REPEAT = 8
 
-const inter = { fontFamily: "'inter', sans-serif" }
+const inter = { fontFamily: "'Manrope', sans-serif" }
 
 // ── Desktop strip — 32px text, 120px height, 24px gap ──
 function MarqueeStrip({ bg, rotation, direction, imgStar, speed = 60, fontSize = '32px', height = '120px', gap = '24px', padding = '24px 0', textColor = '#040617' }) {
@@ -86,7 +86,6 @@ export default function MarqueeLines() {
   return (
     <section ref={ref} style={{ backgroundColor: '#FFFDF9', overflow: 'hidden', position: 'relative' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=inter:wght@600&display=swap');
 
         /* ── DESKTOP ── */
         .marquee-desktop { display: block; height: 300px; padding: 20px 0; }

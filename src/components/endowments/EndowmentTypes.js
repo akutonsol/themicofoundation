@@ -119,10 +119,10 @@ export default function EndowmentTypes() {
         @media (min-width: 1024px) { .et-heading { font-size: min(44px, calc((100vw - 168px) / 18.6)); } }
       `}</style>
       <div className="mx-auto w-full max-w-[1920px]">
-        <motion.h1 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
           className="et-heading mb-16 w-full text-center font-extrabold leading-[1.05] tracking-[-0.05em] text-[#040617]" style={{ ...inter, whiteSpace: 'nowrap', textWrap: 'nowrap' }}>
           {heading}
-        </motion.h1>
+        </motion.h2>
 
         <div>
           <div className="mx-auto flex max-w-[1180px] flex-col gap-12">

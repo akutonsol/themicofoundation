@@ -7,12 +7,12 @@ import { client, urlFor, queries } from '@/sanity/lib/sanity'
 const GOLD = '#f3af19'
 const FALLBACK_IMG = ''
 
-// Card palette: black, green, gold, yellow (cycled by position).
+// Card palette: navy, green, gold, ivory (cycled by position).
 const CARD_COLORS = [
   { bg: '#0B1B36', fg: '#FFFFFF', accent: '#f3af19' },
   { bg: '#1A8C4A', fg: '#FFFFFF', accent: '#F3AF19' },
   { bg: '#f3af19', fg: '#141210', accent: '#141210' },
-  { bg: '#F3AF19', fg: '#141210', accent: '#141210' },
+  { bg: '#FAF8F3', fg: '#0B1B36', accent: '#B8860B', border: '1px solid rgba(11,27,54,0.12)' },
 ]
 
 const DEFAULTS = {
@@ -97,7 +97,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
   return (
     <section className="el">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
         .el { background: #F6F0E2; }
 
@@ -112,7 +112,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .el-hero-text { max-width: 620px; }
         .el-eyebrow { font-family:'Manrope',sans-serif; font-size:13px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:${GOLD}; margin:0 0 8px; }
         .el-eyebrow-rule { width:56px; height:3px; background:${GOLD}; border-radius:3px; margin:0 0 26px; }
-        .el-title { font-family:'Cormorant Garamond', serif; font-size: clamp(34px, 4.2vw, 56px); font-weight:600; line-height:1.02; letter-spacing:-0.01em; color:#fff; margin:0 0 22px; }
+        .el-title { font-family:'Manrope', sans-serif; font-size: clamp(34px, 4.2vw, 56px); font-weight:800; line-height:1.05; letter-spacing:-0.03em; color:#fff; margin:0 0 22px; }
         .el-sub { font-family:'Manrope',sans-serif; font-size: clamp(16px,1.4vw,18px); line-height:1.65; color:rgba(255,255,255,0.74); margin:0 0 clamp(28px,4vw,40px); max-width:500px; }
         .el-cta { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; background:${GOLD}; color:#141210; font-family:'Manrope',sans-serif; font-size:16px; font-weight:700; padding:18px 40px; border-radius:6px; text-decoration:none; transition: background .2s, transform .2s; box-shadow:0 14px 34px rgba(243,175,25,0.28); }
         .el-cta:hover { background:#FFC53D; transform: translateY(-2px); }
@@ -144,7 +144,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
         .el-card-more { font-family:'Manrope', sans-serif; font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; margin:16px 0 0; opacity:0.85; }
 
         /* ── POPOVER ── */
-        .elm-overlay { position:fixed; inset:0; background:rgba(4,6,23,0.6); backdrop-filter:blur(4px); z-index:5000; }
+        .elm-overlay { position:fixed; inset:0; background:rgba(11,27,54,0.7); backdrop-filter:blur(4px); z-index:5000; }
         .elm-wrap { position:fixed; inset:0; z-index:5001; display:flex; align-items:center; justify-content:center; padding: clamp(16px,4vw,40px); }
         .elm-modal { position:relative; width:100%; max-width:540px; background:#FFFDF9; border-radius:22px; overflow:hidden; box-shadow:0 40px 90px rgba(4,6,23,0.4); }
         .elm-head { padding: clamp(30px,4vw,44px) clamp(26px,3vw,40px); display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
@@ -194,7 +194,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
           {cards.map((c, i) => (
             <motion.button key={i} type="button" className="el-card"
               onClick={() => setActive(c)}
-              style={{ background: c.color.bg, color: c.color.fg }}
+              style={{ background: c.color.bg, color: c.color.fg, border: c.color.border }}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: i * 0.08 }}
             >
               <div className="el-card-icon" style={{ color: c.color.fg }}>{ICONS[c.icon] || ICONS.family}</div>
@@ -218,7 +218,7 @@ export default function EndowmentLegacy({ variant = 'both' }) {
                 transition={{ type: 'spring', damping: 26, stiffness: 260 }}
               >
                 <button type="button" className="elm-close" onClick={() => setActive(null)} aria-label="Close">×</button>
-                <div className="elm-head" style={{ background: active.color.bg, color: active.color.fg }}>
+                <div className="elm-head" style={{ background: active.color.bg, color: active.color.fg, borderBottom: active.color.border }}>
                   <div className="elm-head-icon">{ICONS[active.icon] || ICONS.family}</div>
                   <h3>{active.label}</h3>
                 </div>

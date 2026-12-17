@@ -16,7 +16,7 @@ const imgMobileStarGrey = "/images/home-static/yspot.svg"
 const imgMobileSparkle  = "/images/home-static/sparkle-pub.png"
 
 
-const inter    = { fontFamily: "'inter', sans-serif" }
+const inter    = { fontFamily: "'Manrope', sans-serif" }
  
 
 // Desktop publications — your existing data
@@ -111,7 +111,6 @@ export default function Publications() {
   return (
     <section style={{ backgroundColor: '#FFFDF9', position: 'relative', overflow: 'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=inter:wght@400;600;800&family=inter:wght@400&display=swap');
         .pub-card { transition: transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized); }
         .pub-card:hover { box-shadow: var(--shadow-4); transform: translateY(-5px); }
 

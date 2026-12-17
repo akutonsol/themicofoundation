@@ -58,14 +58,14 @@ export default function TeamProfileModal({ member, isOpen, onClose }) {
               <div className="p-6 sm:p-8">
                 <p
                   className="text-[18px] text-[#8A8E9D]"
-                  style={{ fontFamily: "'inter', sans-serif" }}
+                  style={{ fontFamily: "'Manrope', sans-serif" }}
                 >
                   {member.role}
                 </p>
 
                 <h2
                   className="mt-2 text-[34px] font-semibold leading-[1.05] tracking-[-0.05em] text-[#040617] sm:text-[46px]"
-                  style={{ fontFamily: "'inter', sans-serif" }}
+                  style={{ fontFamily: "'Manrope', sans-serif" }}
                 >
                   {member.name}
                 </h2>
@@ -73,7 +73,7 @@ export default function TeamProfileModal({ member, isOpen, onClose }) {
                 {member.department && (
                   <p
                     className="mt-3 text-[18px] text-[#565B6B]"
-                    style={{ fontFamily: "'inter', sans-serif" }}
+                    style={{ fontFamily: "'Manrope', sans-serif" }}
                   >
                     {member.department}
                   </p>
@@ -81,7 +81,7 @@ export default function TeamProfileModal({ member, isOpen, onClose }) {
 
                 <p
                   className="mt-6 text-[19px] leading-[1.6] text-[#6F7181]"
-                  style={{ fontFamily: "'inter', sans-serif" }}
+                  style={{ fontFamily: "'Manrope', sans-serif" }}
                 >
                   {member.bio}
                 </p>
@@ -91,7 +91,7 @@ export default function TeamProfileModal({ member, isOpen, onClose }) {
                     {member.email && (
                       <p
                         className="text-[17px] text-[#040617]"
-                        style={{ fontFamily: "'inter', sans-serif" }}
+                        style={{ fontFamily: "'Manrope', sans-serif" }}
                       >
                         <span className="text-[#8A8E9D]">Email:</span> {member.email}
                       </p>
@@ -100,7 +100,7 @@ export default function TeamProfileModal({ member, isOpen, onClose }) {
                     {member.tenure && (
                       <p
                         className="text-[17px] text-[#040617]"
-                        style={{ fontFamily: "'inter', sans-serif" }}
+                        style={{ fontFamily: "'Manrope', sans-serif" }}
                       >
                         <span className="text-[#8A8E9D]">Tenure:</span> {member.tenure}
                       </p>
