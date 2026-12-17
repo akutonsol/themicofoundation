@@ -88,12 +88,12 @@ export default function JoinCommunity() {
   return (
     <section className="jc-root" style={{ backgroundImage: `url('${c.bgUrl}')` }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
         .jc-root { position:relative; min-height: calc(100dvh - 96px); background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; padding: clamp(32px,5vw,64px) 16px; }
         .jc-root::before { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(4,6,23,.25), rgba(4,6,23,.45)); }
         .jc-card { position:relative; width:100%; max-width:640px; background:#FFFDF9; border-radius:22px; padding: clamp(28px,4vw,44px) clamp(22px,4vw,48px); box-shadow: 0 30px 80px rgba(4,6,23,.35); font-family:'Manrope',sans-serif; color:#040617; }
         .jc-card::after { content:''; position:absolute; inset:6px; border:1px solid rgba(243,175,25,.55); border-radius:17px; pointer-events:none; }
-        .jc-title { font-family:'Cormorant Garamond',serif; font-weight:700; font-size: clamp(32px,4.2vw,46px); line-height:1.05; text-align:center; margin:0; color:#040617; }
+        .jc-title { font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:-0.03em; font-size: clamp(34px,4.2vw,56px); line-height:1.05; text-align:center; margin:0; color:#040617; }
         .jc-tag { text-align:center; margin:10px 0 0; font-size:14px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#B8860B; }
         .jc-orn { display:flex; align-items:center; justify-content:center; gap:14px; margin:12px 0 22px; color:#f3af19; }
         .jc-orn::before, .jc-orn::after { content:''; width:80px; height:1px; background:linear-gradient(90deg, transparent, #f3af19); }
@@ -119,7 +119,7 @@ export default function JoinCommunity() {
         .jc-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
         .jc-foot { margin:22px 0 0; text-align:center; font-size:12px; color:#8A8C99; }
         .jc-done { text-align:center; padding:18px 0 6px; }
-        .jc-done h3 { font-family:'Cormorant Garamond',serif; font-size:30px; margin:12px 0 8px; }
+        .jc-done h3 { font-family:'Manrope',sans-serif; font-weight:700; font-size:30px; margin:12px 0 8px; }
         .jc-done p { margin:0 auto; max-width:440px; color:#4A4C5A; line-height:1.65; }
         @media (max-width: 560px) { .jc-form { grid-template-columns:1fr; } }
       `}</style>

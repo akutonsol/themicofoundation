@@ -11,7 +11,9 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <Messages />
+      <main>
+        <Messages />
+      </main>
       <Footer />
     </>
   );

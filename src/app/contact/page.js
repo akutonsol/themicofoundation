@@ -10,8 +10,10 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <Contact />
-      <FAQ />
+      <main>
+        <Contact />
+        <FAQ />
+      </main>
       <Footer />
     </>
   );

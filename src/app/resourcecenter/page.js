@@ -10,8 +10,9 @@ export default function Page() {
   return (
     <>
       <Navbar />
-           <ResourceCenter /> 
-     
+      <main>
+        <ResourceCenter />
+      </main>
       <Footer />
     </>
   );

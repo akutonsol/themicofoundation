@@ -171,7 +171,7 @@ export default function HistoryPage() {
           </motion.p>
 
           <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.05 }}
-            className="w-fit max-w-full bg-[#EEE6D9] px-3 py-1 text-[34px] font-normal leading-[1.05] tracking-[-0.03em] text-[#24180A] sm:text-[44px] lg:text-[56px]" style={inter}>
+            className="w-fit max-w-full bg-[#EEE6D9] px-3 py-1 text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-[#24180A] sm:text-[44px] lg:text-[56px]" style={inter}>
             {headingLines.map((line, i) => (
               <span key={i}>{line}{i < headingLines.length - 1 && <br />}</span>
             ))}

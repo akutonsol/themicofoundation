@@ -79,7 +79,7 @@ export default function Messages({ archived = false }) {
     <section style={{ backgroundColor:'#FFFDF9', padding:'80px 24px', minHeight:'600px', display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', justifyContent:'center', textAlign:'center' }}>
       {archived ? (
         <>
-          <h2 style={{ ...inter, fontSize:'48px', fontWeight:600, color:'#040617', margin:0 }}>Archived Messages</h2>
+          <h1 style={{ ...inter, fontSize:'clamp(34px, 4.2vw, 56px)', fontWeight:700, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.05, margin:0 }}>Archived Messages</h1>
           <p style={{ ...inter, color:'#6F7181', fontSize:'20px', margin:0 }}>There are no archived messages yet.</p>
           <ArchiveToggle archived />
         </>
@@ -138,10 +138,10 @@ export default function Messages({ archived = false }) {
         <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:'-24px' }}>
           <ArchiveToggle archived={archived} />
         </div>
-        <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
-          <h2 style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.15, margin:0, whiteSpace:'nowrap' }}>
+        <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'32px' }}>
+          <h1 style={{ ...inter, fontSize:'clamp(34px, 4.2vw, 56px)', fontWeight:700, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.05, margin:0 }}>
             {archived ? 'Archived Messages' : sectionData.heading}
-          </h2>
+          </h1>
           <div style={{ borderRight:'1px solid #E5E6EB', paddingRight:'16px', maxWidth:'463px' }}>
             <p style={{ ...inter, fontSize:'20px', fontWeight:400, color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>
               {sectionData.description}
@@ -251,7 +251,7 @@ export default function Messages({ archived = false }) {
 
         <div style={{ display:'flex', flexDirection:'column', gap:'16px', alignItems:'center', textAlign:'center', width:'100%' }}>
           <ArchiveToggle archived={archived} />
-          <h2 style={{ ...inter, fontSize: 'clamp(30px, 3vw, 44px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight: 1.15, margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h2>
+          <h1 style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight:700, color:'#040617', letterSpacing:'-0.03em', lineHeight: 1.05, margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h1>
           <p style={{ ...inter, fontSize:'20px', fontWeight:400, color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>{sectionData.description}</p>
         </div>
 

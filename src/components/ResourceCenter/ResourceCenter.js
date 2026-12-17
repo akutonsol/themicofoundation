@@ -231,7 +231,7 @@ export default function ResourceCenter() {
             <motion.h1
               initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.65 }}
-              style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 600, lineHeight: '1.05', letterSpacing: '-0.03em', color: '#040617', margin: 0 }}
+              style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 700, lineHeight: '1.05', letterSpacing: '-0.03em', color: '#040617', margin: 0 }}
             >
               Resource Center
             </motion.h1>

@@ -10,8 +10,10 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <HeroSection />
-      <SponsorhshipForm />
+      <main>
+        <HeroSection />
+        <SponsorhshipForm />
+      </main>
       <Footer />
     </>
   );

@@ -10,7 +10,9 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <Messages archived />
+      <main>
+        <Messages archived />
+      </main>
       <Footer />
     </>
   );

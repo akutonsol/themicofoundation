@@ -170,7 +170,7 @@ export default function FoundationProjectsDeck() {
                 <span style={{ display: 'block', width: '32px', height: '2px', background: GOLD }} />
                 Active Initiatives
               </p>
-              <h1 style={{ ...inter, fontSize: 'clamp(40px,5.4vw,80px)', fontWeight: 700, lineHeight: 1.02, letterSpacing: '-0.04em', color: '#FFFFFF', margin: 0 }}>
+              <h1 style={{ ...inter, fontSize: 'clamp(34px,4.2vw,56px)', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.04em', color: '#FFFFFF', margin: 0 }}>
                 Building The Future<br />
                 <span style={{ color: GOLD, position: 'relative', display: 'inline-block', paddingBottom: '0.18em' }}>
                   Through Projects.

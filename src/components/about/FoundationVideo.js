@@ -73,7 +73,7 @@ export default function FoundationVideo() {
             <motion.h1
               initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.65 }}
-              className="text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[56px]"
+              className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[56px]"
               style={inter}
             >
               {content.heading}

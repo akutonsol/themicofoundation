@@ -128,7 +128,7 @@ export default function ContactUs() {
             className="contact-title"
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.65 }}
-            style={{ ...inter, fontSize: 32, fontWeight: 600, lineHeight: 1.05, letterSpacing: "-0.03em", color: "#040617", margin: 0 }}
+            style={{ ...inter, fontSize: "clamp(34px, 4.2vw, 56px)", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.03em", color: "#040617", margin: 0 }}
           >
             {settings.heading}
           </motion.h1>
@@ -223,7 +223,6 @@ export default function ContactUs() {
           .contact-wrapper { padding: 0 24px !important; }
           .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
           .contact-info { justify-self: stretch !important; }
-          .contact-title { font-size: 26px !important; }
         }
         @media (max-width: 640px) {
           .contact-info { padding-left: 20px !important; }
