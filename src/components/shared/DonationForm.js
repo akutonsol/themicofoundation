@@ -304,13 +304,13 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
       </div>
       {projects.length > 1 && (
         <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"32px",position:"relative",zIndex:1}}>
-          <button onClick={onPrev} style={{width:"44px",height:"44px",border:"2px solid #040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",background:"none",cursor:"pointer",opacity:0.6}}>
+          <button type="button" aria-label="Previous project" onClick={onPrev} style={{width:"44px",height:"44px",flexShrink:0,border:"2px solid #040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",background:"none",cursor:"pointer",opacity:0.6}}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#040617" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
           <div style={{display:"flex",flex:1,gap:"8px"}}>
             {projects.map((_,i) => <div key={i} style={{flex:1,height:"12px",borderRadius:"90px",backgroundColor:i===currentProject?"#F3AF19":"#6F7181",opacity:i===currentProject?1:0.2}}/>)}
           </div>
-          <button onClick={onNext} style={{width:"44px",height:"44px",backgroundColor:"#0B1B36",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
+          <button type="button" aria-label="Next project" onClick={onNext} style={{width:"44px",height:"44px",flexShrink:0,backgroundColor:"#0B1B36",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </button>
         </div>
@@ -351,7 +351,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",position:"relative",zIndex:1}}>
           <div style={{display:"flex",alignItems:"center",gap:"16px",opacity:0.6}}>
             <span style={{...inter,fontSize:"20px",color:"#040617"}}>Previous Project</span>
-            <button onClick={onPrev} style={{width:"44px",height:"44px",border:"2px solid #040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",background:"none",cursor:"pointer"}}>
+            <button type="button" aria-label="Previous project" onClick={onPrev} style={{width:"44px",height:"44px",flexShrink:0,border:"2px solid #040617",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",background:"none",cursor:"pointer"}}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#040617" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </button>
           </div>
@@ -359,7 +359,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
             {projects.map((_,i) => <div key={i} style={{width:"52px",height:"12px",borderRadius:"90px",backgroundColor:i===currentProject?"#F3AF19":"#d9d9d9",opacity:i===currentProject?1:0.4}}/>)}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"16px"}}>
-            <button onClick={onNext} style={{width:"44px",height:"44px",backgroundColor:"#0B1B36",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
+            <button type="button" aria-label="Next project" onClick={onNext} style={{width:"44px",height:"44px",flexShrink:0,backgroundColor:"#0B1B36",borderRadius:"12px",display:"flex",alignItems:"center",justifyContent:"center",border:"none",cursor:"pointer"}}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </button>
             <span style={{...inter,fontSize:"20px",color:"#040617"}}>Next Project</span>

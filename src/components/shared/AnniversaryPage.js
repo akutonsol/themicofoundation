@@ -32,7 +32,7 @@ export default function AnniversaryPage() {
   const image   = data?.pageImageUrl
 
   return (
-    <main style={{ background: '#000000', color: '#fff', minHeight: '70vh' }}>
+    <main style={{ background: '#0B1B36', color: '#fff', minHeight: '70vh' }}>
       <style>{`
         .anniv-wrap { max-width: 1100px; margin: 0 auto; padding: clamp(56px,8vw,110px) clamp(24px,6vw,64px); }
         .anniv-body p { font-family: 'Manrope', sans-serif; font-size: clamp(17px,1.5vw,20px); line-height: 1.85; color: rgba(255,255,255,0.78); margin: 0 0 26px; }

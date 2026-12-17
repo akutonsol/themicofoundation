@@ -109,7 +109,7 @@ export default function WorkWithUsHero() {
           <motion.h2
             initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="mb-5 text-[24px] font-semibold tracking-[-0.03em] text-white sm:text-[30px]"
+            className="mb-5 text-[24px] font-bold tracking-[-0.03em] text-white sm:text-[30px]"
             style={inter}
           >
             {cardsHeading}

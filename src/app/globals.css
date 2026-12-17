@@ -217,6 +217,12 @@ select:focus-visible,
 
 /* Side tab the campaign popup tucks into once closed. */
 .campaign-tab:hover { filter: brightness(1.2); }
+/* Phones: no justified text. Narrow lines leave wide gaps between words. */
+@media (max-width: 639.98px) {
+  .text-justify, [style*="text-align:justify"], [style*="text-align: justify"],
+  .fm-body p, .ct-chair-body p, .ct-sub, .ft-reading p, .ft-rc-narrative p, .ft-bio,
+  .elm-desc, .elm-tax-body, .pd-story-p { text-align: left !important; }
+}
 /* Small phones: a slimmer tab, so it covers less of the page edge. */
 @media (max-width: 480px) {
   .campaign-tab { padding: 10px 5px !important; gap: 7px !important; border-radius: 12px 0 0 12px !important; }

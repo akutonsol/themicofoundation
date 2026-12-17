@@ -274,15 +274,15 @@ export default function Messages({ archived = false }) {
           </AnimatePresence>
 
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', width:'100%' }}>
-            <button onClick={prev} style={{ width:'44px', height:'44px', border:'2px solid #E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', background:'none', cursor:'pointer', opacity:0.6, flexShrink:0, outline:'none' }}>
+            <button type="button" aria-label="Previous message" onClick={prev} style={{ width:'44px', height:'44px', border:'2px solid #E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', background:'none', cursor:'pointer', opacity:0.6, flexShrink:0, outline:'none' }}>
               <img src={imgArrowPrev} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
             </button>
             <div style={{ display:'flex', gap:'8px' }}>
               {people.map((_, i) => (
-                <button key={i} onClick={() => goTo(i)} style={{ width:'52px', height:'12px', borderRadius:'90px', backgroundColor: i === safeCurrent ? '#F3AF19' : '#d9d9d9', opacity: i === safeCurrent ? 1 : 0.4, border:'none', cursor:'pointer', padding:0, transition:'all 0.3s', outline:'none' }} />
+                <button type="button" key={i} aria-label={`Show message ${i + 1}`} aria-current={i === safeCurrent ? 'true' : undefined} onClick={() => goTo(i)} style={{ width:'52px', height:'12px', borderRadius:'90px', backgroundColor: i === safeCurrent ? '#F3AF19' : '#d9d9d9', opacity: i === safeCurrent ? 1 : 0.4, border:'none', cursor:'pointer', padding:0, transition:'all 0.3s', outline:'none' }} />
               ))}
             </div>
-            <button onClick={next} style={{ width:'44px', height:'44px', backgroundColor:'#E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', border:'none', cursor:'pointer', flexShrink:0, outline:'none' }}>
+            <button type="button" aria-label="Next message" onClick={next} style={{ width:'44px', height:'44px', backgroundColor:'#E5E6EB', borderRadius:'12px', display:'flex', alignItems:'center', justifyContent:'center', border:'none', cursor:'pointer', flexShrink:0, outline:'none' }}>
               <img src={imgArrowNext} alt="" style={{ width:'24px', height:'24px', objectFit:'contain' }} />
             </button>
           </div>

@@ -247,7 +247,7 @@ export default function ResourceCenter() {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.12 }} style={{ marginTop: '34px' }}>
-            <h2 style={{ ...inter, fontSize: '32px', fontWeight: 600, color: '#040617', margin: '0 0 22px', letterSpacing: '-0.04em' }}>Search Filter</h2>
+            <h2 style={{ ...inter, fontSize: '32px', fontWeight: 700, color: '#040617', margin: '0 0 22px', letterSpacing: '-0.04em' }}>Search Filter</h2>
             <div className="resource-filter-grid">
               <Field label="Report Name (Optional)">
                 <div style={{ height: '48px', border: '1px solid rgba(4,6,23,0.07)', borderRadius: '8px', backgroundColor: '#FFFDF9', display: 'flex', alignItems: 'center', padding: '0 14px', gap: '10px' }}>

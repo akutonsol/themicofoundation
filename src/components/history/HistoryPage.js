@@ -210,7 +210,7 @@ export default function HistoryPage() {
             <img src="/images/home/the_mico_foundation.png" alt="" aria-hidden="true"
               className="pointer-events-none absolute left-1/2 top-0 hidden w-[420px] -translate-x-1/2 opacity-[0.08] mix-blend-multiply sm:block" />
             <div className="sticky top-28">
-              <h2 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[36px] lg:text-[44px]" style={inter}>{content.storyHeading}</h2>
+              <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[36px] lg:text-[44px]" style={inter}>{content.storyHeading}</h2>
             </div>
           </div>
           <div className="space-y-10 border-l border-[#24180A]/20 pl-8">
@@ -225,7 +225,7 @@ export default function HistoryPage() {
       {/* ── CTA ── */}
       <section className="px-6 py-24 sm:px-10 lg:px-20">
         <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 rounded-[36px] bg-[#F3AF19] p-10 sm:p-14 lg:flex-row lg:items-center">
-          <h2 className="max-w-[850px] text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#24180A] sm:text-[36px] lg:text-[44px]" style={inter}>{content.ctaHeading}</h2>
+          <h2 className="max-w-[850px] text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#24180A] sm:text-[36px] lg:text-[44px]" style={inter}>{content.ctaHeading}</h2>
           <a href={content.ctaButtonLink} className="inline-flex items-center gap-3 rounded-[18px] bg-[#0B1B36] px-8 py-5 text-[17px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#163061]" style={inter}>
             {content.ctaButtonText}
             <ArrowRight className="h-5 w-5" />

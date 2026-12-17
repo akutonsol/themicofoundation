@@ -42,7 +42,7 @@ export default async function LegalPage({ page }) {
           {doc.intro && <div className="mt-8"><Body text={doc.intro} email={email} /></div>}
           {(doc.sections || []).map((s, i) => (
             <section key={i} className="mt-10">
-              <h2 className="mb-3 text-[22px] font-semibold text-[#040617]">{s.heading}</h2>
+              <h2 className="mb-3 text-[22px] font-bold text-[#040617]">{s.heading}</h2>
               <Body text={s.body} email={email} />
             </section>
           ))}
