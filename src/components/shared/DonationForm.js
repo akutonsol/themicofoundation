@@ -288,15 +288,15 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <a href={"/projectdetail/" + p.slug} style={{...inter,fontSize:"24px",color:"#6F7181",textDecoration:"underline"}}>Learn more</a>
       </div>
       <div style={{position:"relative",zIndex:1}}>
-        <p style={{...inter,fontSize:"32px",color:"#5EDA71",textAlign:"center",margin:"0 0 4px"}}>{pct}%</p>
+        <p style={{...inter,fontSize:"32px",color:"#B8860B",textAlign:"center",margin:"0 0 4px"}}>{pct}%</p>
         <div style={{display:"flex",gap:"3px"}}>
           {Array.from({length:TOTAL_MOBILE}).map((_,i) => (
-            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#5EDA71":"#6F7181",opacity:i<fil?1:0.2}}/>
+            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#F3AF19":"#6F7181",opacity:i<fil?1:0.2}}/>
           ))}
         </div>
         <div style={{display:"flex",justifyContent:"space-between",marginTop:"4px"}}>
           <span style={{...inter,fontSize:"24px",color:"#6F7181",opacity:0.6}}>$0</span>
-          <span style={{...inter,fontSize:"24px",color:"#5EDA71"}}>{p.raised}</span>
+          <span style={{...inter,fontSize:"24px",color:"#B8860B"}}>{p.raised}</span>
           <span style={{...inter,fontSize:"24px",color:"#6F7181",opacity:0.6}}>{p.goal}</span>
         </div>
       </div>
@@ -333,15 +333,15 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <img src={p.photo} alt={p.title} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
       </div>
       <div style={{display:"flex",flexDirection:"column",gap:"8px",position:"relative",zIndex:1}}>
-        <p style={{...inter,fontSize:"32px",fontWeight:400,color:"#5EDA71",textAlign:"center",letterSpacing:"-0.32px",margin:0}}>{pct}%</p>
+        <p style={{...inter,fontSize:"32px",fontWeight:400,color:"#B8860B",textAlign:"center",letterSpacing:"-0.32px",margin:0}}>{pct}%</p>
         <div style={{display:"flex",gap:"4px"}}>
           {Array.from({length:TOTAL_DESKTOP}).map((_,i) => (
-            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#5EDA71":"#d9d9d9",opacity:i<fil?1:0.4}}/>
+            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#F3AF19":"#d9d9d9",opacity:i<fil?1:0.4}}/>
           ))}
         </div>
         <div style={{display:"flex",justifyContent:"space-between"}}>
           <span style={{...inter,fontSize:"24px",color:"#6F7181",opacity:0.8}}>$0</span>
-          <span style={{...inter,fontSize:"24px",color:"#5EDA71"}}>{p.raised}</span>
+          <span style={{...inter,fontSize:"24px",color:"#B8860B"}}>{p.raised}</span>
           <span style={{...inter,fontSize:"24px",color:"#6F7181",opacity:0.8}}>{p.goal}</span>
         </div>
       </div>

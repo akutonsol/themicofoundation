@@ -42,7 +42,7 @@ export default function DonatePageClient() {
         .dp-btn { margin-top:20px; display:inline-flex; align-items:center; justify-content:center; background:#F3AF19; color:#040617; font-weight:600; font-size:16px; padding:14px 40px; border-radius:18px; border:0; cursor:pointer; transition:transform .15s; }
         .dp-btn:hover { transform:translateY(-1px); }
         .dp-sheet { position:absolute; inset:0; z-index:40; background:#FFFDF9; overflow-y:auto; }
-        .dp-close { position:sticky; top:16px; float:right; margin:16px 24px 0 0; z-index:5; width:44px; height:44px; border-radius:50%; border:1px solid #E5E6EB; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 14px rgba(4,6,23,.12); }
+        .dp-close { position:sticky; top:16px; margin:16px 24px -60px auto; z-index:5; width:44px; height:44px; border-radius:50%; border:1px solid #E5E6EB; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 14px rgba(4,6,23,.12); }
         .dp-close:hover { background:#F3AF19; border-color:#F3AF19; }
         @media (min-width: 768px) {
           .dp-stage { height: calc(100dvh - var(--dp-nav, 108px)); }
