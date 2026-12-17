@@ -25,11 +25,21 @@ function StepButton({ onClick, disabled, label, children }) {
 // Default product image: a real clay brick (transparent PNG) with the donor's
 // name carved into its front face. Face bounds were measured on
 // /images/campaign/brick.png (958×620): x 15%–97%, y 12%–92%, tilted ~-2°.
-function BrickWithName({ name, mobile }) {
-  const len = (name || "").length;
+// Name size is a share of the brick width (cqw), so it scales with the brick on
+// every screen. It also shrinks until the longest word fits on one line, so a
+// name only ever wraps between words.
+const ENGRAVE_BASE = 8.5;   // cqw for a short name (about 40px on the desktop brick)
+const ENGRAVE_ROOM = 62;    // cqw of usable width across the brick face
+const ENGRAVE_CHAR = 0.86;  // average Cinzel capital width plus letter spacing, in em
+
+function BrickWithName({ name }) {
+  const text = name || "";
+  const len = text.length;
   const scale = len <= 12 ? 1 : len <= 18 ? 0.82 : len <= 26 ? 0.68 : 0.56;
+  const longest = Math.max(1, ...text.split(/\s+/).map(w => w.length));
+  const size = Math.min(ENGRAVE_BASE * scale, ENGRAVE_ROOM / (longest * ENGRAVE_CHAR));
   return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "958 / 620" }}>
+    <div style={{ position: "relative", width: "100%", aspectRatio: "958 / 620", containerType: "inline-size" }}>
       <img src="/images/campaign/brick.webp" alt="A Buxton Building brick" width={958} height={620}
         style={{ width: "100%", height: "100%", display: "block", filter: "drop-shadow(0 18px 22px rgba(60,30,15,0.28))" }} />
       <div aria-hidden="true" style={{
@@ -38,8 +48,8 @@ function BrickWithName({ name, mobile }) {
         transform: "rotate(-2deg)", padding: "0 6%", boxSizing: "border-box",
       }}>
         <span className={engraveFont.className} style={{
-          fontSize: `${(mobile ? 26 : 40) * scale}px`, fontWeight: 700, letterSpacing: "0.06em",
-          textTransform: "uppercase", lineHeight: 1.15, wordBreak: "break-word",
+          fontSize: `${size.toFixed(2)}cqw`, fontWeight: 700, letterSpacing: "0.06em",
+          textTransform: "uppercase", lineHeight: 1.15, overflowWrap: "break-word",
           color: "rgba(58,22,12,0.82)",
           textShadow: "0 1px 0 rgba(255,215,190,0.35), 0 -1px 1px rgba(0,0,0,0.45)",
           mixBlendMode: "multiply",
@@ -83,7 +93,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
         {campaign.blockImageUrl ? (
           <img src={campaign.blockImageUrl} alt="A Buxton Building block" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         ) : (
-          <BrickWithName name={engravingName} mobile={mobile} />
+          <BrickWithName name={engravingName} />
         )}
         {campaign.blockImageUrl && (
           <div style={{ position: "absolute", left: "50%", bottom: "16px", transform: "translateX(-50%)", width: mobile ? "70%" : "56%" }}>
