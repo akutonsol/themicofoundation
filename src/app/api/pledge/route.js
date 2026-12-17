@@ -23,7 +23,8 @@ const transporter = nodemailer.createTransport({
 })
 
 function formatAmount(amount, currency = 'USD') {
-  const symbols = { USD:'$', JMD:'J$', GBP:'L', CAD:'CA$', EUR:'EUR' }
+  // CAN and JM are the codes the pledge form sends (JM on older pledges)
+  const symbols = { USD:'$', JMD:'J$', JM:'J$', GBP:'£', CAD:'CA$', CAN:'CA$', EUR:'€' }
   const sym = symbols[currency] || '$'
   return `${sym}${parseFloat(amount).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 })}`
 }
