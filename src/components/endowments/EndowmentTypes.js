@@ -114,13 +114,13 @@ export default function EndowmentTypes() {
   return (
     <section id="endowment-form" className="bg-[#FFFDF9] px-6 py-24 sm:px-10 lg:px-20">
       <style>{`
-        .et-heading { font-size: min(44px, calc((100vw - 56px) / 18.6)); }
-        @media (min-width: 640px) { .et-heading { font-size: min(44px, calc((100vw - 88px) / 18.6)); } }
+        .et-heading { font-size: 30px; white-space: normal; text-wrap: balance; }
+        @media (min-width: 640px) { .et-heading { font-size: min(44px, calc((100vw - 88px) / 18.6)); white-space: nowrap; } }
         @media (min-width: 1024px) { .et-heading { font-size: min(44px, calc((100vw - 168px) / 18.6)); } }
       `}</style>
       <div className="mx-auto w-full max-w-[1920px]">
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-          className="et-heading mb-16 w-full text-center font-extrabold leading-[1.05] tracking-[-0.05em] text-[#040617]" style={{ ...inter, whiteSpace: 'nowrap', textWrap: 'nowrap' }}>
+          className="et-heading mb-16 w-full text-center font-extrabold leading-[1.05] tracking-[-0.05em] text-[#040617]" style={inter}>
           {heading}
         </motion.h2>
 
