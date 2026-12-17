@@ -22,30 +22,31 @@ function StepButton({ onClick, disabled, label, children }) {
  * The left-hand "product" panel in block mode: block image, quantity stepper,
  * running total, anonymous option and a live preview of the engraved name.
  */
-// Default product image: a real clay brick (transparent PNG) with the donor's
-// name carved into its front face. Face bounds were measured on
-// /images/campaign/brick.png (958×620): x 15%–97%, y 12%–92%, tilted ~-2°.
+// Default product image: a clay brick with the Buxton Building engraved on its
+// left half (transparent background). The donor's name is carved into the plain
+// right half. Bounds measured on /images/campaign/brick-buxton.webp (1200×606):
+// the clear area runs x 54%–92%, y 12%–84%, and the brick is not tilted.
 // Name size is a share of the brick width (cqw), so it scales with the brick on
 // every screen. It also shrinks until the longest word fits on one line, so a
-// name only ever wraps between words.
-const ENGRAVE_BASE = 8.5;   // cqw for a short name (about 40px on the desktop brick)
-const ENGRAVE_ROOM = 62;    // cqw of usable width across the brick face
+// name only ever wraps between words or after a hyphen.
+const ENGRAVE_BASE = 6.2;   // cqw for a short name
+const ENGRAVE_ROOM = 33;    // cqw of usable width across the clear area
 const ENGRAVE_CHAR = 0.86;  // average Cinzel capital width plus letter spacing, in em
 
 function BrickWithName({ name }) {
   const text = name || "";
   const len = text.length;
   const scale = len <= 12 ? 1 : len <= 18 ? 0.82 : len <= 26 ? 0.68 : 0.56;
-  const longest = Math.max(1, ...text.split(/\s+/).map(w => w.length));
+  const longest = Math.max(1, ...text.split(/[\s-]+/).map(w => w.length)); // a line can also break after a hyphen
   const size = Math.min(ENGRAVE_BASE * scale, ENGRAVE_ROOM / (longest * ENGRAVE_CHAR));
   return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "958 / 620", containerType: "inline-size" }}>
-      <img src="/images/campaign/brick.webp" alt="A Buxton Building brick" width={958} height={620}
-        style={{ width: "100%", height: "100%", display: "block", filter: "drop-shadow(0 18px 22px rgba(60,30,15,0.28))" }} />
+    <div style={{ position: "relative", width: "100%", aspectRatio: "1200 / 606", containerType: "inline-size" }}>
+      <img src="/images/campaign/brick-buxton.webp" alt="A brick engraved with the Buxton Building" width={1200} height={606}
+        style={{ width: "100%", height: "100%", display: "block" }} />
       <div aria-hidden="true" style={{
-        position: "absolute", left: "17%", width: "78%", top: "14%", height: "76%",
+        position: "absolute", left: "54%", width: "38%", top: "12%", height: "72%",
         display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center",
-        transform: "rotate(-2deg)", padding: "0 6%", boxSizing: "border-box",
+        padding: "0 2%", boxSizing: "border-box",
       }}>
         <span className={engraveFont.className} style={{
           fontSize: `${size.toFixed(2)}cqw`, fontWeight: 700, letterSpacing: "0.06em",

@@ -56,18 +56,11 @@ export default function Brick({ variant = "engraved", name, caption, seed = 0, f
   };
 
   if (variant === "empty") {
-    // A faded clay brick: real brick colour, washed back with mortar so the
-    // claimed bricks stand out, plus a dashed edge to say "this one's open".
+    // An open brick: the same natural clay as a named brick, so the wall reads as
+    // real brickwork; its caption ("Claim this brick") says it is still free.
     return (
-      <div title={title} className={className} style={{
-        ...base, ...clay,
-        backgroundImage: `linear-gradient(rgba(226,214,196,0.62), rgba(226,214,196,0.62)), ${FACE}`,
-        backgroundSize: "cover, 240% auto",
-        backgroundPosition: `center, ${v.pos}`,
-        boxShadow: "inset 0 0 0 1.5px rgba(140,58,34,0.35)",
-        ...style,
-      }}>
-        {caption && <span style={{ position: "relative", fontFamily: "'Manrope',sans-serif", fontSize: Math.max(10, fontSize * 0.68), fontWeight: 700, color: "rgba(110,40,20,0.85)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{caption}</span>}
+      <div title={title} className={className} style={{ ...base, ...clay, ...style }}>
+        {caption && <span style={{ position: "relative", fontFamily: "'Manrope',sans-serif", fontSize: Math.max(10, fontSize * 0.68), fontWeight: 700, color: "rgba(255,236,214,0.92)", letterSpacing: "0.08em", textTransform: "uppercase", textShadow: "0 1px 1px rgba(40,10,2,0.6)" }}>{caption}</span>}
       </div>
     );
   }
