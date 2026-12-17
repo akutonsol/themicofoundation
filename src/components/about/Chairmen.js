@@ -63,7 +63,7 @@ export default function Chairmen() {
         <motion.h2
           initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.65 }}
-          className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
+          className="text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
           style={inter}
         >
           Chairmen

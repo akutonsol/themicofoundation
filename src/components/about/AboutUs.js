@@ -22,7 +22,7 @@ const staticContent = {
 };
 
 const paragraphClass =
-  "text-justify text-[17px] leading-[1.75] tracking-[-0.01em] text-[#040617] sm:text-[18px] lg:text-[20px]";
+  "text-left sm:text-justify text-[17px] leading-[1.75] tracking-[-0.01em] text-[#040617] sm:text-[18px] lg:text-[20px]";
 
 function BackgroundGrid() {
   return (
@@ -67,7 +67,7 @@ export default function AboutUs() {
         <motion.h2
           initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.7 }}
-          className="text-center text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
+          className="text-center text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
           style={inter}
         >
           {content.heading}

@@ -14,8 +14,8 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main>
-        <AboutUs />
         <FoundationVideo />
+        <AboutUs />
         <Chairmen />
         <SecretaryManager />
         <MagazineSection />

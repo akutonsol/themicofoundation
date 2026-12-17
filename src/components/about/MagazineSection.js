@@ -297,15 +297,14 @@ function MagazineCard({ magazine, onClick }) {
             <BookOpen size={24} color="#040617" />
           </div>
         </div>
-        {magazine.pages.length > 0 && (
-          <div style={{ position:"absolute", top:"12px", right:"12px", background:"#F3AF19", borderRadius:"100px", padding:"4px 10px" }}>
-            <span style={{ ...inter, fontSize:"11px", fontWeight:700, color:"#040617" }}>{magazine.pages.length} pages</span>
-          </div>
-        )}
       </div>
       <div style={{ padding:"14px 4px 0" }}>
         <p style={{ ...inter, fontSize:"16px", fontWeight:600, color:"#040617", margin:0, lineHeight:1.2 }}>{magazine.title}</p>
-        {magazine.issue && <p style={{ ...inter, fontSize:"14px", color:"#6F7181", margin:"4px 0 0" }}>{magazine.issue}</p>}
+        {(magazine.issue || magazine.pages.length > 0) && (
+          <p style={{ ...inter, fontSize:"14px", color:"#6F7181", margin:"4px 0 0" }}>
+            {[magazine.issue, magazine.pages.length > 0 && `${magazine.pages.length} pages`].filter(Boolean).join(" · ")}
+          </p>
+        )}
       </div>
     </motion.button>
   );
@@ -368,7 +367,7 @@ export default function MagazineSection() {
               <span style={{ display:"block", width:"32px", height:"2px", background:"#F3AF19" }} />
               Publications
             </p>
-            <h2 style={{ ...inter, fontSize:"clamp(30px,3vw,44px)", fontWeight:600, color:"#0B1B36", margin:0, lineHeight:1.1, letterSpacing:"-0.03em" }}>
+            <h2 style={{ ...inter, fontSize:"clamp(30px,3vw,44px)", fontWeight:700, color:"#0B1B36", margin:0, lineHeight:1.1, letterSpacing:"-0.03em" }}>
               Annual Reports
             </h2>
           </div>
