@@ -53,6 +53,16 @@ export default function FoundationVideo() {
     fetchContent();
   }, []);
 
+  // Stop the page behind from scrolling while the video is open
+  useEffect(() => {
+    if (!isPlaying) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isPlaying]);
+
   return (
     <section className="relative overflow-hidden bg-[#0B1B36] px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
       <BackgroundGrid />
@@ -60,14 +70,14 @@ export default function FoundationVideo() {
       <div className="relative mx-auto max-w-[1650px]">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
-            <motion.h2
+            <motion.h1
               initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.65 }}
               className="text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[56px]"
               style={inter}
             >
               {content.heading}
-            </motion.h2>
+            </motion.h1>
             {content.headingNarrative && (
               <motion.p
                 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
@@ -108,7 +118,7 @@ export default function FoundationVideo() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-[rgba(11,27,54,0.92)]"
             onClick={() => setIsPlaying(false)}
           >
             <motion.div

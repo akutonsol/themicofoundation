@@ -93,6 +93,15 @@ function MagazineReader({ magazine, onClose }) {
     }
   }, []);
 
+  // Stop the page behind from scrolling while the magazine is open
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
   useEffect(() => {
     const handler = () => setIsFullscreen(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", handler);

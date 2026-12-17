@@ -76,7 +76,7 @@ export default function LeadershipNarrative({ section }) {
           {open && (
             <motion.div
               key="ln-overlay"
-              className="fixed inset-0 z-[1000] flex items-end justify-center bg-[rgba(4,6,23,0.55)] backdrop-blur-[2px]"
+              className="fixed inset-0 z-[1000] flex items-end justify-center bg-[rgba(11,27,54,0.7)] backdrop-blur-[2px]"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setOpen(false)}

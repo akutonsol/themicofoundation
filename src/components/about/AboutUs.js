@@ -64,14 +64,14 @@ export default function AboutUs() {
     <section className="relative overflow-hidden bg-[#FAF9F6] px-6 py-24 sm:px-10 lg:px-20 lg:py-32">
       <BackgroundGrid />
       <div className="relative mx-auto max-w-[1650px]">
-        <motion.h1
+        <motion.h2
           initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.7 }}
           className="text-center text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0B1B36] sm:text-[36px] lg:text-[44px]"
           style={inter}
         >
           {content.heading}
-        </motion.h1>
+        </motion.h2>
 
         <motion.div
           initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
