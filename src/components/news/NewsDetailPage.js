@@ -56,7 +56,7 @@ export default function NewsDetailPage({ slug }) {
         }
 
         if (articlesData && articlesData.length > 0) {
-          setAllArticles(articlesData);
+          setAllArticles(articlesData.filter((a) => a.type === "news" || a.type === "newsroom" || !a.type));
         }
       } catch (error) {
         console.error('Error fetching article:', error);
@@ -96,7 +96,7 @@ export default function NewsDetailPage({ slug }) {
   const nextArticle = currentIndex < allArticles.length - 1 ? allArticles[currentIndex + 1] : allArticles[0];
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF9F6] px-6 py-14 sm:px-10 lg:px-16">
+    <main className="relative overflow-hidden bg-[#FAF9F6] px-6 py-14 sm:px-10 lg:px-16">
       <BackgroundGrid />
 
       <div className="relative mx-auto max-w-[1540px]">
@@ -121,7 +121,7 @@ export default function NewsDetailPage({ slug }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="max-w-[1450px] text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#040617] sm:text-[40px] lg:text-[52px]"
+          className="max-w-[1450px] text-[clamp(34px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#040617]"
           style={inter}
         >
           {article.title}
@@ -144,7 +144,7 @@ export default function NewsDetailPage({ slug }) {
           transition={{ duration: 0.55, delay: 0.08 }}
           className="mx-auto mt-16 max-w-[1380px]"
         >
-          <div className="space-y-7 text-justify text-[17px] leading-[1.75] tracking-[-0.01em] text-[#1A1D28] sm:text-[18px] lg:text-[20px]" style={inter}>
+          <div className="space-y-7 text-left sm:text-justify text-[17px] leading-[1.75] tracking-[-0.01em] text-[#1A1D28] sm:text-[18px] lg:text-[20px]" style={inter}>
             {(article.content || article.excerpt || "Content coming soon.")
               .trim()
               .split("\n\n")
@@ -167,7 +167,7 @@ export default function NewsDetailPage({ slug }) {
                 </div>
                 <div>
                   <p className="text-[18px] text-[#8A8E9D]" style={inter}>Previous News</p>
-                  <h3 className="mt-2 max-w-[520px] text-[30px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#040617]" style={inter}>
+                  <h3 className="mt-2 max-w-[520px] text-[22px] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-[30px] sm:leading-[1.05] text-[#040617]" style={inter}>
                     {prevArticle.title}
                   </h3>
                 </div>
@@ -181,7 +181,7 @@ export default function NewsDetailPage({ slug }) {
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <p className="text-[18px] text-[#8A8E9D]" style={inter}>Next News</p>
-                  <h3 className="mt-2 max-w-[520px] text-[30px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#040617]" style={inter}>
+                  <h3 className="mt-2 max-w-[520px] text-[22px] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-[30px] sm:leading-[1.05] text-[#040617]" style={inter}>
                     {nextArticle.title}
                   </h3>
                 </div>
@@ -193,6 +193,6 @@ export default function NewsDetailPage({ slug }) {
           </div>
         )}
       </div>
-    </section>
+    </main>
   );
 }
