@@ -356,6 +356,14 @@ export default defineType({
           hidden: ({ parent }) => !parent?.enabled,
         },
         {
+          name: 'subtitle',
+          title: 'Campaign Subtext',
+          type: 'string',
+          description: 'A short line shown directly under the campaign headline, above the intro. Leave empty to show nothing.',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.max(160),
+        },
+        {
           name: 'intro',
           title: 'Campaign Intro',
           type: 'text',

@@ -482,7 +482,7 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
         </label>
         <div style={{display:"flex",gap:"16px",flexDirection:mobile?"column":"row"}}>
           {onBack && <button onClick={onBack} style={{...inter,background:"none",border:"1px solid rgba(4,6,23,0.07)",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Go Back</button>}
-          <button onClick={onNext} style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Continue to Donate Method</button>
+          <button onClick={onNext} style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Continue to Donate</button>
         </div>
       </div>
     </div>

@@ -84,6 +84,7 @@ export default function CampaignHero({ data, heroImageUrl }) {
           <h1 className="camp-title" style={{ ...inter, fontSize: "clamp(34px, 4.2vw, 56px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, margin: "0 0 22px" }}>
             {content.headline}
           </h1>
+          {content.subtitle && <p style={{ ...inter, fontSize: "22px", fontWeight: 600, lineHeight: 1.4, color: "#F3AF19", maxWidth: "620px", margin: "-8px 0 18px" }}>{content.subtitle}</p>}
           {content.intro && <p style={{ ...inter, fontSize: "20px", lineHeight: 1.6, color: "rgba(255,255,255,0.78)", maxWidth: "620px", margin: "0 0 32px" }}>{content.intro}</p>}
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
             {status === "active" && (
