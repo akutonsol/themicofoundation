@@ -230,20 +230,20 @@ export default function PledgePage() {
 
                 {projects.length > 1 && (
                   <div style={{ marginTop: 28 }}>
-                    <label htmlFor="pledge-project" style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Select a project to support: <span style={{ color: "#E11D48" }}>*</span></label>
+                    <label htmlFor="pledge-project" style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Select a project to support: <span style={{ color: "#E11D48" }}>*</span></label>
                     <select id="pledge-project" value={projIdx} onChange={e => setProjIdx(Number(e.target.value))}
-                      style={{ ...inter, width: "100%", height: 60, borderRadius: 12, border: "2px solid #F3AF19", background: "#FFFDF9", padding: "0 16px", fontSize: 18, fontWeight: 600, color: "#040617", outline: "none", cursor: "pointer" }}>
+                      style={{ ...inter, width: "100%", height: 54, borderRadius: 12, border: "1px solid #F3AF19", background: "#FFFDF9", padding: "0 16px", fontSize: 16, fontWeight: 600, color: "#040617", outline: "none", cursor: "pointer" }}>
                       {projects.map((p, i) => <option key={i} value={i}>{p.title}</option>)}
                     </select>
                   </div>
                 )}
 
                 <div style={{ marginTop: 28 }}>
-                  <label htmlFor="pledge-amount" style={{ ...inter, display: "block", marginBottom: 12, fontSize: 24, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-0.01em", color: "#040617" }}>Make your pledge or donation by entering an Amount</label>
-                  <div style={{ display: "flex", alignItems: "center", border: `2px solid ${errors.amount ? '#EF4444' : '#F3AF19'}`, borderRadius: 14, overflow: "hidden", background: "#FFFDF9" }}>
-                    <span style={{ ...inter, padding: "0 18px", fontSize: 22, fontWeight: 800, color: "#040617", borderRight: "1px solid #E5E6EB" }}>{currency}</span>
+                  <label htmlFor="pledge-amount" style={{ ...inter, display: "block", marginBottom: 8, fontSize: 15, fontWeight: 700, color: "#040617" }}>Make your pledge or donation by entering an Amount</label>
+                  <div style={{ display: "flex", alignItems: "center", border: `1px solid ${errors.amount ? '#EF4444' : '#F3AF19'}`, borderRadius: 12, overflow: "hidden", background: "#FFFDF9" }}>
+                    <span style={{ ...inter, padding: "0 16px", fontSize: 16, fontWeight: 700, color: "#040617", borderRight: "1px solid #E5E6EB" }}>{currency}</span>
                     <input id="pledge-amount" type="number" inputMode="decimal" min="0" step="0.01" placeholder="Enter amount" aria-required="true" aria-invalid={errors.amount ? "true" : undefined} value={amount} onChange={e => { setAmount(e.target.value); setErrors(prev => ({ ...prev, amount: '' })) }}
-                      style={{ ...inter, width: "100%", height: 64, border: "none", outline: "none", background: "transparent", padding: "0 18px", fontSize: 28, fontWeight: 800, color: "#040617" }} />
+                      style={{ ...inter, width: "100%", height: 52, border: "none", outline: "none", background: "transparent", padding: "0 16px", fontSize: 16, fontWeight: 600, color: "#040617" }} />
                   </div>
                   {errors.amount && <span style={{ ...inter, fontSize: 13, color: '#EF4444', marginTop: 4, display: 'block' }}>{errors.amount}</span>}
                   <p style={{ ...inter, marginTop: 10, fontSize: 18, color: "#6F7181" }}>
