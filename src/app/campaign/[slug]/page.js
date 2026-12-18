@@ -73,6 +73,8 @@ export default async function CampaignPage({ params }) {
             ))}
           </div>
           {/* Right: how to give */}
+          <div>
+          <p style={{ ...inter, fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A6D1F", margin: "0 0 14px" }}>Make your contribution in three easy steps:</p>
           <ol style={{ ...inter, listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "22px" }}>
             {[
               `Choose how many blocks to give — $${settings.price.toLocaleString()} each.`,
@@ -87,6 +89,7 @@ export default async function CampaignPage({ params }) {
               </li>
             ))}
           </ol>
+          </div>
         </div>
         <style>{`@media (max-width: 1024px) { .camp-story { grid-template-columns: 1fr !important; gap: 40px !important; } }`}</style>
       </section>
