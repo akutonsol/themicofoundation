@@ -269,7 +269,7 @@ export default function Footer() {
           {/* LOWER SECTION */}
           <div className="mt-20 flex flex-col gap-10 border-t border-white/10 pt-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
-              <img src={imgLogo} alt="Mico Foundation" className="h-[72px] w-auto" />
+              <img src={imgLogo} alt="Mico Foundation" className="h-[72px] w-auto self-start lg:self-auto" />
               <div className="flex items-center gap-4">
                 {socials.map((social) => social.href ? (
                   <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer"
