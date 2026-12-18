@@ -5,16 +5,44 @@
 'use client'
 
 import {visionTool} from '@sanity/vision'
-import {defineConfig} from 'sanity'
+import {defineConfig, buildLegacyTheme} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {apiVersion, dataset, projectId} from './src/sanity/env'
 import {schema} from './src/sanity/schemaTypes'
 import {structure} from './src/sanity/lib/structure'
 import {smartPasteInput} from './src/sanity/components/smartPasteInput'
 import {privateMucfaPublish} from './src/sanity/components/privateMucfaPublish'
+import {ADMIN_ONLY_TYPES, isAdmin} from './src/sanity/lib/roles'
+
+// Foundation navy and gold in the Studio.
+const theme = buildLegacyTheme({
+  '--black': '#0B1B36',
+  '--white': '#ffffff',
+  '--brand-primary': '#B8860B',
+  '--default-button-primary-color': '#B8860B',
+  '--focus-color': '#F3AF19',
+  '--main-navigation-color': '#0B1B36',
+  '--main-navigation-color--inverted': '#ffffff',
+})
+
+function StudioIcon() {
+  return (
+    <img
+      src="/images/brand/mico-m-icon.png"
+      alt=""
+      style={{display: 'block', width: '100%', height: '100%', borderRadius: 4}}
+    />
+  )
+}
+
+// Templates (the "+ Create" menu) for documents only Administrators work with.
+const adminOnlyTemplate = (id) => ADMIN_ONLY_TYPES.includes(id) || id === 'mucfa-donation-for-campaign'
 
 export default defineConfig({
   basePath: '/studio',
+  title: 'Mico Foundation CMS',
+  icon: StudioIcon,
+  theme,
   projectId,
   dataset,
   schema,
@@ -25,11 +53,17 @@ export default defineConfig({
     },
   },
   document: {
-    // Mucfa gifts hold donor emails/phones: always publish them under a private id.
-    actions: (prev, {schemaType}) =>
-      schemaType === 'mucfaDonation'
+    actions: (prev, {schemaType, currentUser}) => {
+      // Editors and Viewers get no buttons (publish, delete, ...) on donor records,
+      // form submissions or site settings. They are hidden from their menus too.
+      if (ADMIN_ONLY_TYPES.includes(schemaType) && !isAdmin(currentUser)) return []
+      // Mucfa gifts hold donor emails/phones: always publish them under a private id.
+      return schemaType === 'mucfaDonation'
         ? prev.map((action) => (action.action === 'publish' ? privateMucfaPublish(action) : action))
-        : prev,
+        : prev
+    },
+    newDocumentOptions: (prev, {currentUser}) =>
+      isAdmin(currentUser) ? prev : prev.filter((item) => !adminOnlyTemplate(item.templateId)),
   },
   plugins: [
     structureTool({structure}),

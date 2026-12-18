@@ -6,7 +6,7 @@ export default function robots() {
     return { rules: { userAgent: '*', disallow: '/' } }
   }
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/studio', '/controlcenter', '/api/', '/embed/'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/studio', '/login', '/controlcenter', '/api/', '/embed/'] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   }

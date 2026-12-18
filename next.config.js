@@ -22,6 +22,10 @@ const cspReportOnly = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    // Easy address for staff to reach the CMS (Sanity Studio) sign-in.
+    return [{ source: '/login', destination: '/studio', permanent: false }]
+  },
   async headers() {
     return [
       {

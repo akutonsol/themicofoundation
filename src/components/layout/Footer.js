@@ -293,6 +293,11 @@ export default function Footer() {
               <p className="text-[16px] text-white/70" style={inter}>
                 &copy; Copyright {new Date().getFullYear()} by The Mico Foundation
               </p>
+              <a href="/login" rel="nofollow"
+                className="text-[15px] text-white/60 no-underline transition hover:text-[#F3AF19]"
+                style={inter}>
+                Staff login
+              </a>
               <p className="text-[15px] text-white/45" style={inter}>
                 Website Designed &amp; Developed by{" "}
                 <a href="https://akutonsolutions.com/" target="_blank" rel="noopener noreferrer"

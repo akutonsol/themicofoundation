@@ -1,5 +1,7 @@
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 import MucfaImportPane from '../components/MucfaImportPane'
+import UsersRolesPane from '../components/UsersRolesPane'
+import { isAdmin } from './roles'
 
 // Donations made through a block campaign carry a brick count.
 const IS_BRICK = 'coalesce(blockCount, 0) > 0'
@@ -68,9 +70,13 @@ async function campaignFolders(S, context) {
   )
 }
 
-export const structure = (S, context) =>
-  S.list()
-    .title('MICO Foundation')
+export const structure = (S, context) => {
+  // Donor details, form submissions and site settings are shown to Administrators only.
+  const admin = isAdmin(context.currentUser)
+  const adminOnly = (...items) => (admin ? items : [])
+
+  return S.list()
+    .title('Content')
     .items([
 
       // ── HOME ──────────────────────────────────────
@@ -103,7 +109,7 @@ export const structure = (S, context) =>
               ),
               S.listItem().title('Publications').child(S.documentTypeList('publication').title('Publications')),
               S.listItem().title('FAQ').child(S.documentTypeList('faq').title('FAQ')),
-              S.listItem().title('Newsletter Subscribers').child(S.documentTypeList('newsletterSubscriber').title('Newsletter Subscribers')),
+              ...adminOnly(S.listItem().title('Newsletter Subscribers').child(S.documentTypeList('newsletterSubscriber').title('Newsletter Subscribers'))),
             ])
         ),
 
@@ -282,7 +288,7 @@ export const structure = (S, context) =>
             .title('Work With Us')
             .items([
               S.listItem().title('Hero & Cards').child(S.documentTypeList('workWithUs').title('Hero & Cards')),
-              S.listItem().title('Sponsorship Submissions').child(S.documentTypeList('sponsorshipSubmission').title('Sponsorship Submissions')),
+              ...adminOnly(S.listItem().title('Sponsorship Submissions').child(S.documentTypeList('sponsorshipSubmission').title('Sponsorship Submissions'))),
             ])
         ),
 
@@ -296,7 +302,7 @@ export const structure = (S, context) =>
             .title('Endowments')
             .items([
               S.listItem().title('Page Content').child(S.documentTypeList('endowment').title('Page Content')),
-              S.listItem().title('Endowment Submissions').child(S.documentTypeList('endowmentSubmission').title('Endowment Submissions')),
+              ...adminOnly(S.listItem().title('Endowment Submissions').child(S.documentTypeList('endowmentSubmission').title('Endowment Submissions'))),
             ])
         ),
 
@@ -310,7 +316,7 @@ export const structure = (S, context) =>
             .title('Pledge')
             .items([
               S.listItem().title('Pledge Project').child(S.documentTypeList('endowmentproject').title('Pledge Project')),
-              S.listItem().title('Pledge Submissions').child(S.documentTypeList('pledgeSubmission').title('Pledge Submissions')),
+              ...adminOnly(S.listItem().title('Pledge Submissions').child(S.documentTypeList('pledgeSubmission').title('Pledge Submissions'))),
             ])
         ),
 
@@ -326,9 +332,9 @@ export const structure = (S, context) =>
               S.listItem().title('Join the Community Page').child(
                 S.document().schemaType('communityPage').documentId('communityPage').title('Join the Community Page')
               ),
-              S.listItem().title('Community Sign-ups').child(
+              ...adminOnly(S.listItem().title('Community Sign-ups').child(
                 S.documentTypeList('communitySignup').title('Community Sign-ups').defaultOrdering([{ field: 'submittedAt', direction: 'desc' }])
-              ),
+              )),
             ])
         ),
 
@@ -342,7 +348,7 @@ export const structure = (S, context) =>
             .title('Contact')
             .items([
               S.listItem().title('Contact Settings').child(S.documentTypeList('contactSettings').title('Contact Settings')),
-              S.listItem().title('Contact Submissions').child(S.documentTypeList('contactSubmission').title('Contact Submissions')),
+              ...adminOnly(S.listItem().title('Contact Submissions').child(S.documentTypeList('contactSubmission').title('Contact Submissions'))),
             ])
         ),
 
@@ -359,22 +365,23 @@ export const structure = (S, context) =>
                 S.document().schemaType('donateHero').documentId('donateHero').title('Donate Page Hero')
               ),
               // Brick-campaign gifts are listed under Brick Campaigns instead.
-              S.listItem().title('Donation Records').child(
+              ...adminOnly(S.listItem().title('Donation Records').child(
                 S.documentList().title('Donation Records').apiVersion('2024-01-01')
                   .filter(`_type == "donation" && !(${IS_BRICK})`)
                   .defaultOrdering([{ field: 'processedAt', direction: 'desc' }])
-              ),
+              )),
             ])
         ),
 
       S.divider(),
 
-      // ── BRICK CAMPAIGNS ───────────────────────────
-      S.listItem()
-        .title('🧱 Brick Campaigns')
-        .child(() => campaignFolders(S, context)),
-
-      S.divider(),
+      // ── BRICK CAMPAIGNS (donor records) ──────────
+      ...adminOnly(
+        S.listItem()
+          .title('🧱 Brick Campaigns')
+          .child(() => campaignFolders(S, context)),
+        S.divider(),
+      ),
 
       // ── SETTINGS ──────────────────────────────────
       S.listItem()
@@ -383,13 +390,18 @@ export const structure = (S, context) =>
           S.list()
             .title('Settings')
             .items([
-              S.listItem().title('✉️ Site Email').child(
-                S.document().schemaType('donationEmailSettings').documentId('donationEmailSettings').title('Site Email')
+              ...adminOnly(
+                S.listItem().title('👥 Users & Roles').child(S.component(UsersRolesPane).id('users-roles').title('Users & Roles')),
+                S.divider(),
+                S.listItem().title('✉️ Site Email').child(
+                  S.document().schemaType('donationEmailSettings').documentId('donationEmailSettings').title('Site Email')
+                ),
               ),
               S.listItem().title('Legal Pages (Privacy, Refund, Terms)').child(S.documentTypeList('legalPage').title('Legal Pages')),
               S.listItem().title('Testimonials').child(S.documentTypeList('testimonial').title('Testimonials')),
               S.listItem().title('Site Statistics').child(S.documentTypeList('siteStats').title('Site Statistics')),
-              S.listItem().title('🩺 Health Check Runs').child(S.documentTypeList('healthCheck').title('Health Check Runs').defaultOrdering([{ field: 'runAt', direction: 'desc' }])),
+              ...adminOnly(S.listItem().title('🩺 Health Check Runs').child(S.documentTypeList('healthCheck').title('Health Check Runs').defaultOrdering([{ field: 'runAt', direction: 'desc' }]))),
             ])
         ),
     ])
+}
