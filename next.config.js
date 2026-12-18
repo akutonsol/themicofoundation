@@ -24,7 +24,11 @@ const cspReportOnly = [
 const nextConfig = {
   async redirects() {
     // Easy address for staff to reach the CMS (Sanity Studio) sign-in.
-    return [{ source: '/login', destination: '/studio', permanent: false }]
+    return [
+      { source: '/login', destination: '/studio', permanent: false },
+      // Scanners add a trailing backslash to addresses; send them to the real page instead of an error.
+      { source: '/:path*%5C', destination: '/:path*', permanent: false },
+    ]
   },
   async headers() {
     return [
