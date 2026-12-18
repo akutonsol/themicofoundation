@@ -3,32 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useClient } from 'sanity'
 import { Box, Button, Card, Flex, Stack, Text, Heading } from '@sanity/ui'
-import Papa from 'papaparse'
-import { readSheet } from 'read-excel-file/browser'
-import { buildDocs, TEMPLATE_CSV, MAX_FILE_BYTES, MAX_ROWS } from '../lib/mucfaImport'
-
-const ACCEPT = '.csv,.xlsx'
-
-function downloadTemplate() {
-  const blob = new Blob([TEMPLATE_CSV], { type: 'text/csv' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'mucfa-donations-template.csv'
-  a.click()
-  URL.revokeObjectURL(url)
-}
-
-async function readRows(file) {
-  const name = file.name.toLowerCase()
-  if (name.endsWith('.xlsx')) return readSheet(file)
-  if (name.endsWith('.csv')) {
-    const text = await file.text()
-    const res = Papa.parse(text.replace(/^﻿/, ''), { skipEmptyLines: 'greedy' })
-    return res.data
-  }
-  throw new Error('Please choose an .xlsx (Excel) or .csv file. Older .xls files: open them in Excel and use Save As → Excel Workbook (.xlsx).')
-}
+import { buildDocs, MAX_FILE_BYTES, MAX_ROWS } from '../lib/mucfaImport'
+import { ACCEPT, downloadTemplate, readRows } from '../lib/mucfaFile'
 
 export default function MucfaImportPane({ options }) {
   const projectId = options?.projectId

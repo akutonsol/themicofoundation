@@ -12,13 +12,14 @@ const DEFAULT_DESC = 'Join us as Mico University College proudly celebrates 190 
 
 export default function AnniversaryPopup() {
   const pathname = usePathname() || ''
-  const inEmbed = pathname.startsWith('/embed')
+  // Not on the embeddable wall or the Mucfa upload page.
+  const skip = pathname.startsWith('/embed') || pathname.startsWith('/mucfa')
   const [open, setOpen]   = useState(false)
   const [imgOk, setImgOk] = useState(true)
   const [data, setData]   = useState(null)
 
   useEffect(() => {
-    if (inEmbed) return
+    if (skip) return
     let cancelled = false
     let timer
     async function load() {
@@ -38,7 +39,7 @@ export default function AnniversaryPopup() {
     }
     load()
     return () => { cancelled = true; clearTimeout(timer) }
-  }, [inEmbed])
+  }, [skip])
 
   const close = () => {
     setOpen(false)

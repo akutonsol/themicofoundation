@@ -4,7 +4,7 @@ import { client } from '@/sanity/lib/sanity'
 export const CAMPAIGN_SEEN_KEY = 'mf_campaign_popup_seen'
 
 // Never shown in the CMS or the Wix widgets.
-const NEVER_ON = ['/studio', '/controlcenter', '/embed']
+const NEVER_ON = ['/studio', '/controlcenter', '/embed', '/mucfa']
 // Doesn't open by itself on the pages it leads to; the side tab still shows there.
 const NO_AUTO_OPEN = ['/campaign', '/donate']
 

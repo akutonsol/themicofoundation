@@ -11,5 +11,7 @@ initBotId({
     { path: '/api/sponsorship', method: 'POST' },
     { path: '/api/community', method: 'POST' },
     { path: '/api/visit-counter', method: 'POST' },
+    { path: '/api/mucfa/session', method: 'POST' },
+    { path: '/api/mucfa/import', method: 'POST' },
   ],
 })

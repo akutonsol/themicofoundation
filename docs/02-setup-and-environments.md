@@ -27,6 +27,7 @@ Run `npm run build` before pushing. Vercel runs the same build, and a failed bui
 | `POWERTRANZ_BASE_URL` | yes | `https://staging.ptranz.com` for testing. Production uses the live address PowerTranz gives the merchant. |
 | `RECEIPT_SECRET` | yes | Signs receipt download links. Changing it breaks every receipt link already emailed. If it is missing the code falls back to the Sanity token, which is not wanted. |
 | `CONTROLCENTER_KEY` | production | Passcode for `/controlcenter`. Without it the page is open locally and closed in production. |
+| `MUCFA_UPLOAD_PASSWORD` | for `/mucfa` | Password Mucfa uses on the `/mucfa` upload page. At least 8 characters. Without it the page stays locked. Changing it signs out anyone already signed in. |
 | `CRON_SECRET` | if the cron is enabled | Bearer token for `/api/health/cron` |
 
 Vercel sets `VERCEL`, `VERCEL_ENV` and `VERCEL_URL` itself. The code uses `VERCEL_ENV === 'preview'` to keep staging out of search engines.
@@ -39,6 +40,7 @@ Vercel sets `VERCEL`, `VERCEL_ENV` and `VERCEL_URL` itself. The code uses `VERCE
 | `NEXT_PUBLIC_SITE_URL` | `https://themicofoundationja.org` | `https://mico.themicofoundationja.org` |
 | Sanity, email, PowerTranz, `RECEIPT_SECRET` | set | set |
 | `CONTROLCENTER_KEY` | set | not set |
+| `MUCFA_UPLOAD_PASSWORD` | set | set (can differ) |
 | `CRON_SECRET` | not set | not set |
 
 Before going live with real cards, the Production values of the three `POWERTRANZ_*` variables must be switched to the live merchant account. Preview should stay on the PowerTranz staging gateway.

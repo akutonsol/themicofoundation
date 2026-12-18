@@ -57,7 +57,7 @@ Only administrators can switch a card donation's wall approval.
 
 MUCFA is the Foundation's US partner. Gifts made through MUCFA (for US tax receipts) are entered in the Studio so they count toward the same campaign and appear on the same wall. They use the `mucfaDonation` type, which has the same field names as card donations.
 
-There are two ways to add them, both inside the campaign's **Mucfa** folder:
+There are three ways to add them. The first two are inside the campaign's **Mucfa** folder in the Studio; the third is for Mucfa staff, who do not get a Studio account.
 
 1. **Import from Excel / CSV**
    - Download the template, fill it in and upload it. Accepts `.xlsx` or `.csv`, up to 5 MB and 2,000 rows.
@@ -66,6 +66,12 @@ There are two ways to add them, both inside the campaign's **Mucfa** folder:
    - Code: `MucfaImportPane.jsx` and `src/sanity/lib/mucfaImport.js`.
 2. **Add one by hand** with the "+" button.
    - The custom Publish action (`privateMucfaPublish.js`) saves the gift under a private ID and removes the draft.
+3. **The `/mucfa` upload page** (themicofoundationja.org/mucfa)
+   - Protected by one shared password, `MUCFA_UPLOAD_PASSWORD` in Vercel. Give it to Mucfa privately, never by public channel. To cut off access, change it.
+   - Mucfa picks the campaign, uploads the same template, checks the preview and saves. It uses the same rules as the Studio importer, so re-uploading a sheet does not create duplicates.
+   - The page can only add or update Mucfa gifts. It cannot read, change or delete anything else, and it cannot list gifts already saved.
+   - Signing in lasts 8 hours. After 8 wrong passwords from one address the page waits 15 minutes.
+   - Not listed in search engines. Code: `src/app/mucfa/`, `src/app/api/mucfa/`, `src/lib/mucfaAuth.js`, `src/lib/mucfaStore.js`.
 
 Mucfa gifts count toward campaign totals, brick counts and the wall. They do not appear in the live donor feed, and they do not change any project's typed-in "Amount Donated".
 
