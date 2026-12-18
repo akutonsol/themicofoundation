@@ -5,7 +5,7 @@
 'use client'
 
 import {visionTool} from '@sanity/vision'
-import {defineConfig, buildLegacyTheme} from 'sanity'
+import {defineConfig, buildLegacyTheme, createAuthStore} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {apiVersion, dataset, projectId} from './src/sanity/env'
 import {schema} from './src/sanity/schemaTypes'
@@ -13,6 +13,7 @@ import {structure} from './src/sanity/lib/structure'
 import {smartPasteInput} from './src/sanity/components/smartPasteInput'
 import {privateMucfaPublish} from './src/sanity/components/privateMucfaPublish'
 import {ADMIN_ONLY_TYPES, isAdmin} from './src/sanity/lib/roles'
+import {withMicoLogin} from './src/sanity/components/MicoLoginScreen'
 
 // Foundation navy and gold in the Studio.
 const theme = buildLegacyTheme({
@@ -38,9 +39,15 @@ function StudioIcon() {
 // Templates (the "+ Create" menu) for documents only Administrators work with.
 const adminOnlyTemplate = (id) => ADMIN_ONLY_TYPES.includes(id) || id === 'mucfa-donation-for-campaign'
 
+// Same sign-in as Sanity's default, with a Mico Foundation note above the sign-in options.
+const baseAuth = createAuthStore({projectId, dataset})
+const auth = {...baseAuth, LoginComponent: withMicoLogin(baseAuth.LoginComponent)}
+
 export default defineConfig({
   basePath: '/studio',
   title: 'Mico Foundation CMS',
+  subtitle: 'Staff sign-in',
+  auth,
   icon: StudioIcon,
   theme,
   projectId,
