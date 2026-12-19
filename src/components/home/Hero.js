@@ -170,8 +170,11 @@ export default function Hero() {
     return '$' + amount
   }
 
+  // An image slot in the Studio with no photo uploaded has no asset; skip it instead of crashing the page.
+  const hasPhoto = (img) => Boolean(img?.asset)
+
   // Shared pool: ask for a large copy (never bigger than the original) so any card can crop it sharply.
-  const heroImages = heroData?.heroImages?.map(img => urlFor(img).width(2000).fit('max').url()) || []
+  const heroImages = heroData?.heroImages?.filter(hasPhoto).map(img => urlFor(img).width(2000).fit('max').url()) || []
   const allImages  = [
     heroImages[0] || "/images/home-hero/banner1.png",
     heroImages[1] || "/images/home-hero/banner2.png",
@@ -188,7 +191,7 @@ export default function Hero() {
   // shared rotating pool. Multiple photos in a section rotate independently.
   // Each card photo is cut to the shape of its card (and to about twice its size for sharp retina and phone screens)
   // here, so the browser never has to stretch it. The crop follows the focus point set in the CMS.
-  const toUrls = (arr, w, h) => (arr?.map(img => urlFor(img).width(w).height(h).fit('crop').url()) || [])
+  const toUrls = (arr, w, h) => (arr?.filter(hasPhoto).map(img => urlFor(img).width(w).height(h).fit('crop').url()) || [])
   const leftImages   = toUrls(heroData?.heroLeftImages,   1200, 1400)
   const rightImages  = toUrls(heroData?.heroRightImages,  1200, 1400)
   const bottomImages = toUrls(heroData?.heroBottomImages, 1600, 1100)
