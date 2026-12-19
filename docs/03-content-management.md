@@ -69,6 +69,7 @@ Only Sanity users with the **Administrator** role can change it. Staff accounts 
 | | Testimonials | `testimonial` | Not shown |
 | | Site Statistics | `siteStats` | Footer visitor counter. One document with the fixed ID `siteStats`. Counts home page visits (once per browser session) on the live production site only; staging and previews neither count nor show it. |
 | | Health Check Runs | `healthCheck` | `/controlcenter` history |
+| | Traffic by Location | `trafficDay` | A Studio page (`src/sanity/components/TrafficPane.jsx`) showing home page visits by country: last 7 days, last 30 days or all time. Fed by `/api/visit-counter`, which adds 1 to a per-day record (`private.trafficDay-YYYY-MM-DD`, days in Jamaica time) using Vercel's `x-vercel-ip-country` header. Only the two-letter country code is stored; visits with no country are grouped as "Unknown". Counts sessions, not people, and only on the live site. |
 
 ### News, events and announcements
 

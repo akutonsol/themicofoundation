@@ -1,6 +1,7 @@
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 import MucfaImportPane from '../components/MucfaImportPane'
 import UsersRolesPane from '../components/UsersRolesPane'
+import TrafficPane from '../components/TrafficPane'
 import { isAdmin } from './roles'
 
 // Donations made through a block campaign carry a brick count.
@@ -400,6 +401,7 @@ export const structure = (S, context) => {
               S.listItem().title('Legal Pages (Privacy, Refund, Terms)').child(S.documentTypeList('legalPage').title('Legal Pages')),
               S.listItem().title('Testimonials').child(S.documentTypeList('testimonial').title('Testimonials')),
               S.listItem().title('Site Statistics').child(S.documentTypeList('siteStats').title('Site Statistics')),
+              S.listItem().title('🌍 Traffic by Location').child(S.component(TrafficPane).id('traffic-by-location').title('Traffic by Location')),
               ...adminOnly(S.listItem().title('🩺 Health Check Runs').child(S.documentTypeList('healthCheck').title('Health Check Runs').defaultOrdering([{ field: 'runAt', direction: 'desc' }]))),
             ])
         ),
