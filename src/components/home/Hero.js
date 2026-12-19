@@ -370,7 +370,7 @@ export default function Hero() {
               fontFamily:    "'Manrope', sans-serif",
               fontSize:      'clamp(1.5rem, 2.7vw, 2.9rem)',
               fontWeight:    600,
-              color:         '#6F7181',
+              color:         '#B8860B',
               letterSpacing: '-0.5px',
               lineHeight:    '1.2',
               margin:        '0 0 20px',
@@ -437,7 +437,7 @@ export default function Hero() {
                       <Image src={bottomImg} alt={currentTargetName} fill style={{ objectFit:'cover' }} sizes="33vw" />
                     </motion.div>
                   </AnimatePresence>
-                  <div style={{ position:'absolute', inset:0, backgroundColor:'rgba(0,0,0,0.45)', zIndex:1 }} />
+                  <div style={{ position:'absolute', inset:0, background:'linear-gradient(180deg,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0) 35%)', zIndex:1 }} />
                   <div style={{ position:'absolute', top:'24px', left:'24px', zIndex:2 }}>
                     {currentTargetName && <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'32px', fontWeight:600, color:'#fff', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{currentTargetName}</p>}
                   </div>
@@ -477,7 +477,7 @@ export default function Hero() {
             <div role="heading" aria-level={1} style={{ fontFamily:"'Manrope',sans-serif", fontSize:'52px', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:1.05, margin:0, textTransform:'capitalize', textAlign:'center', width:'100%' }}>
               {headline}
             </div>
-            <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'24px', fontWeight:600, color:'#6F7181', letterSpacing:'-0.3px', lineHeight:'1.3', margin:0, textAlign:'center' }}>
+            <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'24px', fontWeight:600, color:'#B8860B', letterSpacing:'-0.3px', lineHeight:'1.3', margin:0, textAlign:'center' }}>
               {subheadline}
             </p>
           </div>
@@ -512,7 +512,7 @@ export default function Hero() {
           {/* Bottom photo */}
           <div style={{ width:'100%', height:'271px', borderRadius:'12px', overflow:'hidden', position:'relative' }}>
             <Image src={bottomImg} alt="Campus" fill style={{ objectFit:'cover' }} sizes="100vw" />
-            <div style={{ position:'absolute', inset:0, backgroundColor:'rgba(0,0,0,0.45)' }} />
+            <div style={{ position:'absolute', inset:0, background:'linear-gradient(180deg,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0) 35%)' }} />
             {currentTargetName && (
             <div style={{ position:'absolute', top:'12px', left:'50%', transform:'translateX(-50%)', textAlign:'center', width:'262px' }}>
               <p style={{ fontFamily:"'Manrope',sans-serif", fontSize:'32px', fontWeight:600, color:'white', lineHeight:'46px', margin:0, textTransform:'capitalize' }}>{currentTargetName}</p>
