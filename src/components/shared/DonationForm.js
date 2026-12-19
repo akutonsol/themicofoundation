@@ -481,8 +481,8 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
           </span>
         </label>
         <div style={{display:"flex",gap:"16px",flexDirection:mobile?"column":"row"}}>
-          {onBack && <button onClick={onBack} style={{...inter,background:"none",border:"1px solid rgba(4,6,23,0.07)",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Go Back</button>}
-          <button onClick={onNext} style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",flex:1}}>Continue to Donate</button>
+          {onBack && <button onClick={onBack} style={{...inter,background:"none",border:"1px solid rgba(4,6,23,0.07)",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"8px",cursor:"pointer",flex:1}}>Go Back</button>}
+          <button onClick={onNext} style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"8px",cursor:"pointer",flex:1}}>Continue to Donate</button>
         </div>
       </div>
     </div>
@@ -700,7 +700,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
                 </p>
               </div>
               <button onClick={onSubmit} disabled={loading}
-                style={{...inter,background:loading?"#E5E6EB":"#FFF0A8",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:loading?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:"8px",minWidth:"160px",opacity:loading?0.7:1}}>
+                style={{...inter,background:loading?"#E5E6EB":"#FFF0A8",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"8px",cursor:loading?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:"8px",minWidth:"160px",opacity:loading?0.7:1}}>
                 {loading ? "Processing..." : block ? `Donate ${block.count} Block${block.count === 1 ? "" : "s"}` : "Donate Now"}
               </button>
             </div>
@@ -721,7 +721,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
               </p>
             </div>
             <a href="https://www.paypal.com/donate" target="_blank" rel="noopener noreferrer"
-              style={{...inter,background:"#003087",color:"white",fontSize:"16px",fontWeight:600,padding:"16px 32px",borderRadius:"18px",textDecoration:"none"}}>
+              style={{...inter,background:"#003087",color:"white",fontSize:"16px",fontWeight:600,padding:"16px 32px",borderRadius:"8px",textDecoration:"none"}}>
               Continue with PayPal
             </a>
             <p style={{...inter,fontSize:"13px",color:"#9CA3AF",margin:0}}>You will be redirected to PayPal to complete your donation securely.</p>
@@ -746,7 +746,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
                 </div>
               ))}
             </div>
-            <a href="/contact" style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"18px",cursor:"pointer",textDecoration:"none",textAlign:"center"}}>
+            <a href="/contact" style={{...inter,background:"#F3AF19",border:"none",color:"#040617",fontSize:"16px",fontWeight:600,padding:"16px 24px",borderRadius:"8px",cursor:"pointer",textDecoration:"none",textAlign:"center"}}>
               Contact Our Team
             </a>
           </div>
