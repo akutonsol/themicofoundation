@@ -8,7 +8,8 @@
 | Vercel project `themicofoundation` | Hosting, environment variables, firewall, logs | Hobby plan at the time of writing. Pro gives longer log retention and more firewall rules. |
 | Sanity project `348z9r03` | Content and records | Manage members and tokens at sanity.io/manage |
 | PowerTranz | Card payments | Separate staging and live merchant credentials |
-| Gmail (`EMAIL_USER`) | Outgoing email | Uses an app password |
+| Gmail (`EMAIL_USER`) | Outgoing email | The Foundation's Gmail account, with an app password and a recovery phone. To change it, see [Setup](02-setup-and-environments.md#changing-the-sending-email-address). |
+| Google Search Console | Search performance and indexing | Domain property, verified by a DNS TXT record |
 | InterServer | DNS for themicofoundationja.org | Also hosts the Foundation's email (the `mail` record and MX) |
 
 ## Health checks and the control center
@@ -79,6 +80,7 @@ To point the site at Vercel:
 1. In Vercel, add `themicofoundationja.org` and `www.themicofoundationja.org` to the project. Vercel then shows the DNS values it expects.
 2. At InterServer, change **only** the `@` and `www` records to those values.
 3. Do not touch `mail`, the MX records or the TXT records. They run the Foundation's email.
+   - The TXT record whose value starts `google-site-verification=` proves ownership to Google Search Console. Keep it.
 4. The staging address `mico.themicofoundationja.org` is a separate record pointing at Vercel. Leave it as it is.
 
 ## Wix site

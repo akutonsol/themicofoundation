@@ -97,7 +97,8 @@ A few routes do their data work on the server instead. They matter for SEO and f
 | `/contact` | `Contact/Contact` + FAQ | |
 | `/privacy`, `/refund`, `/terms` | `legal/LegalPage` | Text comes from the Studio |
 | `/controlcenter` | health dashboard | Passcode protected, see [Operations](09-operations.md) |
-| `/studio` | Sanity Studio | |
+| `/studio` | Sanity Studio | `/login` redirects here |
+| `/mucfa` | `mucfa/MucfaUploadPage` | Password-protected upload page for Mucfa staff, see [Brick campaigns](05-brick-campaigns.md). Not indexed. |
 | `/embed/campaign/[slug]`, `/embed/wall/[slug]` | widgets for the Wix site | Allowed to be framed by any site |
 
 `src/app/layout.js` loads the fonts (Manrope and Sora from Google Fonts), sets the default metadata and the organisation JSON-LD, and mounts three site-wide client components:
@@ -109,9 +110,14 @@ A few routes do their data work on the server instead. They matter for SEO and f
 ## Styling
 
 - Tailwind 4 through `@tailwindcss/postcss`. There is no `tailwind.config` file.
-- `src/app/globals.css` defines the brand and design variables: `--mico-gold-bright #FFD900`, `--mico-ink #040617`, spacing, radius, shadow, easing and duration scales.
+- `src/app/globals.css` defines the brand and design variables: `--mico-gold-bright #F3AF19`, `--mico-ink #040617`, spacing, radius, shadow, easing and duration scales. It also holds the site-wide defaults for heading tracking, hover and press transitions and the keyboard focus ring.
+- Corner radii, headline weights and spacing follow the rules in [Design conventions](11-design-conventions.md).
 - Most components use inline `style={{}}` objects with those values. Many files declare a local `const inter = { fontFamily: "'Manrope', sans-serif" }`. The name is historical; the font is Manrope.
 - Keep new work consistent with the file you are editing rather than mixing approaches within one component.
+
+## Redirects
+
+`next.config.js` sends `/login` to `/studio`. It also redirects any address ending in a backslash (scanners add one) to the same address without it, instead of returning an error.
 
 ## Key helpers in `src/lib`
 

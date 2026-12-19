@@ -20,6 +20,9 @@ Last reviewed December 2026. Items are roughly in order of importance.
 | 12 | The control center passcode endpoint has no rate limit | `/api/controlcenter/verify` | Add it to the firewall rule |
 | 13 | The anniversary popup can appear over `/studio` and `/controlcenter` when enabled | `shared/AnniversaryPopup.js` | Skip those paths like the campaign popup does |
 | 14 | A fixed-size brick wall can be slightly oversold if two people buy the last bricks at once | `resolveBlockDonation` | Reserve bricks while a payment is pending, if a fixed wall is ever used |
+| 15 | The Foundation's bank has not yet confirmed which PCI DSS self-assessment form applies to card entry on the site's own form | [Security](07-security.md#card-data-and-pci) | Ask the bank. The alternative is a PowerTranz-hosted payment page. |
+| 16 | The two `$1` live test charges made during go-live were not yet refunded, and PowerTranz had not been emailed about them | PowerTranz dashboard | Refund both in the dashboard (or ask PowerTranz how) and confirm that no earlier test was charged |
+| 17 | The Hobby plan keeps logs for about one hour and has a single firewall rate-limit rule | Vercel | Move to Pro before a large fundraising push |
 
 ## Unused code
 

@@ -60,6 +60,7 @@ Read these in order if you are new to the project.
 8. [SEO](docs/08-seo.md): metadata, sitemap, robots
 9. [Operations](docs/09-operations.md): monitoring, routine tasks, launch and DNS
 10. [Known issues and cleanup](docs/10-known-issues.md): open bugs, dead code, suggested next steps
+11. [Design conventions](docs/11-design-conventions.md): corner radii, type, spacing, colour and motion rules to follow when adding UI
 
 ## Scripts
 

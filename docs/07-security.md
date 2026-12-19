@@ -6,6 +6,22 @@ Donor details, form submissions and Mucfa gifts are stored in Sanity under docum
 
 Card numbers are never stored. They pass through `/api/donate` straight to PowerTranz. Only the card brand, transaction ID, authorisation code and reference number that PowerTranz returns are saved.
 
+## Card data and PCI
+
+Card numbers are entered on the site's own donation form and pass through the server to PowerTranz, so they are not collected on a hosted payment page. This usually puts the merchant under the longest PCI DSS self-assessment questionnaire (SAQ D). It was not yet confirmed which form the Foundation's bank requires, so ask the bank. The alternative is to move card entry to a PowerTranz-hosted page, which normally brings a shorter form but changes the donation flow.
+
+## Mucfa upload page
+
+`/mucfa` is protected by one shared password (`MUCFA_UPLOAD_PASSWORD`). Without the variable the page stays locked.
+
+- A correct password sets an 8-hour signed cookie (`mucfa_session`).
+- Eight failed attempts from one IP in 15 minutes block that IP for the rest of the window.
+- Requests must come from the same site (origin check).
+- The routes can only create or update `mucfaDonation` records with IDs that start `private.mucfa-`. They cannot read or delete other records.
+- The page is noindex, disallowed in `robots.txt`, and the campaign popups are hidden on it.
+
+Code: `src/lib/mucfaAuth.js`, `src/lib/mucfaStore.js`, `src/app/api/mucfa/`.
+
 ## Secrets
 
 All secrets are Vercel environment variables, marked Sensitive, and are never committed. `.env.local` is in `.gitignore`. Treat these as the most sensitive:

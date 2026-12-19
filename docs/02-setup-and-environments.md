@@ -7,6 +7,10 @@
 3. Copy `.env.example` to `.env.local` and fill in the values below. Ask the site owner for the tokens; they are kept in Vercel and are never committed.
 4. `NEXT_PUBLIC_SANITY_DATASET=staging npm run dev`, then open http://localhost:3000. The Studio is at http://localhost:3000/studio.
 
+The Next.js dev server writes an `AGENTS.md` file into the project root each time it starts. It is not part of the site and is not needed. Delete it before committing, or leave it out of `git add`.
+
+Anything that sends email while you run locally goes out through the real Gmail account in `.env.local`. Use `@example.com` addresses when testing forms.
+
 Run `npm run build` before pushing. Vercel runs the same build, and a failed build means no deploy.
 
 ## Environment variables
@@ -19,7 +23,7 @@ Run `npm run build` before pushing. Vercel runs the same build, and a failed bui
 | `SANITY_API_WRITE_TOKEN` | yes | Server-side reads and writes: donations, form records, private documents. Must have Editor rights. |
 | `SANITY_API_TOKEN` | yes | Older token still used by the import scripts. |
 | `NEXT_PUBLIC_SITE_URL` | yes on Vercel | Absolute site address. Used in emails, receipt links, canonical URLs, the sitemap and the 3-D Secure return URL. If missing, the site falls back to the production address on production deploys and the staging address everywhere else (`src/lib/siteUrl.js`). |
-| `EMAIL_USER` | yes | Gmail address the site sends from |
+| `EMAIL_USER` | yes | Gmail address the site sends from. At the time of writing this is the Foundation's own Gmail account, themicofoundation@gmail.com. It must be a Gmail or Google Workspace account, because the code uses Nodemailer's `gmail` service. |
 | `EMAIL_PASSWORD` | yes | Gmail app password for that account (not the normal login password) |
 | `ADMIN_EMAIL` | yes | Where new-donation, pledge, endowment and payment-review notices go |
 | `POWERTRANZ_ID` | yes | PowerTranz merchant ID |
@@ -44,6 +48,19 @@ Vercel sets `VERCEL`, `VERCEL_ENV` and `VERCEL_URL` itself. The code uses `VERCE
 | `CRON_SECRET` | not set | not set |
 
 Before going live with real cards, the Production values of the three `POWERTRANZ_*` variables must be switched to the live merchant account. Preview should stay on the PowerTranz staging gateway.
+
+## Changing the sending email address
+
+Every email the site sends (donation receipts, pledge, endowment, contact and sponsorship notices) uses the two variables `EMAIL_USER` and `EMAIL_PASSWORD`. No code change is needed to switch accounts.
+
+1. Sign in to the new Gmail account. Turn on 2-Step Verification (Google Account → Security), then create an app password at https://myaccount.google.com/apppasswords. Google shows it once. Add a recovery phone to the account so it cannot be locked out.
+2. In Vercel → Settings → Environment Variables, set `EMAIL_USER` to the new address and `EMAIL_PASSWORD` to the app password. Apply both to **Production** and to **Preview** (staging). A Sensitive value cannot be viewed again, only replaced.
+3. Redeploy. Vercel reads environment variables when a deployment is built, so the change does nothing until a new deployment exists. Redeploy the latest Production deployment, and the latest deployment of the `staging` branch.
+4. Update `.env.local` if you send mail from your own machine.
+5. Check it. Submit one pledge on staging with an `@example.com` donor address, then look in Vercel → Logs for "Pledge emails sent" and for any "authentication" error. Delete the test record from the Studio afterwards.
+6. Revoke the old account's app password in its Google account.
+
+The address people see on the website, in the footer and on receipts, is separate. It is set in the Studio under Settings → Site Email (see [Content management](03-content-management.md#site-email)) and is stored per dataset, so set it in both `production` and `staging`.
 
 ## Environments
 

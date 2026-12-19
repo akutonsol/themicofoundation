@@ -6,13 +6,13 @@ All editable content is in Sanity. Editors work in the Studio at `/studio` on th
 
 | File | Purpose |
 |---|---|
-| `sanity.config.js` | Studio setup: schema, menu, plugins (structure tool, Vision), the global paste helper, and the custom Publish action for Mucfa gifts |
+| `sanity.config.js` | Studio setup: schema, menu, plugins (structure tool, Vision), the global paste helper, the custom Publish action for Mucfa gifts, and the branded sign-in screen (`auth` and `subtitle`) |
 | `src/sanity/env.js` | Project ID, dataset and API version for the Studio |
 | `src/sanity/schemaTypes/index.js` | Every registered content type, plus the "Mucfa gift for this campaign" template |
 | `src/sanity/lib/structure.js` | The Studio menu. This is the only menu file in use. |
 | `src/sanity/lib/sanity.js` | The site's Sanity client, `urlFor()` image helper, and the `queries` object with every named GROQ query |
 | `src/sanity/lib/workflowFields.js` | The shared `approved` field (see below) |
-| `src/sanity/components/` | `smartPasteInput` (joins hard-wrapped lines when text is pasted), `MucfaImportPane` (spreadsheet import), `privateMucfaPublish` (publish Mucfa gifts under private IDs) |
+| `src/sanity/components/` | `smartPasteInput` (joins hard-wrapped lines when text is pasted), `MucfaImportPane` (spreadsheet import), `privateMucfaPublish` (publish Mucfa gifts under private IDs), `MicoLoginScreen.jsx` (the Foundation note wrapped around Sanity's own sign-in screen; the sign-in itself is unchanged) |
 
 To add a new content type: create the schema in `schemaTypes/`, add it to `index.js`, add it to the menu in `lib/structure.js`, add a named query in `lib/sanity.js`, then read it from a component. A type that is registered but not in the menu cannot be found by editors.
 
@@ -88,11 +88,14 @@ All of these are one type, `newsEvent`, with a **Type** field: `news`, `upcoming
 - **Status** (`active` / `completed`) decides which list it appears in. Only active projects are offered in the donate form.
 - There are separate image fields for the home slider, the Projects page and the project page. If one is empty the main image is used (`pickProjectImage` in `lib/sanity.js`).
 - **Target Amount** and **Amount Donated** drive the progress bars. They are typed in by hand. Card donations do not update them. Keep them current.
-- The **Brick Campaign** group turns a project into a brick campaign. See [Brick campaigns](05-brick-campaigns.md).
+- The **Brick Campaign** group turns a project into a brick campaign. See [Brick campaigns](05-brick-campaigns.md). Its **Campaign Subtext** field (up to 160 characters) is the gold line under the campaign page headline.
+- **Search Result Title** (up to 60 characters) and **Search Result Description** (up to 170) are optional. When filled in they replace the generated title and description of the campaign page in Google results. Leave them empty to use the defaults (see [SEO](08-seo.md)).
 
 ### Home page totals
 
 The Hero document holds the figures under the home page video: total donated, number of donations, completed projects, and the target and amount for the progress bar. These are also typed in by hand.
+
+The three photo lists on the Hero (left, right and bottom cards) have a focus point (hotspot). When a photo is cropped to the shape of its card, the focus point decides which part stays in view. The site asks Sanity for each photo at about twice the size it is shown, cropped to the card's shape, so it stays sharp on high-density screens (`toUrls` in `src/components/home/Hero.js`). Upload photos at least 1200 pixels wide for the side cards and 1600 for the bottom card.
 
 ### Legal pages
 
@@ -110,7 +113,9 @@ Settings → Site Email (`donationEmailSettings`, field `contactEmail`) is the s
 - the contact page, unless Contact Settings has its own email
 - donor thank-you emails (as the reply-to address) and PDF receipts
 
-If it is empty or invalid the code uses `donations@themicofoundation.org`.
+If it is empty or invalid the code uses `donations@themicofoundation.org`. The value is stored in each dataset, so staging and production each have their own copy. Both currently hold themicofoundation@gmail.com.
+
+The website text is rendered by a client hook (`useSiteEmail.js`), so the page source and the first paint show the built-in default for an instant before the Studio value replaces it. Emails and receipts are built on the server and always use the Studio value.
 
 The same Settings document holds the **Tax / charity registration number** printed on donation receipts. Leave it empty to keep it off the receipt.
 
