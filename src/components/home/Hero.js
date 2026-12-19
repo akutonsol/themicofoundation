@@ -170,7 +170,8 @@ export default function Hero() {
     return '$' + amount
   }
 
-  const heroImages = heroData?.heroImages?.map(img => urlFor(img).width(800).url()) || []
+  // Shared pool: ask for a large copy (never bigger than the original) so any card can crop it sharply.
+  const heroImages = heroData?.heroImages?.map(img => urlFor(img).width(2000).fit('max').url()) || []
   const allImages  = [
     heroImages[0] || "/images/home-hero/banner1.png",
     heroImages[1] || "/images/home-hero/banner2.png",
@@ -185,10 +186,12 @@ export default function Hero() {
   // Per-section CMS photos — each hero section can be isolated with its own
   // photo(s). If a section is left empty in the CMS, it falls back to the
   // shared rotating pool. Multiple photos in a section rotate independently.
-  const toUrls = arr => (arr?.map(img => urlFor(img).width(1000).url()) || [])
-  const leftImages   = toUrls(heroData?.heroLeftImages)
-  const rightImages  = toUrls(heroData?.heroRightImages)
-  const bottomImages = toUrls(heroData?.heroBottomImages)
+  // Each card photo is cut to the shape of its card (and to about twice its size for sharp retina and phone screens)
+  // here, so the browser never has to stretch it. The crop follows the focus point set in the CMS.
+  const toUrls = (arr, w, h) => (arr?.map(img => urlFor(img).width(w).height(h).fit('crop').url()) || [])
+  const leftImages   = toUrls(heroData?.heroLeftImages,   1200, 1400)
+  const rightImages  = toUrls(heroData?.heroRightImages,  1200, 1400)
+  const bottomImages = toUrls(heroData?.heroBottomImages, 1600, 1100)
   const sectionPick = (arr, fallback) => (arr.length ? arr[currentImageIndex % arr.length] : fallback)
 
   useEffect(() => {
