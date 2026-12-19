@@ -66,11 +66,25 @@ export function ProjectsIntro() {
   )
 }
 
-function Background() {
+// The sparkle pattern fades out and back in each time the slide changes, the large layer first and
+// the small one a beat later. With reduced motion it stays as a still background.
+function Background({ current, reduce }) {
+  const layer = (cls, img, opacity, delay) => reduce ? (
+    <div className={cls} style={{ backgroundImage: `url('${img}')`, opacity }} />
+  ) : (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={`${cls}-${current}`} className={cls}
+        style={{ backgroundImage: `url('${img}')` }}
+        initial={{ opacity: 0 }} animate={{ opacity }} exit={{ opacity: 0 }}
+        transition={{ duration: 0.6, delay }}
+      />
+    </AnimatePresence>
+  )
   return (
     <div className="pj-bg" aria-hidden="true">
-      <div className="pj-bg-large" style={{ backgroundImage: `url('${imgSparkleLarge}')` }} />
-      <div className="pj-bg-small" style={{ backgroundImage: `url('${imgSparkleSmall}')` }} />
+      {layer('pj-bg-large', imgSparkleLarge, 0.55, 0.1)}
+      {layer('pj-bg-small', imgSparkleSmall, 0.35, 0.2)}
     </div>
   )
 }
@@ -247,8 +261,8 @@ export default function Projects() {
         .pj-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
         .pj-bg-large, .pj-bg-small { position: absolute; inset: 0; background-repeat: repeat;
           -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, #000 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, #000 100%); }
-        .pj-bg-large { background-size: 1200px auto; opacity: 0.55; }
-        .pj-bg-small { background-size: 600px auto; background-position: 300px 100px; opacity: 0.35; }
+        .pj-bg-large { background-size: 1200px auto; }
+        .pj-bg-small { background-size: 600px auto; background-position: 300px 100px; }
 
         .pj-stage { position: relative; z-index: 1; max-width: 1680px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 56px); }
         .pj-card { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: clamp(520px, 42vw, 700px); background: #FFFDF9; border: 1px solid var(--pj-line); border-radius: 24px; overflow: hidden;
@@ -321,7 +335,7 @@ export default function Projects() {
         }
       `}</style>
 
-      <Background />
+      <Background current={current} reduce={reduce} />
 
       {loading ? (
         <div className="pj-stage"><div className="pj-skeleton" aria-label="Loading projects" /></div>
