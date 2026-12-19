@@ -7,11 +7,11 @@ import LiveDonationToasts from '@/components/live/LiveDonationToasts'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} | Together for a Better Future`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} Jamaica | Together for a Better Future`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: {
-    title: `${SITE_NAME} | Together for a Better Future`,
+    title: `${SITE_NAME} Jamaica | Together for a Better Future`,
     description: SITE_DESCRIPTION,
     url: '/',
     siteName: SITE_NAME,
@@ -19,7 +19,7 @@ export const metadata = {
     type: 'website',
     images: [DEFAULT_OG_IMAGE],
   },
-  twitter: { card: 'summary_large_image', title: `${SITE_NAME} | Together for a Better Future`, description: SITE_DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
+  twitter: { card: 'summary_large_image', title: `${SITE_NAME} Jamaica | Together for a Better Future`, description: SITE_DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
 }
 
 const organization = {

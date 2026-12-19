@@ -2,7 +2,7 @@ import { SITE_URL } from '@/lib/siteUrl'
 
 export const SITE_NAME = 'The Mico Foundation'
 export const SITE_DESCRIPTION =
-  'The Mico Foundation supports The Mico University College in Jamaica: preserving the legacy of the Lady Mico Trust and funding education projects, scholarships and restoration.'
+  'Supporting The Mico University College in Jamaica: preserving the Lady Mico Trust legacy and funding education projects, scholarships and restoration.'
 export const DEFAULT_OG_IMAGE = {
   url: '/images/home-static/mico-frontgate.jpg',
   width: 2000,

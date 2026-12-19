@@ -6,7 +6,7 @@ import CampaignHero from "@/components/campaign/CampaignHero";
 import LiveFeedPanel from "@/components/live/LiveFeedPanel";
 import { getCampaignPageData } from "@/lib/blockCampaign";
 import { urlFor } from "@/sanity/lib/sanity";
-import { pageMeta, clip } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 
 // Live counts (blocks claimed, raised) — refresh at most every 30 seconds.
 export const revalidate = 30;
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }) {
   if (!data) return {};
   const hero = data.project.image ? urlFor(data.project.image).width(1200).height(630).fit("crop").url() : undefined;
   return pageMeta({
-    title: data.content.headline,
-    description: clip(data.content.intro) || `Donate a block to ${data.project.title} and have your name engraved on the Miconians Legacy Wall.`,
+    title: data.content.seoTitle || `Donate a Block | ${data.project.title}`,
+    description: data.content.seoDescription || `Give a block for $${data.settings.price.toLocaleString()} towards ${data.project.title}, and have your name engraved on the Miconians Legacy Wall.`,
     path: `/campaign/${slug}`, image: hero,
   });
 }

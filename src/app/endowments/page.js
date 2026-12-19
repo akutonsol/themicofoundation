@@ -6,7 +6,7 @@ import MarqueeLines    from '@/components/home/MarqueeLines'  // ← reused dire
 import EndowmentTypes from '@/components/endowments/EndowmentTypes';
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: 'Endowments', description: 'Endowments at The Mico Foundation: lasting ways to support The Mico University College and its students.', path: "/endowments" });
+export const metadata = pageMeta({ title: 'Endowments', description: 'Set up a named endowment at The Mico Foundation: a lasting way to support students and programmes at The Mico University College.', path: "/endowments" });
 
 export default function EndowmentPage() {
   return (

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   if (!data) return {};
   return {
     title: data.content.wallTitle,
-    description: data.content.wallIntro || `Every donor who helped restore the ${data.project.title}, engraved block by block.`,
+    description: `Every donor who gave a block to ${data.project.title}, engraved on the ${data.content.wallTitle}.`,
   };
 }
 

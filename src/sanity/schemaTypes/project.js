@@ -380,6 +380,23 @@ export default defineType({
           hidden: ({ parent }) => !parent?.enabled,
         },
         {
+          name: 'seoTitle',
+          title: 'Search Result Title',
+          type: 'string',
+          description: 'Optional. The campaign page title shown in Google and browser tabs. Keep it under 50 characters ("| The Mico Foundation" is added). Leave empty for "Donate a Block | <project name>".',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.max(60),
+        },
+        {
+          name: 'seoDescription',
+          title: 'Search Result Description',
+          type: 'text',
+          rows: 2,
+          description: 'Optional. The short text shown under the title in Google. Aim for 120 to 155 characters. Leave empty to use a standard line with the block price.',
+          hidden: ({ parent }) => !parent?.enabled,
+          validation: Rule => Rule.max(170),
+        },
+        {
           name: 'wallTitle',
           title: 'Wall of Honour — Title',
           type: 'string',

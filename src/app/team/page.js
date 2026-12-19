@@ -4,7 +4,7 @@ import BoardOfDirectorsSection from "@/components/team/BoardOfDirectorsSection";
 import StaffSection from "@/components/team/StaffSection";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: 'Board and staff', description: 'The board of directors and staff of The Mico Foundation.', path: "/team" });
+export const metadata = pageMeta({ title: 'Board and staff', description: 'Meet the board of directors and staff who lead The Mico Foundation, supporting The Mico University College in Jamaica.', path: "/team" });
 
 export default function TeamPage() {
   return (
