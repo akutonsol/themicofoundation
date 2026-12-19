@@ -45,25 +45,6 @@ function Icon({ name }) {
   )
 }
 
-// Line drawing of the historic clock tower building, used in the closing banner.
-function ClockTower() {
-  return (
-    <svg width="132" height="116" viewBox="0 0 120 106" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d="M60 18V4M60 4h8l-2 3 2 3h-8" />
-      <path d="M44 32l16-14 16 14z" />
-      <rect x="47" y="32" width="26" height="68" />
-      <circle cx="60" cy="46" r="6.5" /><path d="M60 42.5V46l2.5 1.5" />
-      <rect x="55" y="60" width="10" height="14" rx="5" />
-      <path d="M54 100V90a6 6 0 0 1 12 0v10" />
-      <path d="M8 64l4-6h35M73 58h35l4 6" />
-      <rect x="10" y="64" width="37" height="36" /><rect x="73" y="64" width="37" height="36" />
-      <rect x="17" y="72" width="6" height="11" rx="3" /><rect x="31" y="72" width="6" height="11" rx="3" />
-      <rect x="83" y="72" width="6" height="11" rx="3" /><rect x="97" y="72" width="6" height="11" rx="3" />
-      <path d="M2 100h116" />
-    </svg>
-  )
-}
-
 // Studio text uses blank lines (and in one field double spaces) between paragraphs.
 function toParagraphs(...fields) {
   return fields
@@ -182,6 +163,7 @@ export default function FoundationPanel({ badge, headline, paragraph1, paragraph
           .fp-banner-campus { position: absolute; top: 0; right: 0; width: 45%; height: 100%; object-fit: cover; opacity: 0.12; filter: grayscale(1);
             -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 100%); mask-image: linear-gradient(to left, #000 20%, transparent 100%); pointer-events: none; }
           .fp-banner > *:not(.fp-banner-campus):not(.fp-banner-curve) { position: relative; z-index: 1; }
+          .fp-banner-photo { width: 132px; height: 116px; object-fit: cover; object-position: 38% 38%; border-radius: 14px; border: 1px solid rgba(217,166,46,0.7); box-shadow: 0 8px 22px rgba(0,0,0,0.35); display: block; }
           .fp-banner-rule { align-self: stretch; background: var(--fp-gold); opacity: 0.8; }
           .fp-banner blockquote { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.4; color: #FFFFFF; }
           .fp-gold-text { color: var(--fp-gold-2); }
@@ -215,7 +197,7 @@ export default function FoundationPanel({ badge, headline, paragraph1, paragraph
             .fp-roles li { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; }
             .fp-role-icon { width: 52px; height: 52px; border-radius: 14px; }
             .fp-banner { grid-template-columns: 1fr; text-align: left; gap: 18px; padding: 28px 24px 40px; border-radius: 22px; }
-            .fp-banner svg:first-of-type { width: 96px; height: auto; }
+            .fp-banner-photo { width: 96px; height: 84px; }
             .fp-banner-rule { width: 56px; height: 2px; align-self: start; }
             .fp-banner-curve { width: 60%; }
             .fp-btn { width: 100%; justify-content: center; }
@@ -284,7 +266,7 @@ export default function FoundationPanel({ badge, headline, paragraph1, paragraph
             {statement ? (
               <figure className="fp-banner">
                 <img className="fp-banner-campus" src={campus} alt="" aria-hidden="true" />
-                <ClockTower />
+                <img className="fp-banner-photo" src="/images/home/donate-buxton.png" alt="The Buxton Building" width="132" height="116" />
                 <span className="fp-banner-rule" aria-hidden="true" />
                 <blockquote><Statement text={statement} /></blockquote>
                 <svg className="fp-banner-curve" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
