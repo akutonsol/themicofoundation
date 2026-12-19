@@ -21,6 +21,7 @@ Last reviewed December 2026. Items are roughly in order of importance.
 | 15 | The Foundation's bank has not yet confirmed which PCI DSS self-assessment form applies to card entry on the site's own form | [Security](07-security.md#card-data-and-pci) | Ask the bank. The alternative is a PowerTranz-hosted payment page. |
 | 16 | The two `$1` live test charges made during go-live were not yet refunded, and PowerTranz had not been emailed about them | PowerTranz dashboard | Refund both in the dashboard (or ask PowerTranz how) and confirm that no earlier test was charged |
 | 17 | The Hobby plan keeps logs for about one hour and has a single firewall rate-limit rule | Vercel | Move to Pro before a large fundraising push |
+| 18 | `npm audit` reports 19 findings (2 high, 17 moderate), all inside Sanity's command-line tooling (YAML, TOML and file-pattern parsers). They do not run on the live site. Sanity 7 and next-sanity 13 do not clear them and break the Studio build (`createAuthStore` and `useValidationStatus` were removed) | `package.json` | Re-run `npm audit` every few months. Upgrade when Sanity patches its tooling, and update the custom Studio code (`src/sanity`) at the same time. Do not run `npm audit fix --force`: it downgrades Sanity |
 
 ## Unused code
 
