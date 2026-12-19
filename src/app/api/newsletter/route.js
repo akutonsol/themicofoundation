@@ -28,8 +28,10 @@ export async function POST(request) {
       { email: email.toLowerCase().trim() }
     )
 
+    // Someone already on the list gets the same success reply, so the form cannot be used to find
+    // out whether an address is subscribed.
     if (existing) {
-      return NextResponse.json({ error: 'This email is already subscribed' }, { status: 409 })
+      return NextResponse.json({ success: true })
     }
 
     // Save to Sanity

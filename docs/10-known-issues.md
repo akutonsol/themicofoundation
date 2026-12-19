@@ -16,8 +16,6 @@ Last reviewed December 2026. Items are roughly in order of importance.
 | 8 | The contact page shows different phone numbers from the footer | `Contact/Contact.js` fallback, `layout/Footer.js` | Move phone numbers to Studio Settings, the same way as the site email |
 | 9 | The footer's Twitter, YouTube, Instagram and LinkedIn icons are greyed out and not clickable because there are no real profiles yet | `socials` list in `layout/Footer.js` | Put the profile URL in place of `href: null`; better still, move the links to Studio Settings |
 | 10 | `health check` records are saved with public IDs | `/api/health/cron` | Use `privateId('healthCheck')` |
-| 11 | The newsletter route says "already subscribed", which reveals whether an address is on the list | `/api/newsletter` | Return the same success message either way |
-| 12 | The control center passcode endpoint has no rate limit | `/api/controlcenter/verify` | Add it to the firewall rule |
 | 13 | The anniversary popup can appear over `/studio` and `/controlcenter` when enabled | `shared/AnniversaryPopup.js` | Skip those paths like the campaign popup does |
 | 14 | A fixed-size brick wall can be slightly oversold if two people buy the last bricks at once | `resolveBlockDonation` | Reserve bricks while a payment is pending, if a fixed wall is ever used |
 | 15 | The Foundation's bank has not yet confirmed which PCI DSS self-assessment form applies to card entry on the site's own form | [Security](07-security.md#card-data-and-pci) | Ask the bank. The alternative is a PowerTranz-hosted payment page. |
@@ -61,4 +59,3 @@ These files and settings are not used by the site. They can be removed in a clea
 - Replace browser-side content fetching on the main pages with server components. That would improve load speed and search indexing, and stop each visit hitting the Sanity API directly.
 - Add Vercel Web Analytics if the Foundation wants visitor numbers beyond the footer counter.
 - Make the brick share text and default price come from the campaign settings before a second campaign runs.
-- Switch the Content Security Policy from report-only to enforced once production reports are clean.

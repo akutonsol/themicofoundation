@@ -1,8 +1,9 @@
-// Report-only Content-Security-Policy: the browser does NOT block anything, it only
-// reports what this policy would have blocked (see /api/csp-report). Once the reports
-// stay clean it can be switched to a real Content-Security-Policy header.
+// Content-Security-Policy: the browser blocks anything outside this list (an injected script
+// from another site, a form posting somewhere unexpected, a plugin). Violations are still sent
+// to /api/csp-report so a blocked legitimate resource shows up in the logs as [csp-report].
+// When a page needs a new outside source (a new video or image host), add it here.
 const preview = process.env.VERCEL_ENV === 'preview'
-const cspReportOnly = [
+const csp = [
   "default-src 'self'",
   // Next.js adds small inline scripts, so 'unsafe-inline' is needed until nonces are used.
   `script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com${preview ? ' https://vercel.live' : ''}`,
@@ -54,7 +55,7 @@ const nextConfig = {
       {
         // Not applied to the Studio (needs a much wider policy), the embeddable wall, or the API.
         source: '/((?!studio|embed|api).*)',
-        headers: [{ key: 'Content-Security-Policy-Report-Only', value: cspReportOnly }],
+        headers: [{ key: 'Content-Security-Policy', value: csp }],
       },
       {
         // The Wall of Honour widget is a read-only public page made to be framed

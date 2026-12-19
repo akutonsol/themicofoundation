@@ -52,6 +52,10 @@ This is a Vercel Firewall rule ("Limit form submissions"), not code:
 
 On the Hobby plan only one rate-limit rule is allowed. After upgrading to Pro, add a tighter rule for `/api/donate` alone (for example 3 per 10 minutes) to make card testing harder. Firewall changes are made in the Vercel dashboard and take effect when published there.
 
+## Passcode attempts
+
+The control center passcode check (`/api/controlcenter/verify`) and the health endpoint's key check (`/api/health`) share a small limiter in `src/lib/failureLimit.js`. After 8 wrong attempts from one IP address within 15 minutes, further attempts get a 429 until the window passes. A correct passcode clears the count, and the page's empty check on load is not counted. The counter lives in server memory, so it is a brake on guessing, not a hard guarantee; the firewall rule above remains the main protection.
+
 ## HTTP headers
 
 Set in `next.config.js`:
@@ -62,11 +66,11 @@ Set in `next.config.js`:
 | `X-Frame-Options: SAMEORIGIN` + `frame-ancestors 'self'` | everything except the Studio, the embeds and the two payment return routes |
 | `frame-ancestors *` | `/embed/*` (so the Wix site can show the widgets) |
 | `X-Robots-Tag: noindex, nofollow` | preview (staging) deploys only |
-| `Content-Security-Policy-Report-Only` | all pages except the Studio, embeds and API |
+| `Content-Security-Policy` | all pages except the Studio, embeds and API |
 
 ### Content Security Policy
 
-The policy is in **report-only** mode. Browsers report violations to `/api/csp-report`, which writes one line per report to the Vercel runtime logs (`[csp-report]`). Nothing is blocked yet.
+The policy is **enforced**: the browser blocks anything outside the lists below. Violations are still sent to `/api/csp-report`, which writes one line per report to the Vercel runtime logs (`[csp-report]`). If a new image, video or script source stops working after a change, look for that line and add the source in `next.config.js`. In `next dev` the browser also reports a blocked `eval`; that comes from React's development mode and does not happen in a production build.
 
 Allowed sources:
 
