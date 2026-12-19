@@ -117,11 +117,11 @@ export default function SponsorshipForm() {
           onSubmit={handleSubmit}
           initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.1 }}
-          className="relative overflow-hidden rounded-[22px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-6 sm:p-8 shadow-[var(--shadow-3)]"
+          className="relative overflow-hidden rounded-[24px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-6 sm:p-8 shadow-[var(--shadow-3)]"
         >
           <div className="pointer-events-none absolute inset-0 opacity-[0.16]">
             <div className="grid h-full w-full grid-cols-7 grid-rows-8">
-              {Array.from({ length: 56 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />))}
+              {Array.from({ length: 56 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />))}
             </div>
           </div>
 
@@ -158,7 +158,7 @@ export default function SponsorshipForm() {
                 {errors.submit && <p style={{ ...inter, fontSize: '14px', color: '#EF4444', marginTop: '8px' }}>{errors.submit}</p>}
                 <div className="mt-10 flex justify-end">
                   <button type="submit" disabled={loading}
-                    className="inline-flex min-w-[190px] items-center justify-center gap-3 rounded-[18px] bg-[#F3AF19] px-7 py-4 text-[16px] font-semibold text-[#040617] transition hover:scale-[1.02] disabled:opacity-60"
+                    className="inline-flex min-w-[190px] items-center justify-center gap-3 rounded-[14px] bg-[#F3AF19] px-7 py-4 text-[16px] font-semibold text-[#040617] transition hover:scale-[1.02] disabled:opacity-60"
                     style={inter}
                   >
                     {loading ? 'Submitting...' : 'Submit'}

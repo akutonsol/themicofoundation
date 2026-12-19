@@ -19,12 +19,12 @@ function BackgroundGrid() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute left-[-4%] top-[-2%] h-[760px] w-[820px] opacity-[0.18]">
         <div className="grid h-full w-full grid-cols-9 grid-rows-8">
-          {Array.from({ length: 72 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />))}
+          {Array.from({ length: 72 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />))}
         </div>
       </div>
       <div className="absolute right-[-6%] top-[8%] h-[780px] w-[720px] opacity-[0.14]">
         <div className="grid h-full w-full grid-cols-8 grid-rows-8">
-          {Array.from({ length: 64 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />))}
+          {Array.from({ length: 64 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />))}
         </div>
       </div>
       <div className="absolute left-[3%] top-[6%] text-[40px] text-[#F3AF19]">✦</div>
@@ -76,7 +76,7 @@ export default function SecretaryManager() {
               viewport={{ once: true }} transition={{ duration: 0.55, delay: index * 0.08 }}
               className="max-w-[280px]"
             >
-              <div className="overflow-hidden rounded-[18px] border border-[rgba(4,6,23,0.07)] bg-white" style={{ boxShadow: "var(--shadow-2)" }}>
+              <div className="overflow-hidden rounded-[14px] border border-[rgba(4,6,23,0.07)] bg-white" style={{ boxShadow: "var(--shadow-2)" }}>
                 {person.image ? (
                   <img src={person.image} alt={person.name} className="h-[300px] w-full object-cover object-top" />
                 ) : (

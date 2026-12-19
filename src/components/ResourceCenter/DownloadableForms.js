@@ -119,7 +119,7 @@ function CategoryCard({ pub, index }) {
       className="pub-card"
       initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}
-      style={{ backgroundColor: '#FFFDF9', border: '1px solid rgba(4,6,23,0.07)', borderRadius: '26px', padding: '24px', display: 'flex', gap: '30px', alignItems: 'center', position: 'relative', overflow: 'hidden' }}
+      style={{ backgroundColor: '#FFFDF9', border: '1px solid rgba(4,6,23,0.07)', borderRadius: '24px', padding: '24px', display: 'flex', gap: '30px', alignItems: 'center', position: 'relative', overflow: 'hidden' }}
     >
       <img src={imgSparkle} alt="" style={{ position: 'absolute', right: '-100px', top: '-116px', width: '523px', pointerEvents: 'none', opacity: 0.25, zIndex: 0 }} />
       <PubThumb pub={pub} />

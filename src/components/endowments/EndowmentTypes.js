@@ -28,7 +28,7 @@ const GIFT_DESIGNATIONS = ['Science', 'Scholarship', 'Housing', 'Other']
 function TypeCard({ type, index }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="rounded-[16px] border-2 border-[#D6C288] bg-[#FFFDF9] p-6">
+      className="rounded-[14px] border-2 border-[#D6C288] bg-[#FFFDF9] p-6">
       <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#D6C288] text-[22px] text-[#040617]">{type.icon}</div>
       <h3 className="text-[26px] font-bold leading-[1.15] tracking-[-0.04em] text-[#040617]" style={inter}>{type.title}</h3>
       <p className="mt-3 text-left text-[16px] leading-[1.5] tracking-[0.01em] text-[#6F7181]" style={inter}>{type.desc}</p>
@@ -174,7 +174,7 @@ export default function EndowmentTypes() {
                     style={{ position: 'absolute', top: 14, right: 14, zIndex: 5, width: 44, height: 44, borderRadius: '50%', border: '1px solid #E5E6EB', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 4px 14px rgba(4,6,23,.12)' }}>
                     <X size={22} color="#040617" />
                   </button>
-                  <div className="rounded-[20px] p-8 md:px-12 md:py-8"
+                  <div className="rounded-[24px] p-8 md:px-12 md:py-8"
                     style={{ background: '#FFFDF9', border: '2px solid #040617', boxShadow: 'inset 0 0 0 5px #FFFDF9, inset 0 0 0 6px #f3af19, var(--shadow-3)' }}>
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
               <img src="/images/home/the_mico_foundation.png" alt="The Mico Foundation" style={{ height: 48, width: 'auto' }} />

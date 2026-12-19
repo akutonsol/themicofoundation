@@ -67,7 +67,7 @@ export default function BlockSelectorCard({ campaign, blocks, setBlocks, max, an
 
   return (
     <div style={{
-      backgroundColor: "#FFFDF9", border: "1px solid rgba(4,6,23,0.07)", borderRadius: "20px",
+      backgroundColor: "#FFFDF9", border: "1px solid rgba(4,6,23,0.07)", borderRadius: "24px",
       padding: mobile ? "16px" : "20px", display: "flex", flexDirection: "column", gap: mobile ? "20px" : "24px",
       boxShadow: "var(--shadow-2)", width: "100%", boxSizing: "border-box", alignSelf: "start",
     }}>

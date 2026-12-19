@@ -180,7 +180,7 @@ export default function WaysToDonate() {
           <motion.div className="mwg-panel" style={{ background: C.white }}
             initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55 }}>
             <div className="mwg-scroll">
-              <h2 id="mwg-left-title" style={{ ...sans, fontWeight: 700, fontSize: 'clamp(30px, 2.4vw, 36px)', lineHeight: 1.2, color: C.navy, margin: '0 0 6px', letterSpacing: '-0.4px' }}>
+              <h2 id="mwg-left-title" style={{ ...sans, fontWeight: 600, fontSize: 'clamp(30px, 2.4vw, 36px)', lineHeight: 1.2, color: C.navy, margin: '0 0 6px', letterSpacing: '-0.4px' }}>
                 More ways to give
               </h2>
               {WAYS.map((w) => (
@@ -198,7 +198,7 @@ export default function WaysToDonate() {
           <motion.div className="mwg-panel" style={{ background: C.ivory }}
             initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, delay: 0.08 }}>
             <div className="mwg-scroll">
-              <h2 style={{ ...sans, fontWeight: 700, fontSize: 'clamp(30px, 2.4vw, 36px)', lineHeight: 1.2, color: C.navy, margin: '0 0 30px', letterSpacing: '-0.8px' }}>
+              <h2 style={{ ...sans, fontWeight: 600, fontSize: 'clamp(30px, 2.4vw, 36px)', lineHeight: 1.2, color: C.navy, margin: '0 0 30px', letterSpacing: '-0.8px' }}>
                 Give by bank deposit or in person
               </h2>
               <div style={{ height: '1.5px', background: C.ink }} />
@@ -228,7 +228,7 @@ export default function WaysToDonate() {
           <motion.div className="mwg-panel" style={{ background: C.white }}
             initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, delay: 0.16 }}>
             <div className="mwg-scroll">
-              <h2 style={{ ...serif, fontWeight: 700, fontSize: 'clamp(30px, 2.4vw, 36px)', lineHeight: 1.2, color: C.navy, margin: '0 0 8px' }}>Donate FAQs</h2>
+              <h2 style={{ ...serif, fontWeight: 600, fontSize: 'clamp(30px, 2.4vw, 36px)', lineHeight: 1.2, color: C.navy, margin: '0 0 8px' }}>Donate FAQs</h2>
               <div>
                 {faqs.map((f, i) => (
                   <FaqItem key={f.id} id={`mwg-faq-${f.id}`} q={f.q} a={f.a}

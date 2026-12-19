@@ -39,7 +39,7 @@ function BackgroundGrid() {
       <div className="absolute right-[4%] top-[240px] h-[900px] w-[620px] opacity-[0.18]">
         <div className="grid h-full w-full grid-cols-6 grid-rows-8">
           {Array.from({ length: 48 }).map((_, i) => (
-            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />
+            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />
           ))}
         </div>
       </div>
@@ -50,12 +50,12 @@ function BackgroundGrid() {
 function ToggleTabs({ activeTab, setActiveTab }) {
   return (
     <div className="mb-12 flex justify-center">
-      <div className="inline-flex rounded-[22px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-1 shadow-[var(--shadow-2)]">
+      <div className="inline-flex rounded-[24px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-1 shadow-[var(--shadow-2)]">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`min-w-[130px] rounded-[18px] px-6 py-3 text-[18px] sm:min-w-[180px] sm:px-8 sm:py-4 sm:text-[20px] font-semibold tracking-[-0.03em] transition ${
+            className={`min-w-[130px] rounded-[14px] px-6 py-3 text-[18px] sm:min-w-[180px] sm:px-8 sm:py-4 sm:text-[20px] font-semibold tracking-[-0.03em] transition ${
               activeTab === tab ? "bg-[#F3AF19] text-[#040617]" : "text-[#7A7D8B]"
             }`}
             style={inter}
@@ -75,10 +75,10 @@ function NewsCard({ item }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.4 }}
-      className="mb-10 rounded-[28px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-4 shadow-[var(--shadow-3)]"
+      className="mb-10 rounded-[24px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-4 shadow-[var(--shadow-3)]"
     >
       <div className="grid gap-4 lg:grid-cols-[420px_1fr]">
-        <div className="overflow-hidden rounded-[18px]">
+        <div className="overflow-hidden rounded-[14px]">
           <div className="relative h-[260px] sm:h-[320px] lg:h-full">
             {item.image
               ? <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
@@ -131,10 +131,10 @@ function EventLayout({ item, badge, badgeColor, badgeTextColor, children }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.4 }}
-      className="mb-10 rounded-[28px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-4 shadow-[var(--shadow-3)]"
+      className="mb-10 rounded-[24px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] p-4 shadow-[var(--shadow-3)]"
     >
       <div className="grid gap-4 lg:grid-cols-[58%_42%]">
-        <div className="overflow-hidden rounded-[18px]">
+        <div className="overflow-hidden rounded-[14px]">
           <div className="relative h-[260px] sm:h-[320px] lg:h-[420px]">
             {item.image
               ? <img src={item.image} alt={item.title} className="h-full w-full object-cover" />

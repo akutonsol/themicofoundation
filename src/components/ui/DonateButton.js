@@ -10,7 +10,7 @@ export default function DonateButton({ text = 'Donate Now', href = '/donate', wi
         fontWeight: 600,
         color: '#040617',
         backgroundColor: '#F3AF19',
-        borderRadius: '18px',
+        borderRadius: '14px',
         padding: '16px 24px',
         display: 'inline-flex',
         alignItems: 'center',

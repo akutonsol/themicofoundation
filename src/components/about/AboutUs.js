@@ -30,7 +30,7 @@ function BackgroundGrid() {
       <div className="absolute left-[4%] top-[2%] h-[1200px] w-[92%] opacity-[0.18]">
         <div className="grid h-full w-full grid-cols-12 grid-rows-10">
           {Array.from({ length: 120 }).map((_, i) => (
-            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />
+            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />
           ))}
         </div>
       </div>

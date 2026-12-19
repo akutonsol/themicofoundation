@@ -11,14 +11,14 @@ export default function CampaignCallout({ data }) {
   return (
     <section style={{ padding: "48px clamp(24px, 8vw, 165px)", background: "#FFFDF9" }}>
       <div className="camp-callout" style={{
-        maxWidth: "1590px", margin: "0 auto", background: "#0B1B36", borderRadius: "28px", padding: "40px clamp(24px, 4vw, 56px)",
+        maxWidth: "1590px", margin: "0 auto", background: "#0B1B36", borderRadius: "24px", padding: "40px clamp(24px, 4vw, 56px)",
         display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: "40px", alignItems: "center", boxShadow: "var(--shadow-4)",
       }}>
         <div>
           <p style={{ fontFamily: "'Manrope',sans-serif", display: "inline-block", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#040617", background: "#F3AF19", borderRadius: "100px", padding: "5px 14px", margin: "0 0 16px" }}>
             {data.content.campaignName || "Block Campaign"}{open ? (daysLeft != null ? ` · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : "") : " · Closed"}
           </p>
-          <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.05, color: "white", margin: "0 0 14px" }}>
+          <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 700, letterSpacing: "-1px", lineHeight: 1.05, color: "white", margin: "0 0 14px" }}>
             {content.headline}
           </h2>
           <p style={{ ...inter, fontSize: "17px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)", margin: "0 0 24px", maxWidth: "620px" }}>

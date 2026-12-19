@@ -20,7 +20,7 @@ function BackgroundGrid() {
       <div className="absolute right-[-4%] top-[10%] h-[620px] w-[720px] opacity-[0.14]">
         <div className="grid h-full w-full grid-cols-8 grid-rows-7">
           {Array.from({ length: 56 }).map((_, i) => (
-            <div key={i} className="border border-white/[0.08]" style={{ borderRadius: "18px" }} />
+            <div key={i} className="border border-white/[0.08]" style={{ borderRadius: "14px" }} />
           ))}
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function FoundationVideo() {
             >
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${content.videoId}?autoplay=1&controls=1&rel=0`}
-                className="w-full h-full rounded-[16px]"
+                className="w-full h-full rounded-[14px]"
                 style={{ border: "none" }}
                 allow="autoplay; encrypted-media"
                 allowFullScreen

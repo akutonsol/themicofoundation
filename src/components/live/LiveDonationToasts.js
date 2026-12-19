@@ -99,7 +99,7 @@ export default function LiveDonationToasts() {
             initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
             style={{ pointerEvents: "auto", display: "flex", alignItems: "center", gap: "12px", width: "min(380px, calc(100vw - 40px))", boxSizing: "border-box",
-              background: "#FFFDF9", border: "1px solid rgba(4,6,23,0.08)", borderRadius: "16px", padding: "12px 14px 12px 12px",
+              background: "#FFFDF9", border: "1px solid rgba(4,6,23,0.08)", borderRadius: "14px", padding: "12px 14px 12px 12px",
               boxShadow: "0 12px 32px rgba(4,6,23,0.16), 0 2px 6px rgba(4,6,23,0.08)" }}>
             <div style={{ width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "22px",
               background: current.bricks > 0 ? "#F6E2D8" : "#FFF6C2" }} aria-hidden="true">{d.icon}</div>

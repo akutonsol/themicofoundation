@@ -57,7 +57,7 @@ export default function FundManagementPage() {
             Fund Management
           </p>
 
-          <h1 style={{ ...inter, fontSize: 'clamp(34px,4.2vw,56px)', fontWeight: 800, color: '#040617', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '0 0 40px' }}>
+          <h1 style={{ ...inter, fontSize: 'clamp(34px,4.2vw,56px)', fontWeight: 700, color: '#040617', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '0 0 40px' }}>
             {TITLE}
           </h1>
         </motion.div>

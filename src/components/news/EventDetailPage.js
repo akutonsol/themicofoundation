@@ -32,7 +32,7 @@ function BackgroundGrid() {
       <div className="absolute right-[-2%] top-[140px] h-[900px] w-[560px] opacity-[0.13]">
         <div className="grid h-full w-full grid-cols-6 grid-rows-9">
           {Array.from({ length: 54 }).map((_, i) => (
-            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />
+            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />
           ))}
         </div>
       </div>
@@ -59,7 +59,7 @@ function ImageLightbox({ image, onClose }) {
       {image && (
         <motion.div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[rgba(11,27,54,0.92)] px-5 py-8"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-          <motion.div className="relative max-h-[90vh] w-full max-w-[1200px] overflow-hidden rounded-[22px] bg-[#0B1B36]"
+          <motion.div className="relative max-h-[90vh] w-full max-w-[1200px] overflow-hidden rounded-[24px] bg-[#0B1B36]"
             initial={{ scale: 0.92, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.92, opacity: 0, y: 20 }} transition={{ duration: 0.28 }}
             onClick={e => e.stopPropagation()}>

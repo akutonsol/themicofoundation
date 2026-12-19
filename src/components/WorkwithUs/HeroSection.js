@@ -124,13 +124,13 @@ export default function WorkWithUsHero() {
                   initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.08 * index }}
                   whileHover={{ y: -8, scale: 1.015 }}
-                  className="relative overflow-hidden rounded-[18px] border border-white/45 bg-white/10 p-5 backdrop-blur-[14px]"
+                  className="relative overflow-hidden rounded-[14px] border border-white/45 bg-white/10 p-5 backdrop-blur-[14px]"
                   style={{ boxShadow: "var(--shadow-dark-3)" }}
                 >
                   <div className="pointer-events-none absolute inset-0 opacity-[0.2]">
                     <div className="grid h-full w-full grid-cols-6 grid-rows-4">
                       {Array.from({ length: 24 }).map((_, i) => (
-                        <div key={i} className="border border-white/25" style={{ borderRadius: "16px" }} />
+                        <div key={i} className="border border-white/25" style={{ borderRadius: "14px" }} />
                       ))}
                     </div>
                   </div>

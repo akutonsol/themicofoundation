@@ -87,7 +87,7 @@ export default function Newsletter() {
       <motion.div
         initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
         viewport={{ once:true }} transition={{ duration:0.6, delay:0.1 }}
-        style={{ backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'20px', padding:'28px', position:'relative', overflow:'hidden', boxShadow:'var(--shadow-3)' }}
+        style={{ backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'24px', padding:'28px', position:'relative', overflow:'hidden', boxShadow:'var(--shadow-3)' }}
       >
         <img src={imgSparkle} alt="" style={{ position:'absolute', top:'13px', left:'17px', width:'100%', height:'109px', objectFit:'cover', pointerEvents:'none', opacity:0.2, zIndex:0 }} />
 

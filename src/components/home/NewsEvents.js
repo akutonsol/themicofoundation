@@ -101,7 +101,7 @@ export default function NewsEvents() {
   }, [])
 
   if (loading) return (
-    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+    <section style={{ backgroundColor:'#FFFDF9', padding:'104px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
       <p style={{ ...inter, color:'#040617', fontSize:'24px' }}>Loading news &amp; events...</p>
     </section>
   )
@@ -198,7 +198,7 @@ export default function NewsEvents() {
 
       {/* ── MOBILE ──────────────────────────────────────────────────────────── */}
       <div className="news-mobile" style={{ flexDirection:'column', gap:'18px', alignItems:'center', padding:'48px 24px 60px', position:'relative', zIndex:1 }}>
-        <h2 style={{ ...inter, fontSize:'30px', fontWeight:700, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', textAlign:'center', margin:0, width:'100%' }}>
+        <h2 style={{ ...inter, fontSize:'30px', fontWeight:600, color:'#040617', letterSpacing:'-0.5px', lineHeight:'38px', textAlign:'center', margin:0, width:'100%' }}>
           Live News &amp; Events
         </h2>
 

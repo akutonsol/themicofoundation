@@ -22,7 +22,7 @@ export default function LiveFeedPanel({ projectId, slug, title = "Recent support
   if (!feed) return null; // nothing until the first load — no layout jump of fake content
 
   return (
-    <div style={{ background: c.bg, border: `1px solid ${c.border}`, borderRadius: "20px", padding: "20px", boxShadow: dark ? "none" : "var(--shadow-2)" }}>
+    <div style={{ background: c.bg, border: `1px solid ${c.border}`, borderRadius: "24px", padding: "20px", boxShadow: dark ? "none" : "var(--shadow-2)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "14px", flexWrap: "wrap" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span className="live-dot" aria-hidden="true" />

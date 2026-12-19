@@ -41,7 +41,7 @@ export default function Messages() {
 
   if (loading) {
     return (
-      <section style={{ backgroundColor: '#FFFDF9', padding: '80px 0', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ backgroundColor: '#FFFDF9', padding: '104px 0', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <p style={{ ...inter, color: '#040617', fontSize: '24px' }}>Loading messages...</p>
       </section>
     )
@@ -49,7 +49,7 @@ export default function Messages() {
 
   if (!messagesData || messagesData.length === 0 || !sectionData) {
     return (
-      <section style={{ backgroundColor: '#FFFDF9', padding: '80px 0', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ backgroundColor: '#FFFDF9', padding: '104px 0', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <p style={{ ...inter, color: '#040617', fontSize: '24px' }}>No messages available. Please add Team Messages and Messages Section Settings in Sanity Studio.</p>
       </section>
     )
@@ -68,7 +68,7 @@ export default function Messages() {
 
   if (!people || people.length === 0) {
     return (
-      <section style={{ backgroundColor: '#FFFDF9', padding: '80px 0', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ backgroundColor: '#FFFDF9', padding: '104px 0', minHeight: '600px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <p style={{ ...inter, color: '#040617', fontSize: '24px' }}>No team members found. Please add Team Messages in Sanity Studio.</p>
       </section>
     )
@@ -142,7 +142,7 @@ export default function Messages() {
               onClick={() => goToDetail(people[getIndex(-1)])}
               style={{ width: '360px', display: 'flex', flexDirection: 'column', gap: '16px', cursor: 'pointer', flexShrink: 0 }}
             >
-              <div style={{ width: '360px', height: '422px', borderRadius: '20px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
+              <div style={{ width: '360px', height: '422px', borderRadius: '24px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
                 <img src={people[getIndex(-1)].photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.6) 100%)' }} />
               </div>
@@ -163,7 +163,7 @@ export default function Messages() {
                 onClick={() => goToDetail(people[safeCurrent])}
                 style={{ width: '510px', display: 'flex', flexDirection: 'column', gap: '16px', flexShrink: 0, cursor: 'pointer' }}
               >
-                <div style={{ width: '510px', height: '501px', borderRadius: '20px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
+                <div style={{ width: '510px', height: '501px', borderRadius: '24px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
                   <img src={people[safeCurrent].photo} alt="" style={{ width: '100%', height: '108%', objectFit: 'cover', objectPosition: 'top' }} />
                 </div>
                 <div>
@@ -182,7 +182,7 @@ export default function Messages() {
               onClick={() => goToDetail(people[getIndex(1)])}
               style={{ width: '360px', display: 'flex', flexDirection: 'column', gap: '16px', cursor: 'pointer', flexShrink: 0 }}
             >
-              <div style={{ width: '360px', height: '422px', borderRadius: '20px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
+              <div style={{ width: '360px', height: '422px', borderRadius: '24px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
                 <img src={people[getIndex(1)].photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.6) 100%)' }} />
               </div>
@@ -214,7 +214,7 @@ export default function Messages() {
               <p style={{ ...inter, fontSize: '24px', fontWeight: 400, color: '#040617', letterSpacing: '0.24px', lineHeight: '38px', margin: 0 }}>
                 {people[safeCurrent].quote}
               </p>
-             <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '18px', textDecoration: 'none', width: '240px', justifyContent: 'center' }}>
+             <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'inline-flex', alignItems: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', width: '240px', justifyContent: 'center' }}>
                 {sectionData.buttonText}
                 <img src={imgArrowBtn} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
               </a>
@@ -242,7 +242,7 @@ export default function Messages() {
               onClick={() => goToDetail(people[safeCurrent])}
               style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', cursor: 'pointer' }}
             >
-              <div style={{ width: '100%', aspectRatio: '342/401', borderRadius: '20px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
+              <div style={{ width: '100%', aspectRatio: '342/401', borderRadius: '24px', overflow: 'hidden', border: '1px solid #E5E6EB', position: 'relative' }}>
                 <img src={people[safeCurrent].photo} alt="" style={{ width: '100%', height: '108%', objectFit: 'cover', objectPosition: 'top' }} />
               </div>
               <div>
@@ -277,7 +277,7 @@ export default function Messages() {
             style={{ display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'center', width: '100%', textAlign: 'center' }}
           >
             <p style={{ ...inter, fontSize: '20px', fontWeight: 400, color: '#040617', letterSpacing: '0.2px', lineHeight: '30px', margin: 0 }}>{people[safeCurrent].quote}</p>
-           <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '18px', textDecoration: 'none', width: '100%' }}>
+           <a href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}  style={{ ...inter, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', backgroundColor: '#F3AF19', color: '#040617', fontSize: '16px', fontWeight: 600, padding: '16px 24px', borderRadius: '8px', textDecoration: 'none', width: '100%' }}>
               {sectionData.buttonText}
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '24px', height: '24px', flexShrink: 0 }}>
                 <img src={imgArrowBtn} alt="" style={{ width: '14px', height: '14px', objectFit: 'contain' }} />

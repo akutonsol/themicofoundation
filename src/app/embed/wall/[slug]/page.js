@@ -35,7 +35,7 @@ export default async function EmbedWallPage({ params, searchParams }) {
     <main style={{ background: "#FFFDF9", minHeight: "100vh", padding: "20px clamp(12px, 3vw, 32px) 28px", ...font }}>
       <style>{`html, body { margin: 0; background: #FFFDF9; }`}</style>
       <div style={{ maxWidth: "1590px", margin: "0 auto" }}>
-        {!hideTitle && <h1 style={{ ...font, fontSize: "clamp(22px, 3.2vw, 34px)", fontWeight: 800, color: "#040617", margin: "0 0 6px", textAlign: "center" }}>
+        {!hideTitle && <h1 style={{ ...font, fontSize: "clamp(22px, 3.2vw, 34px)", fontWeight: 700, color: "#040617", margin: "0 0 6px", textAlign: "center" }}>
           {content.wallTitle}
         </h1>}
         <div style={{ display: "flex", justifyContent: "center", gap: "clamp(16px, 4vw, 40px)", flexWrap: "wrap", margin: "0 0 20px" }}>

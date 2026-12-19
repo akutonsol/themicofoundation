@@ -57,7 +57,7 @@ export default function AnniversaryPage() {
           <p style={{ ...inter, fontSize: '13px', fontWeight: 700, color: '#F5B700', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 0 16px' }}>
             {eyebrow}
           </p>
-          <h1 style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 800, color: '#fff', letterSpacing: '-1.5px', lineHeight: 1.05, margin: 0 }}>
+          <h1 style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 700, color: '#fff', letterSpacing: '-1.5px', lineHeight: 1.05, margin: 0 }}>
             {heading}
           </h1>
         </motion.div>
@@ -66,7 +66,7 @@ export default function AnniversaryPage() {
         {image && (
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-            style={{ borderRadius: '20px', overflow: 'hidden', marginBottom: 'clamp(40px,6vw,56px)', border: '1px solid rgba(255,255,255,0.1)' }}
+            style={{ borderRadius: '24px', overflow: 'hidden', marginBottom: 'clamp(40px,6vw,56px)', border: '1px solid rgba(255,255,255,0.1)' }}
           >
             <img src={image} alt={heading} style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
           </motion.div>

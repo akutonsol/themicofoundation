@@ -285,7 +285,7 @@ function MagazineCard({ magazine, onClick }) {
       transition={{ duration:0.4 }}
       style={{ background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}
     >
-      <div style={{ position:"relative", borderRadius:"16px", overflow:"hidden", border:"1px solid rgba(4,6,23,0.07)", boxShadow:"var(--shadow-3)" }}>
+      <div style={{ position:"relative", borderRadius:"14px", overflow:"hidden", border:"1px solid rgba(4,6,23,0.07)", boxShadow:"var(--shadow-3)" }}>
         <img
           src={magazine.coverUrl}
           alt={magazine.title}
@@ -367,7 +367,7 @@ export default function MagazineSection() {
               <span style={{ display:"block", width:"32px", height:"2px", background:"#F3AF19" }} />
               Publications
             </p>
-            <h2 style={{ ...inter, fontSize:"clamp(30px,3vw,44px)", fontWeight:700, color:"#0B1B36", margin:0, lineHeight:1.1, letterSpacing:"-0.03em" }}>
+            <h2 style={{ ...inter, fontSize:"clamp(30px,3vw,44px)", fontWeight:600, color:"#0B1B36", margin:0, lineHeight:1.1, letterSpacing:"-0.03em" }}>
               Annual Reports
             </h2>
           </div>

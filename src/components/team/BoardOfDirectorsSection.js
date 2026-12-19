@@ -31,7 +31,7 @@ function BoardCard({ member, onOpen }) {
       whileHover={{ y: -4 }}
       className="group text-left"
     >
-      <div className="relative overflow-hidden rounded-[20px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] shadow-[var(--shadow-2)] transition-shadow duration-300 group-hover:shadow-[var(--shadow-4)]">
+      <div className="relative overflow-hidden rounded-[24px] border border-[rgba(4,6,23,0.07)] bg-[#FFFDF9] shadow-[var(--shadow-2)] transition-shadow duration-300 group-hover:shadow-[var(--shadow-4)]">
         <div className="pointer-events-none absolute right-3 top-3 opacity-20"><Sparkle /></div>
         <div className="aspect-[0.84/1] overflow-hidden">
           {member.image ? <img src={member.image} alt={member.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: "50% 18%" }} /> : <div className="flex h-full w-full items-center justify-center bg-[#0b0d1a] text-[56px] font-semibold text-white/70">{(member.name||"").replace(/^(Dr|Mr|Ms|Mrs|Hon)\.?\s+/i,"").trim().charAt(0)}</div>}
@@ -48,7 +48,7 @@ function BoardCard({ member, onOpen }) {
 function CardSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="aspect-[0.84/1] rounded-[20px] bg-[rgba(4,6,23,0.06)]" />
+      <div className="aspect-[0.84/1] rounded-[24px] bg-[rgba(4,6,23,0.06)]" />
       <div className="mt-3 space-y-2">
         <div className="h-[14px] w-2/3 rounded bg-[rgba(4,6,23,0.06)]" />
         <div className="h-[18px] w-5/6 rounded bg-[rgba(4,6,23,0.08)]" />

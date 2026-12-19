@@ -70,16 +70,16 @@ export default function Messages({ archived = false }) {
   }, [])
 
   if (loading) return (
-    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+    <section style={{ backgroundColor:'#FFFDF9', padding:'104px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
       <p style={{ ...inter, color:'#040617', fontSize:'24px' }}>Loading messages...</p>
     </section>
   )
 
   if (!messagesData || messagesData.length === 0 || !sectionData) return (
-    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 24px', minHeight:'600px', display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', justifyContent:'center', textAlign:'center' }}>
+    <section style={{ backgroundColor:'#FFFDF9', padding:'104px 24px', minHeight:'600px', display:'flex', flexDirection:'column', gap:'24px', alignItems:'center', justifyContent:'center', textAlign:'center' }}>
       {archived ? (
         <>
-          <h1 style={{ ...inter, fontSize:'clamp(34px, 4.2vw, 56px)', fontWeight:700, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.05, margin:0 }}>Archived Messages</h1>
+          <h1 style={{ ...inter, fontSize:'clamp(34px, 4.2vw, 56px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.05, margin:0 }}>Archived Messages</h1>
           <p style={{ ...inter, color:'#6F7181', fontSize:'20px', margin:0 }}>There are no archived messages yet.</p>
           <ArchiveToggle archived />
         </>
@@ -98,7 +98,7 @@ export default function Messages({ archived = false }) {
   }))
 
   if (!people || people.length === 0) return (
-    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+    <section style={{ backgroundColor:'#FFFDF9', padding:'104px 0', minHeight:'600px', display:'flex', alignItems:'center', justifyContent:'center' }}>
       <p style={{ ...inter, color:'#040617', fontSize:'24px' }}>No team members found. Please add Team Messages in Sanity Studio.</p>
     </section>
   )
@@ -139,7 +139,7 @@ export default function Messages({ archived = false }) {
           <ArchiveToggle archived={archived} />
         </div>
         <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'32px' }}>
-          <h1 style={{ ...inter, fontSize:'clamp(34px, 4.2vw, 56px)', fontWeight:700, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.05, margin:0 }}>
+          <h1 style={{ ...inter, fontSize:'clamp(34px, 4.2vw, 56px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight:1.05, margin:0 }}>
             {archived ? 'Archived Messages' : sectionData.heading}
           </h1>
           <div style={{ borderRight:'1px solid #E5E6EB', paddingRight:'16px', maxWidth:'463px' }}>
@@ -170,7 +170,7 @@ export default function Messages({ archived = false }) {
               onClick={() => goToDetail(people[getIndex(-1)])}
               style={{ width:'360px', display:'flex', flexDirection:'column', gap:'16px', cursor:'pointer', flexShrink:0 }}
             >
-              <div style={{ width:'360px', height:'422px', borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-2)', position:'relative' }}>
+              <div style={{ width:'360px', height:'422px', borderRadius:'24px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-2)', position:'relative' }}>
                 <img src={people[getIndex(-1)].photo} alt="" style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top' }} />
                 <div style={{ position:'absolute', inset:0, background:'linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.6) 100%)' }} />
               </div>
@@ -188,7 +188,7 @@ export default function Messages({ archived = false }) {
                 onClick={() => goToDetail(people[safeCurrent])}
                 style={{ width:'510px', display:'flex', flexDirection:'column', gap:'16px', flexShrink:0, cursor:'pointer' }}
               >
-                <div style={{ width:'510px', height:'501px', borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-3)', position:'relative' }}>
+                <div style={{ width:'510px', height:'501px', borderRadius:'24px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-3)', position:'relative' }}>
                   <img src={people[safeCurrent].photo} alt="" style={{ width:'100%', height:'108%', objectFit:'cover', objectPosition:'top' }} />
                 </div>
                 <div>
@@ -205,7 +205,7 @@ export default function Messages({ archived = false }) {
               onClick={() => goToDetail(people[getIndex(1)])}
               style={{ width:'360px', display:'flex', flexDirection:'column', gap:'16px', cursor:'pointer', flexShrink:0 }}
             >
-              <div style={{ width:'360px', height:'422px', borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-2)', position:'relative' }}>
+              <div style={{ width:'360px', height:'422px', borderRadius:'24px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-2)', position:'relative' }}>
                 <img src={people[getIndex(1)].photo} alt="" style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top' }} />
                 <div style={{ position:'absolute', inset:0, background:'linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.6) 100%)' }} />
               </div>
@@ -236,7 +236,7 @@ export default function Messages({ archived = false }) {
               </p>
               <a
                 href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}
-                style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'12px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'240px', justifyContent:'center' }}
+                style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'12px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'14px', textDecoration:'none', width:'240px', justifyContent:'center' }}
               >
                 {sectionData.buttonText}
                 <ArrowIcon size={20} color="#040617" />
@@ -251,7 +251,7 @@ export default function Messages({ archived = false }) {
 
         <div style={{ display:'flex', flexDirection:'column', gap:'16px', alignItems:'center', textAlign:'center', width:'100%' }}>
           <ArchiveToggle archived={archived} />
-          <h1 style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight:700, color:'#040617', letterSpacing:'-0.03em', lineHeight: 1.05, margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h1>
+          <h1 style={{ ...inter, fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight:600, color:'#040617', letterSpacing:'-0.03em', lineHeight: 1.05, margin:0 }}>{archived ? 'Archived Messages' : sectionData.heading}</h1>
           <p style={{ ...inter, fontSize:'20px', fontWeight:400, color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>{sectionData.description}</p>
         </div>
 
@@ -263,7 +263,7 @@ export default function Messages({ archived = false }) {
               onClick={() => goToDetail(people[safeCurrent])}
               style={{ display:'flex', flexDirection:'column', gap:'16px', width:'100%', cursor:'pointer' }}
             >
-              <div style={{ width:'100%', aspectRatio:'342/401', borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-2)', position:'relative' }}>
+              <div style={{ width:'100%', aspectRatio:'342/401', borderRadius:'24px', overflow:'hidden', border:'1px solid rgba(4,6,23,0.07)', boxShadow:'var(--shadow-2)', position:'relative' }}>
                 <img src={people[safeCurrent].photo} alt="" style={{ width:'100%', height:'108%', objectFit:'cover', objectPosition:'top' }} />
               </div>
               <div>
@@ -299,7 +299,7 @@ export default function Messages({ archived = false }) {
             </p>
             <a
               href={people[safeCurrent]?.slug ? `/messagesdetail/${people[safeCurrent].slug}` : '#'}
-              style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'12px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'18px', textDecoration:'none', width:'100%' }}
+              style={{ ...inter, display:'flex', alignItems:'center', justifyContent:'center', gap:'12px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'16px', fontWeight:600, padding:'16px 24px', borderRadius:'14px', textDecoration:'none', width:'100%' }}
             >
               {sectionData.buttonText}
               <ArrowIcon size={18} color="#040617" />

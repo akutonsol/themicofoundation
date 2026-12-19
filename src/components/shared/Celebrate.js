@@ -54,7 +54,7 @@ export function ShareGift({ url, text }) {
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch (_) {}
   };
   return (
-    <div style={{ width: "100%", maxWidth: "460px", background: "#F5F3EE", borderRadius: "16px", padding: "18px 20px", textAlign: "center" }}>
+    <div style={{ width: "100%", maxWidth: "460px", background: "#F5F3EE", borderRadius: "14px", padding: "18px 20px", textAlign: "center" }}>
       <p style={{ ...inter, fontSize: "16px", fontWeight: 700, color: "#040617", margin: "0 0 4px" }}>Share that you gave 💛</p>
       <p style={{ ...inter, fontSize: "14px", color: "#6F7181", margin: "0 0 14px" }}>Invite friends and family to join you. Your amount is never shared.</p>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center" }}>

@@ -53,7 +53,7 @@ function Lightbox({ project, activeImageIndex, onClose, onNext, onPrev }) {
       onClick={onClose}>
       <motion.div initial={{ scale: 0.96, y: 18, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} exit={{ scale: 0.96, opacity: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{ width: '100%', maxWidth: '1400px', background: '#102445', borderRadius: '20px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'var(--shadow-dark-4)' }}
+        style={{ width: '100%', maxWidth: '1400px', background: '#102445', borderRadius: '24px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'var(--shadow-dark-4)' }}
         onClick={e => e.stopPropagation()}>
         <div style={{ position: 'relative', aspectRatio: '16/9', width: '100%', background: '#0B1B36' }}>
           {image?.url && <img src={image.url} alt={image.alt || project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}

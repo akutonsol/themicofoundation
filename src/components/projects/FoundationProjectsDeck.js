@@ -59,7 +59,7 @@ function DetailModal({ project, onClose }) {
       <motion.div initial={{ scale: 0.94, y: 24, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} exit={{ scale: 0.94, y: 24, opacity: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} onClick={e => e.stopPropagation()}
         className="proj-modal-card"
-        style={{ width: '100%', maxWidth: '1100px', maxHeight: '90vh', overflowY: 'auto', background: NAVY_CARD, borderRadius: '28px', border: '1px solid rgba(243,175,25,0.22)', boxShadow: 'var(--shadow-dark-4)', display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+        style={{ width: '100%', maxWidth: '1100px', maxHeight: '90vh', overflowY: 'auto', background: NAVY_CARD, borderRadius: '24px', border: '1px solid rgba(243,175,25,0.22)', boxShadow: 'var(--shadow-dark-4)', display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
         <div className="proj-modal-img" style={{ position: 'relative', minHeight: '520px', background: NAVY }}>
           {project.image && <img src={project.image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', position: 'absolute', inset: 0 }} />}
           <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to right, transparent 60%, ${NAVY_CARD})` }} />
@@ -73,7 +73,7 @@ function DetailModal({ project, onClose }) {
               <X size={18} color="white" />
             </button>
             <p style={{ ...inter, fontSize: '12px', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.14em', textTransform: 'uppercase', margin: '0 0 16px' }}>{project.num}</p>
-            <h2 style={{ ...inter, fontSize: '42px', fontWeight: 700, color: '#FFFFFF', lineHeight: 0.95, letterSpacing: '-0.04em', margin: '0 0 24px' }}>{project.title}</h2>
+            <h2 style={{ ...inter, fontSize: '42px', fontWeight: 600, color: '#FFFFFF', lineHeight: 0.95, letterSpacing: '-0.04em', margin: '0 0 24px' }}>{project.title}</h2>
             <p style={{ ...inter, fontSize: '17px', lineHeight: 1.7, color: 'rgba(255,255,255,0.6)', margin: 0 }}>{project.restDesc || project.previewDesc}</p>
           </div>
           <div style={{ display: 'flex', gap: '12px', marginTop: '40px' }}>
@@ -170,7 +170,7 @@ export default function FoundationProjectsDeck() {
                 <span style={{ display: 'block', width: '32px', height: '2px', background: GOLD }} />
                 Active Initiatives
               </p>
-              <h1 style={{ ...inter, fontSize: 'clamp(34px,4.2vw,56px)', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.04em', color: '#FFFFFF', margin: 0 }}>
+              <h1 style={{ ...inter, fontSize: 'clamp(34px,4.2vw,56px)', fontWeight: 600, lineHeight: 1.05, letterSpacing: '-0.04em', color: '#FFFFFF', margin: 0 }}>
                 Building The Future<br />
                 <span style={{ color: GOLD, position: 'relative', display: 'inline-block', paddingBottom: '0.18em' }}>
                   Through Projects.

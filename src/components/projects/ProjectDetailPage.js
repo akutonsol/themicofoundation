@@ -450,7 +450,7 @@ export default function ProjectDetailPage({ slug }) {
                 style={{ height: "100%", background: "linear-gradient(to right, #F3AF19, #FFF3A0)", borderRadius: "100px" }} />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: "1px", background: "rgba(255,255,255,0.06)", borderRadius: "16px", overflow: "hidden" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: "1px", background: "rgba(255,255,255,0.06)", borderRadius: "14px", overflow: "hidden" }}>
               {[{ label: "Raised", value: project.raised, gold: true }, { label: "Goal", value: project.goal }].map((s, i) => (
                 <div key={i} className="pd-hero-stat" style={{ background: "#102445" }}>
                   <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 6px" }}>{s.label}</p>
@@ -508,7 +508,7 @@ export default function ProjectDetailPage({ slug }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "12px" }}>
             {project.donationItems.map((item, i) => (
               <motion.div key={i} className="pd-item" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
-                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "18px", padding: "28px 24px", display: "flex", gap: "18px", alignItems: "flex-start", boxShadow: "var(--shadow-dark-3)", transition: "background 0.2s, border-color 0.2s", cursor: "default" }}>
+                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "28px 24px", display: "flex", gap: "18px", alignItems: "flex-start", boxShadow: "var(--shadow-dark-3)", transition: "background 0.2s, border-color 0.2s", cursor: "default" }}>
                 <span style={{ fontFamily: "'Manrope',sans-serif", fontSize: "13px", fontWeight: 700, color: "rgba(243,175,25,0.5)", minWidth: "28px", marginTop: "2px" }}>0{i + 1}</span>
                 <div style={{ flex: 1 }}>
                   <div style={{ width: "28px", height: "2px", background: "#F3AF19", borderRadius: "1px", marginBottom: "14px", opacity: 0.6 }} />
@@ -519,7 +519,7 @@ export default function ProjectDetailPage({ slug }) {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
-            className="pd-used-grid" style={{ display: "grid", gap: "1px", background: "rgba(255,255,255,0.04)", borderRadius: "20px", overflow: "hidden", marginTop: "48px" }}>
+            className="pd-used-grid" style={{ display: "grid", gap: "1px", background: "rgba(255,255,255,0.04)", borderRadius: "24px", overflow: "hidden", marginTop: "48px" }}>
             {[
               { label: "Fundraising Goal", value: project.goal, prefix: "", suffix: "" },
               { label: "Total Raised", value: project.raised, prefix: "", suffix: "" },
@@ -537,7 +537,7 @@ export default function ProjectDetailPage({ slug }) {
       {nextProject && (
         <section style={{ background: "#0B1B36", padding: "clamp(48px,6vw,80px) clamp(24px,5vw,80px)", borderTop: "1px solid rgba(255,255,255,0.04)" }}>
           <div style={{ maxWidth: "1400px", margin: "0 auto", display: "flex", justifyContent: "flex-end" }}>
-            <Link href={`/projectdetail/${nextProject.slug}`} className="pd-next" style={{ display: "flex", alignItems: "center", gap: "28px", maxWidth: "100%", boxSizing: "border-box", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "20px", padding: "28px 36px", textDecoration: "none", boxShadow: "var(--shadow-dark-3)", transition: "background 0.25s, transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized)" }}>
+            <Link href={`/projectdetail/${nextProject.slug}`} className="pd-next" style={{ display: "flex", alignItems: "center", gap: "28px", maxWidth: "100%", boxSizing: "border-box", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "24px", padding: "28px 36px", textDecoration: "none", boxShadow: "var(--shadow-dark-3)", transition: "background 0.25s, transform var(--dur-base) var(--ease-emphasized), box-shadow var(--dur-base) var(--ease-emphasized)" }}>
               <div style={{ minWidth: 0 }}>
                 <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.25)", textTransform: "uppercase", letterSpacing: "0.14em", margin: "0 0 8px" }}>Next Project</p>
                 <p style={{ fontFamily: "'Manrope',sans-serif", fontSize: "clamp(22px,2.8vw,36px)", color: "#FFFFFF", margin: 0, lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.02em" }}>{nextProject.title}</p>

@@ -38,7 +38,7 @@ export default function FeaturedMessage() {
   }, [])
 
   if (loading) return (
-    <section style={{ backgroundColor:'#FFFDF9', padding:'80px 0', minHeight:'400px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+    <section style={{ backgroundColor:'#FFFDF9', padding:'104px 0', minHeight:'400px', display:'flex', alignItems:'center', justifyContent:'center' }}>
       <p style={{ ...inter, color:'#6F7181', fontSize:'20px' }}>Loading...</p>
     </section>
   )
@@ -207,7 +207,7 @@ export default function FeaturedMessage() {
           </div>
 
           {/* Heading */}
-          <h2 style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:800, color:'#040617', letterSpacing:'-1px', lineHeight:'0.95', margin:'0 0 40px' }}>
+          <h2 style={{ ...inter, fontSize:'clamp(30px, 3vw, 44px)', fontWeight:700, color:'#040617', letterSpacing:'-1px', lineHeight:'0.95', margin:'0 0 40px' }}>
             Message from<br />
             <span style={{ color:'#F3AF19' }}>the Foundation</span>
           </h2>
@@ -273,7 +273,7 @@ export default function FeaturedMessage() {
           <span style={{ ...inter, fontSize:'11px', fontWeight:700, color:'#040617', backgroundColor:'rgba(243,175,25,0.1)', border:'1px solid rgba(243,175,25,0.25)', padding:'6px 14px', borderRadius:'100px', letterSpacing:'0.12em', textTransform:'uppercase', display:'inline-block', marginBottom:'20px' }}>
             Message from Chairman of the Board
           </span>
-          <h2 style={{ ...inter, fontSize:'30px', fontWeight:800, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
+          <h2 style={{ ...inter, fontSize:'30px', fontWeight:700, color:'#040617', letterSpacing:'-1.5px', lineHeight:'0.95', margin:0 }}>
             Message from<br />
             <span style={{ color:'#F3AF19' }}>the Foundation</span>
           </h2>
@@ -281,7 +281,7 @@ export default function FeaturedMessage() {
 
         {/* Photo */}
         <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ duration:0.6, delay:0.1 }}
-          style={{ width:'100%', height:'380px', borderRadius:'20px', overflow:'hidden', position:'relative' }}>
+          style={{ width:'100%', height:'380px', borderRadius:'24px', overflow:'hidden', position:'relative' }}>
           {featured.photo ? (
             <img src={featured.photo} alt={featured.name} style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top' }} />
           ) : (

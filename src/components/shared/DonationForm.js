@@ -265,7 +265,7 @@ function StepIndicator({ currentStep, mobile }) {
 
 function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
   if (!projects || projects.length === 0) return (
-    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",padding:"24px",textAlign:"center"}}>
+    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"24px",padding:"24px",textAlign:"center"}}>
       <p style={{...inter,fontSize:"20px",color:"#6F7181"}}>No active projects available</p>
     </div>
   );
@@ -293,7 +293,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <p style={{...inter,fontSize:"32px",color:"#B8860B",textAlign:"center",margin:"0 0 4px"}}>{pct}%</p>
         <div style={{display:"flex",gap:"3px"}}>
           {Array.from({length:TOTAL_MOBILE}).map((_,i) => (
-            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#F3AF19":"#6F7181",opacity:i<fil?1:0.2}}/>
+            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"24px",backgroundColor:i<fil?"#F3AF19":"#6F7181",opacity:i<fil?1:0.2}}/>
           ))}
         </div>
         <div style={{display:"flex",justifyContent:"space-between",marginTop:"4px"}}>
@@ -319,7 +319,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
   );
 
   return (
-    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",padding:"16px",display:"flex",flexDirection:"column",gap:"32px",position:"relative",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
+    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"24px",padding:"16px",display:"flex",flexDirection:"column",gap:"32px",position:"relative",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
       <img src={imgSparkle} alt="" style={{position:"absolute",top:"132px",left:"50%",transform:"translateX(-50%)",width:"523px",pointerEvents:"none",opacity:0.3}}/>
       <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",position:"relative",zIndex:1}}>
         <div>
@@ -338,7 +338,7 @@ function ProjectCard({ projects, currentProject, onPrev, onNext, mobile }) {
         <p style={{...inter,fontSize:"32px",fontWeight:400,color:"#B8860B",textAlign:"center",letterSpacing:"-0.32px",margin:0}}>{pct}%</p>
         <div style={{display:"flex",gap:"4px"}}>
           {Array.from({length:TOTAL_DESKTOP}).map((_,i) => (
-            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"20px",backgroundColor:i<fil?"#F3AF19":"#d9d9d9",opacity:i<fil?1:0.4}}/>
+            <div key={i} className={i<fil?"pill-on":undefined} style={{"--i":i,flex:1,height:"20px",borderRadius:"24px",backgroundColor:i<fil?"#F3AF19":"#d9d9d9",opacity:i<fil?1:0.4}}/>
           ))}
         </div>
         <div style={{display:"flex",justifyContent:"space-between"}}>
@@ -424,7 +424,7 @@ function PersonalInfoStep({ form, setForm, errors, onBack, onNext, mobile }) {
   };
 
   return (
-    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
+    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"24px",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
       <div style={{borderBottom:"1px solid #E5E6EB",padding:"20px 24px",textAlign:"center"}}>
         <h3 style={{...inter,fontSize:mobile?"28px":"40px",fontWeight:500,color:"#040617",margin:0}}>Personal Info</h3>
       </div>
@@ -526,7 +526,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
 
   if (paymentSuccess && paymentResult) return (
     <motion.div initial={{opacity:0,scale:0.95}} animate={{opacity:1,scale:1}}
-      style={{backgroundColor:"#FFFDF9",border:"2px solid #5EDA71",borderRadius:"20px",padding:"40px 32px",textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
+      style={{backgroundColor:"#FFFDF9",border:"2px solid #5EDA71",borderRadius:"24px",padding:"40px 32px",textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
       <Confetti />
       <div style={{width:"80px",height:"80px",borderRadius:"50%",backgroundColor:"#5EDA71",display:"flex",alignItems:"center",justifyContent:"center"}}>
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -536,7 +536,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
         <p style={{...inter,fontSize:"18px",color:"#6F7181",margin:0}}>Thank you for your generous donation of <strong style={{color:"#040617"}}>{donationLabel}</strong> to {projectTitle}.</p>
       </div>
       {block && (
-        <div style={{backgroundColor:"#FFFBE6",border:"1.5px solid #F3AF19",borderRadius:"16px",padding:"18px 20px",width:"100%",maxWidth:"420px",textAlign:"left"}}>
+        <div style={{backgroundColor:"#FFFBE6",border:"1.5px solid #F3AF19",borderRadius:"14px",padding:"18px 20px",width:"100%",maxWidth:"420px",textAlign:"left"}}>
           <p style={{...inter,fontSize:"16px",fontWeight:700,color:"#040617",margin:"0 0 6px"}}>
             {block.count} block{block.count === 1 ? "" : "s"} for the Miconians Legacy Wall
           </p>
@@ -546,7 +546,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
           <a href={block.wallHref} style={{...inter,fontSize:"15px",fontWeight:600,color:"#040617",textDecoration:"underline"}}>View the Miconians Legacy Wall →</a>
         </div>
       )}
-      <div style={{backgroundColor:"#F5F3EE",borderRadius:"16px",padding:"20px",textAlign:"left",width:"100%",maxWidth:"360px"}}>
+      <div style={{backgroundColor:"#F5F3EE",borderRadius:"14px",padding:"20px",textAlign:"left",width:"100%",maxWidth:"360px"}}>
         {paymentResult.authorizationCode && (
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:"10px"}}>
             <span style={{...inter,fontSize:"15px",color:"#6F7181"}}>Authorization Code</span>
@@ -568,7 +568,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
       </div>
       {share && <ShareGift url={share.url} text={share.text} />}
       <p style={{...inter,fontSize:"14px",color:"#6F7181",margin:0}}>A confirmation has been sent to your email address.</p>
-      <a href="/" style={{...inter,display:"inline-flex",alignItems:"center",padding:"14px 32px",borderRadius:"14px",background:"#F3AF19",color:"#040617",fontSize:"16px",fontWeight:600,textDecoration:"none"}}>Return to Home</a>
+      <a href="/" style={{...inter,display:"inline-flex",alignItems:"center",padding:"14px 32px",borderRadius:"8px",background:"#F3AF19",color:"#040617",fontSize:"16px",fontWeight:600,textDecoration:"none"}}>Return to Home</a>
       {receiptUrl && (
         <button onClick={() => downloadReceiptPDF(receiptUrl)}
           style={{...inter,display:"inline-flex",alignItems:"center",gap:"8px",padding:"14px 32px",borderRadius:"14px",background:"#F5F3EE",color:"#040617",fontSize:"16px",fontWeight:600,border:"2px solid #E5E6EB",cursor:"pointer"}}>
@@ -584,7 +584,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
 
   if (isProcessing) return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}}
-      style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",padding:"60px 32px",textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
+      style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"24px",padding:"60px 32px",textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:"20px"}}>
       <div style={{width:"60px",height:"60px",border:"4px solid #F3AF19",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 1s linear infinite"}}/>
       <p style={{...inter,fontSize:"20px",color:"#040617",fontWeight:600}}>Processing your donation...</p>
       <p style={{...inter,fontSize:"16px",color:"#6F7181"}}>Please do not close this window.</p>
@@ -592,7 +592,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
   );
 
   return (
-    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"20px",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
+    <div style={{backgroundColor:"#FFFDF9",border:"1px solid rgba(4,6,23,0.07)",borderRadius:"24px",overflow:"hidden",boxShadow:"var(--shadow-2)"}}>
       <div style={{display:"flex",borderBottom:"1px solid #E5E6EB"}}>
         {/* PayPal is shown but can't be clicked until the Foundation has its own PayPal donation link. */}
         {(block ? [["card","Card"]] : [["card","Card"],["paypal","PayPal",true],["inperson","In Person"]]).map(([m,label,off]) => (
@@ -730,7 +730,7 @@ function DonateMethodStep({ amount, setAmount, amountError, cardNumber, setCardN
 
         {tab === "inperson" && (
           <div style={{display:"flex",flexDirection:"column",gap:"20px"}}>
-            <div style={{backgroundColor:"#F5F3EE",borderRadius:"16px",padding:"24px"}}>
+            <div style={{backgroundColor:"#F5F3EE",borderRadius:"14px",padding:"24px"}}>
               <h4 style={{...inter,fontSize:mobile?"22px":"26px",fontWeight:600,color:"#040617",margin:"0 0 12px"}}>In Person Donation</h4>
               <p style={{...inter,fontSize:"16px",color:"#636473",lineHeight:"1.6",margin:"0 0 20px"}}>
                 Contact our team to arrange an in-person donation handoff for <strong style={{color:"#040617"}}>{projectTitle}</strong>.
@@ -793,7 +793,7 @@ function AuthStep({ redirectData, onCancel, processing }) {
 
   return (
     <div style={{position:"fixed",inset:0,zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",backgroundColor:"rgba(4,6,23,0.75)",backdropFilter:"blur(4px)"}}>
-      <div style={{width:"min(520px, 95vw)",backgroundColor:"white",borderRadius:"20px",overflow:"hidden",boxShadow:"0 24px 80px rgba(0,0,0,0.35)"}}>
+      <div style={{width:"min(520px, 95vw)",backgroundColor:"white",borderRadius:"24px",overflow:"hidden",boxShadow:"0 24px 80px rgba(0,0,0,0.35)"}}>
         {/* Header */}
         <div style={{background:"#0B1B36",padding:"16px 20px",display:"flex",alignItems:"center",gap:"12px"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"36px",height:"36px",borderRadius:"50%",background:"rgba(243,175,25,0.15)",flexShrink:0}}>
@@ -806,7 +806,7 @@ function AuthStep({ redirectData, onCancel, processing }) {
             <p style={{...inter,fontSize:"12px",color:"#9CA3AF",margin:0}}>Secure 3DS Authentication</p>
           </div>
           <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:"10px"}}>
-            <div style={{display:"flex",alignItems:"center",gap:"6px",background:"rgba(243,175,25,0.1)",borderRadius:"20px",padding:"4px 10px"}}>
+            <div style={{display:"flex",alignItems:"center",gap:"6px",background:"rgba(243,175,25,0.1)",borderRadius:"24px",padding:"4px 10px"}}>
               <div style={{width:"7px",height:"7px",borderRadius:"50%",backgroundColor:"#F3AF19",animation:"pulse 1.4s infinite"}}/>
               <span style={{...inter,fontSize:"11px",color:"#F3AF19"}}>
                 {processing ? "Processing..." : "Awaiting authentication..."}
@@ -1126,7 +1126,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
   };
 
   if (loadingProj) return (
-    <section style={{backgroundColor:"#FFFDF9",padding:"80px 0",minHeight:"600px",display:"flex",alignItems:"center",justifyContent:"center"}}>
+    <section style={{backgroundColor:"#FFFDF9",padding:"104px 0",minHeight:"600px",display:"flex",alignItems:"center",justifyContent:"center"}}>
       <p style={{...inter,color:"#040617",fontSize:"24px"}}>Loading donation form...</p>
     </section>
   );
@@ -1167,7 +1167,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
           <p style={{...inter,fontSize:"15px",fontWeight:600,color:"#F3AF19",backgroundColor:"#0B1B36",display:"inline-block",padding:"4px 18px",borderRadius:"100px",margin:"0 0 18px",letterSpacing:"0.05em"}}>
             Make an Impact
           </p>
-          <h2 style={{...inter,fontSize:"clamp(30px, 3vw, 44px)",fontWeight:800,color:"#040617",letterSpacing:"-0.03em",lineHeight:1.1,margin:"0 0 20px"}}>
+          <h2 style={{...inter,fontSize:"clamp(30px, 3vw, 44px)",fontWeight:700,color:"#040617",letterSpacing:"-0.03em",lineHeight:1.1,margin:"0 0 20px"}}>
             Your Gift Changes Lives
           </h2>
           <p style={{...inter,fontSize:"20px",color:"#6F7181",lineHeight:"1.7",maxWidth:"640px",margin:"0 auto"}}>
@@ -1194,7 +1194,7 @@ export default function DonationForm({ defaultProject, hideIntro = false, blockC
           <p style={{...inter,fontSize:"13px",fontWeight:600,color:"#F3AF19",backgroundColor:"#0B1B36",display:"inline-block",padding:"4px 16px",borderRadius:"100px",margin:"0 0 14px",letterSpacing:"0.05em"}}>
             Make an Impact
           </p>
-          <h2 style={{...inter,fontSize:"clamp(30px, 3vw, 44px)",fontWeight:800,color:"#040617",letterSpacing:"-0.03em",lineHeight:1.1,margin:"0 0 14px"}}>Your Gift Changes Lives</h2>
+          <h2 style={{...inter,fontSize:"clamp(30px, 3vw, 44px)",fontWeight:700,color:"#040617",letterSpacing:"-0.03em",lineHeight:1.1,margin:"0 0 14px"}}>Your Gift Changes Lives</h2>
           <p style={{...inter,fontSize:"17px",color:"#6F7181",lineHeight:"1.65",margin:0}}>
             Support scholarships, heritage restoration, and community programs across Jamaica and the Caribbean.
           </p>

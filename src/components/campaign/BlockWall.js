@@ -89,7 +89,7 @@ export default function BlockWall({ engraved, pendingBlocks, totalBlocks, campai
 
       {/* Mortar bed */}
       <div style={{
-        padding: width < 640 ? "8px" : "14px", borderRadius: "16px",
+        padding: width < 640 ? "8px" : "14px", borderRadius: "14px",
         background: "radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px) 0 0/5px 5px, linear-gradient(180deg,#D8CDBC 0%,#C9BCA8 100%)",
         boxShadow: "inset 0 2px 10px rgba(60,40,20,0.25)",
       }}>

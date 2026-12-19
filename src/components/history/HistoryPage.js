@@ -90,7 +90,7 @@ function ChatBubble({ message }) {
   const isLeft = message.side === "left";
   const paras = message.paragraphs || (message.text ? [message.text] : []);
   const bubble = (
-    <div className={`relative w-full max-w-[760px] rounded-[26px] border p-7 shadow-[var(--shadow-2)] sm:p-9 ${isLeft ? "rounded-tl-[6px] border-[#24180A]/15 bg-white text-[#24180A]" : "rounded-tr-[6px] border-[#24180A]/20 bg-[#F3AF19] text-[#24180A]"}`}>
+    <div className={`relative w-full max-w-[760px] rounded-[24px] border p-7 shadow-[var(--shadow-2)] sm:p-9 ${isLeft ? "rounded-tl-[6px] border-[#24180A]/15 bg-white text-[#24180A]" : "rounded-tr-[6px] border-[#24180A]/20 bg-[#F3AF19] text-[#24180A]"}`}>
       <h3 className="m-0 mb-4 text-[20px] font-bold tracking-[-0.03em] sm:text-[24px]" style={inter}>{message.title || message.name}</h3>
       <div className="space-y-3">
         {paras.map((p, i) => (
@@ -100,7 +100,7 @@ function ChatBubble({ message }) {
     </div>
   );
   const photo = message.imageUrl && (
-    <div className="w-full flex-shrink-0 overflow-hidden rounded-[26px] border border-[#24180A]/15 shadow-[var(--shadow-2)] sm:w-[340px] lg:w-[400px]">
+    <div className="w-full flex-shrink-0 overflow-hidden rounded-[24px] border border-[#24180A]/15 shadow-[var(--shadow-2)] sm:w-[340px] lg:w-[400px]">
       <img src={message.imageUrl} alt={message.title || ""} className="h-[320px] w-full object-cover sm:h-full" />
     </div>
   );
@@ -226,7 +226,7 @@ export default function HistoryPage() {
       <section className="px-6 py-24 sm:px-10 lg:px-20">
         <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 rounded-[36px] bg-[#F3AF19] p-10 sm:p-14 lg:flex-row lg:items-center">
           <h2 className="max-w-[850px] text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#24180A] sm:text-[36px] lg:text-[44px]" style={inter}>{content.ctaHeading}</h2>
-          <a href={content.ctaButtonLink} className="inline-flex items-center gap-3 rounded-[18px] bg-[#0B1B36] px-8 py-5 text-[17px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#163061]" style={inter}>
+          <a href={content.ctaButtonLink} className="inline-flex items-center gap-3 rounded-[14px] bg-[#0B1B36] px-8 py-5 text-[17px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#163061]" style={inter}>
             {content.ctaButtonText}
             <ArrowRight className="h-5 w-5" />
           </a>

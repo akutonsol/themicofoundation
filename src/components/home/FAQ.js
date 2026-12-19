@@ -54,7 +54,7 @@ export default function FAQ() {
 
       {/* Main card */}
       <motion.div
-        className="faq-card relative z-0 flex flex-col items-center gap-[30px] rounded-[32px] md:rounded-[40px] border-2 border-[#E5E6EB] bg-[#FFFDF9] p-6 md:p-16"
+        className="faq-card relative z-0 flex flex-col items-center gap-[30px] rounded-[24px] md:rounded-[40px] border-2 border-[#E5E6EB] bg-[#FFFDF9] p-6 md:p-16"
         initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }} transition={{ duration: 0.6 }}
       >

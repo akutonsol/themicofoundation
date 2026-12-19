@@ -14,14 +14,14 @@ function BackgroundGrid() {
       <div className="absolute right-[-4%] top-[120px] h-[1200px] w-[680px] opacity-[0.16]">
         <div className="grid h-full w-full grid-cols-6 grid-rows-10">
           {Array.from({ length: 60 }).map((_, i) => (
-            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />
+            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />
           ))}
         </div>
       </div>
       <div className="absolute left-[-2%] bottom-[80px] h-[260px] w-[260px] opacity-[0.14]">
         <div className="grid h-full w-full grid-cols-4 grid-rows-4">
           {Array.from({ length: 16 }).map((_, i) => (
-            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />
+            <div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />
           ))}
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function NewsDetailPage({ slug }) {
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55 }}
-          className="mt-14 overflow-hidden rounded-[32px] shadow-[var(--shadow-3)]"
+          className="mt-14 overflow-hidden rounded-[24px] shadow-[var(--shadow-3)]"
         >
           {article.image ? <img src={article.image} alt={article.title} className="h-[320px] w-full object-cover sm:h-[520px] lg:h-[720px]" /> : null}
         </motion.div>
@@ -159,10 +159,10 @@ export default function NewsDetailPage({ slug }) {
           <div className="mt-24 grid gap-8 border-t border-black/10 pt-10 lg:grid-cols-2">
             <Link
               href={`/newsdetail/${prevArticle.slug}`}
-              className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
+              className="group rounded-[24px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
             >
               <div className="flex items-start gap-5">
-                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
+                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[14px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowLeft className="h-7 w-7 text-[#040617]" />
                 </div>
                 <div>
@@ -176,7 +176,7 @@ export default function NewsDetailPage({ slug }) {
 
             <Link
               href={`/newsdetail/${nextArticle.slug}`}
-              className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
+              className="group rounded-[24px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
             >
               <div className="flex items-start justify-between gap-5">
                 <div>
@@ -185,7 +185,7 @@ export default function NewsDetailPage({ slug }) {
                     {nextArticle.title}
                   </h3>
                 </div>
-                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
+                <div className="flex h-[68px] w-[68px] items-center justify-center rounded-[14px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowRight className="h-7 w-7 text-[#040617]" />
                 </div>
               </div>

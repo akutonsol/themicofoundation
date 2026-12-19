@@ -147,7 +147,7 @@ export default function Publications() {
             <motion.div key={pub.id} className="pub-card"
               initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
               viewport={{ once:true }} transition={{ duration:0.5, delay:i*0.08 }}
-              style={{ backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'26px', padding:'24px', display:'flex', gap:'30px', alignItems:'center', position:'relative', overflow:'hidden', boxShadow:'var(--shadow-2)' }}>
+              style={{ backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'24px', padding:'24px', display:'flex', gap:'30px', alignItems:'center', position:'relative', overflow:'hidden', boxShadow:'var(--shadow-2)' }}>
               <img src={imgSparkle} alt="" style={{ position:'absolute', right:'-100px', top:'-116px', width:'523px', pointerEvents:'none', opacity:0.25, zIndex:0 }} />
               <PubThumb pub={pub} />
               <div style={{ flex:1, display:'flex', flexDirection:'column', gap:'64px', position:'relative', zIndex:1 }}>
@@ -160,7 +160,7 @@ export default function Publications() {
                     <p style={{ ...inter, fontSize:'20px', color:'#6F7181', letterSpacing:'0.2px', lineHeight:'30px', margin:0 }}>{pub.desc}</p>
                   </div>
                 </div>
-                <a href="#" style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'14px', textDecoration:'none', width:'fit-content' }}>
+                <a href="#" style={{ ...inter, display:'inline-flex', alignItems:'center', gap:'8px', backgroundColor:'#F3AF19', color:'#040617', fontSize:'14px', fontWeight:600, height:'46px', padding:'0 24px', borderRadius:'8px', textDecoration:'none', width:'fit-content' }}>
                   Download
                   <img src={imgDownloadIcon} alt="" style={{ width:'24px', height:'24px' }} />
                 </a>
@@ -199,7 +199,7 @@ export default function Publications() {
             <motion.div key={pub.id} className="pub-card"
               initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
               viewport={{ once:true }} transition={{ duration:0.5, delay:i*0.08 }}
-              style={{ backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'20px', padding:'24px', display:'flex', flexDirection:'column', gap:'30px', position:'relative', overflow:'hidden', boxShadow:'var(--shadow-2)' }}>
+              style={{ backgroundColor:'#FFFDF9', border:'1px solid rgba(4,6,23,0.07)', borderRadius:'24px', padding:'24px', display:'flex', flexDirection:'column', gap:'30px', position:'relative', overflow:'hidden', boxShadow:'var(--shadow-2)' }}>
 
               {/* Sparkle bg */}
               <img src={imgMobileSparkle} alt="" style={{ position:'absolute', left:'384px', top:'-116px', width:'523px', pointerEvents:'none', opacity:0.25, zIndex:0 }} />

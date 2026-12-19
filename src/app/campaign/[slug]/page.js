@@ -65,7 +65,7 @@ export default async function CampaignPage({ params }) {
           {/* Left: title and description */}
           <div>
             <p style={{ ...inter, fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A6D1F", margin: "0 0 14px" }}>What your block represents</p>
-            <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.02, color: "#040617", margin: "0 0 22px" }}>
+            <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 700, letterSpacing: "-1px", lineHeight: 1.02, color: "#040617", margin: "0 0 22px" }}>
               A real building, rebuilt by real people<span style={{ color: "#F3AF19" }}>.</span>
             </h2>
             {storyParas.map((p, i) => (
@@ -108,7 +108,7 @@ export default async function CampaignPage({ params }) {
         ) : (
           <section style={{ padding: "64px clamp(24px, 8vw, 165px) 96px" }}>
             <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center", background: "#F5F1E8", borderRadius: "24px", padding: "48px 32px" }}>
-              <h2 style={{ ...inter, fontSize: "34px", fontWeight: 800, color: "#040617", margin: "0 0 12px" }}>
+              <h2 style={{ ...inter, fontSize: "34px", fontWeight: 700, color: "#040617", margin: "0 0 12px" }}>
                 {status === "upcoming" ? "Block donations open soon" : status === "soldOut" ? "Every block has been claimed" : "This campaign has closed"}
               </h2>
               <p style={{ ...inter, fontSize: "18px", lineHeight: 1.6, color: "#4B4D5C", margin: "0 0 26px" }}>

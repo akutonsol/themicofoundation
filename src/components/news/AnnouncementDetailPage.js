@@ -19,7 +19,7 @@ function BackgroundGrid() {
             <div
               key={i}
               className="border border-black/[0.06]"
-              style={{ borderRadius: "16px" }}
+              style={{ borderRadius: "14px" }}
             />
           ))}
         </div>
@@ -190,7 +190,7 @@ export default function AnnouncementDetailPage({ slug }) {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="mt-12 overflow-hidden rounded-[32px] shadow-[var(--shadow-3)]"
+            className="mt-12 overflow-hidden rounded-[24px] shadow-[var(--shadow-3)]"
           >
             <img
               src={announcement.image}
@@ -223,7 +223,7 @@ export default function AnnouncementDetailPage({ slug }) {
           {/* Sidebar */}
           <div className="space-y-5">
             {/* Quick Info Card */}
-            <div className="rounded-[28px] border border-[rgba(4,6,23,0.07)] bg-white p-7 shadow-[var(--shadow-2)]">
+            <div className="rounded-[24px] border border-[rgba(4,6,23,0.07)] bg-white p-7 shadow-[var(--shadow-2)]">
               <h3
                 className="text-[22px] font-semibold tracking-[-0.04em] text-[#040617]"
                 style={inter}
@@ -273,7 +273,7 @@ export default function AnnouncementDetailPage({ slug }) {
             </div>
 
             {/* CTA Card */}
-            <div className="rounded-[28px] bg-[#F3AF19] p-7 shadow-[var(--shadow-2)]">
+            <div className="rounded-[24px] bg-[#F3AF19] p-7 shadow-[var(--shadow-2)]">
               <h3
                 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.05em] text-[#0B1B36]"
                 style={inter}
@@ -285,7 +285,7 @@ export default function AnnouncementDetailPage({ slug }) {
               </p>
               <a
                 href={`mailto:${siteEmail}`}
-                className="mt-7 inline-flex w-full items-center justify-center rounded-[18px] bg-[#0B1B36] px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01] hover:bg-[#102445]"
+                className="mt-7 inline-flex w-full items-center justify-center rounded-[14px] bg-[#0B1B36] px-6 py-4 text-[16px] font-semibold text-white transition hover:scale-[1.01] hover:bg-[#102445]"
                 style={inter}
               >
                 Contact Us
@@ -301,10 +301,10 @@ export default function AnnouncementDetailPage({ slug }) {
             {showPrev && (
             <Link
               href={`/announcement/${prevAnnouncement.slug}`}
-              className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
+              className="group rounded-[24px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
             >
               <div className="flex items-start gap-5">
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[14px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowLeft className="h-7 w-7 text-[#040617]" />
                 </div>
                 <div>
@@ -325,7 +325,7 @@ export default function AnnouncementDetailPage({ slug }) {
             {/* Next */}
             <Link
               href={`/announcement/${nextAnnouncement.slug}`}
-              className="group rounded-[28px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
+              className="group rounded-[24px] border border-black/10 bg-white p-8 shadow-[var(--shadow-2)] transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-emphasized)] hover:-translate-y-[5px] hover:border-black/20 hover:shadow-[var(--shadow-4)]"
             >
               <div className="flex items-start justify-between gap-5">
                 <div>
@@ -339,7 +339,7 @@ export default function AnnouncementDetailPage({ slug }) {
                     {nextAnnouncement.title}
                   </h3>
                 </div>
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[18px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[14px] bg-[#ECECF1] transition group-hover:bg-[#FFC53D]">
                   <ArrowRight className="h-7 w-7 text-[#040617]" />
                 </div>
               </div>

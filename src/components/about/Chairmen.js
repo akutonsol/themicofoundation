@@ -20,12 +20,12 @@ function BackgroundGrid() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute left-[-2%] bottom-[-10%] h-[520px] w-[720px] opacity-[0.18]">
         <div className="grid h-full w-full grid-cols-8 grid-rows-6">
-          {Array.from({ length: 48 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />))}
+          {Array.from({ length: 48 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />))}
         </div>
       </div>
       <div className="absolute right-[-2%] top-[46%] h-[320px] w-[580px] opacity-[0.14]">
         <div className="grid h-full w-full grid-cols-7 grid-rows-4">
-          {Array.from({ length: 28 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "18px" }} />))}
+          {Array.from({ length: 28 }).map((_, i) => (<div key={i} className="border border-black/[0.05]" style={{ borderRadius: "14px" }} />))}
         </div>
       </div>
       <div className="absolute left-[4%] top-[27%] text-[46px] text-[#B6BDC8]">✦</div>
@@ -75,7 +75,7 @@ export default function Chairmen() {
               initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.55, delay: index * 0.08 }}
             >
-              <div className="overflow-hidden rounded-[18px] border border-[rgba(4,6,23,0.07)] bg-white" style={{ boxShadow: "var(--shadow-2)" }}>
+              <div className="overflow-hidden rounded-[14px] border border-[rgba(4,6,23,0.07)] bg-white" style={{ boxShadow: "var(--shadow-2)" }}>
                 {person.image ? (
                   <img src={person.image} alt={person.name} className="aspect-[4/5] w-full object-cover object-top" />
                 ) : (

@@ -160,7 +160,7 @@ export default function BlockCampaignPopup() {
             onClick={e => e.stopPropagation()}
             style={{
               position: 'relative', width: '100%', maxWidth: side ? 'min(1040px, 100%)' : 'min(760px, 100%)', maxHeight: '94vh', overflowY: 'auto',
-              borderRadius: '26px', textAlign: 'center',
+              borderRadius: '24px', textAlign: 'center',
               background: 'radial-gradient(120% 90% at 50% 0%, #163061 0%, #0E2244 48%, #0B1B36 100%)',
               border: '1px solid rgba(243,175,25,0.35)',
               boxShadow: '0 50px 130px rgba(0,0,0,0.75), 0 0 0 6px rgba(243,175,25,0.06), inset 0 1px 0 rgba(255,255,255,0.08)',
@@ -175,7 +175,7 @@ export default function BlockCampaignPopup() {
 
             {side ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '36px', padding: '24px 40px 24px 24px' }}>
-                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
+                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '14px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
                   {data.videoUrl ? (
                     <AutoVideo src={data.videoUrl} poster={data.posterUrl} onRatio={setRatio} />
                   ) : (
@@ -187,7 +187,7 @@ export default function BlockCampaignPopup() {
                   <p style={{ ...inter, fontSize: '12px', fontWeight: 800, color: '#F3AF19', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 40px 10px' }}>
                     {data.eyebrow || 'The Buxton Brick Campaign'}
                   </p>
-                  <h2 style={{ ...inter, fontSize: 'clamp(24px,3.4vw,36px)', fontWeight: 800, letterSpacing: '-0.6px', lineHeight: 1.12, color: '#FFFDF9', margin: '0 0 10px' }}>
+                  <h2 style={{ ...inter, fontSize: 'clamp(24px,3.4vw,36px)', fontWeight: 700, letterSpacing: '-0.6px', lineHeight: 1.12, color: '#FFFDF9', margin: '0 0 10px' }}>
                     {data.heading || 'Put your name on Buxton'}
                   </h2>
                   <p style={{ ...inter, fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.65, color: 'rgba(255,253,249,0.72)', maxWidth: '540px', margin: '0 auto 22px' }}>
@@ -211,13 +211,13 @@ export default function BlockCampaignPopup() {
                 <p style={{ ...inter, fontSize: '12px', fontWeight: 800, color: '#F3AF19', letterSpacing: '0.24em', textTransform: 'uppercase', margin: '0 40px 10px' }}>
                   {data.eyebrow || 'The Buxton Brick Campaign'}
                 </p>
-                <h2 style={{ ...inter, fontSize: 'clamp(24px,3.4vw,36px)', fontWeight: 800, letterSpacing: '-0.6px', lineHeight: 1.12, color: '#FFFDF9', margin: '0 0 10px' }}>
+                <h2 style={{ ...inter, fontSize: 'clamp(24px,3.4vw,36px)', fontWeight: 700, letterSpacing: '-0.6px', lineHeight: 1.12, color: '#FFFDF9', margin: '0 0 10px' }}>
                   {data.heading || 'Put your name on Buxton'}
                 </h2>
                 <p style={{ ...inter, fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.65, color: 'rgba(255,253,249,0.72)', maxWidth: '540px', margin: '0 auto 22px' }}>
                   {data.message || 'Give a brick, help restore a landmark, and have your name engraved on the Miconians Legacy Wall.'}
                 </p>
-                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '16px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
+                <div style={{ position: 'relative', aspectRatio: String(ratio), width: side ? `calc(${maxVideoHeight} * ${ratio})` : `min(100%, calc(${maxVideoHeight} * ${ratio}))`, flexShrink: 0, margin: '0 auto', borderRadius: '14px', overflow: 'hidden', background: '#000', border: '1px solid rgba(243,175,25,0.28)', boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}>
                   {data.videoUrl ? (
                     <AutoVideo src={data.videoUrl} poster={data.posterUrl} onRatio={setRatio} />
                   ) : (

@@ -110,10 +110,10 @@ export default function ContactUs() {
         <motion.div
           initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.6 }}
-          style={{ background: "rgba(243,175,25,0.08)", border: "1px solid rgba(243,175,25,0.35)", borderTop: "4px solid #F3AF19", borderRadius: 16, padding: "28px 28px", marginBottom: 40, textAlign: "center" }}
+          style={{ background: "rgba(243,175,25,0.08)", border: "1px solid rgba(243,175,25,0.35)", borderTop: "4px solid #F3AF19", borderRadius: 14, padding: "28px 28px", marginBottom: 40, textAlign: "center" }}
         >
           <div style={{ maxWidth: 1320, margin: "0 auto" }}>
-            <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 800, letterSpacing: "-0.5px", lineHeight: 1.16, color: "#040617", margin: "0 0 12px", textWrap: "balance" }}>
+            <h2 style={{ ...inter, fontSize: "clamp(30px, 3vw, 44px)", fontWeight: 700, letterSpacing: "-0.5px", lineHeight: 1.16, color: "#040617", margin: "0 0 12px", textWrap: "balance" }}>
               The Mico Foundation, a Limited Liability Company — Not for Profit
             </h2>
             <p style={{ ...inter, fontSize: "clamp(17px, 1.5vw, 20px)", fontWeight: 400, lineHeight: 1.6, color: "#4A4A4A", margin: 0 }}>
@@ -202,7 +202,7 @@ export default function ContactUs() {
           <motion.div
             initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.65, delay: 0.16 }}
-            style={{ height: 500, borderRadius: 18, overflow: "hidden", background: "#000", boxShadow: "var(--shadow-3)" }}
+            style={{ height: 500, borderRadius: 14, overflow: "hidden", background: "#000", boxShadow: "var(--shadow-3)" }}
           >
             <iframe
               title="The Mico Foundation Map"

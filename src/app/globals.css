@@ -237,3 +237,26 @@ select:focus-visible,
   .pill-on, .cta-donate, .cta-donate .cta-arrow, .campaign-tab-dot { animation: none; }
   .bar-shine::after, .cta-donate::after { display: none; }
 }
+
+/* ── Crisp finish: tighter headline tracking, calm hover, clean focus ── */
+h1 { letter-spacing: -0.03em; }
+h2 { letter-spacing: -0.022em; }
+h3 { letter-spacing: -0.012em; }
+
+::selection { background: rgba(243,175,25,0.35); color: var(--mico-ink); }
+
+a, button {
+  transition: opacity var(--dur-base) var(--ease-standard),
+              transform var(--dur-base) var(--ease-emphasized),
+              background-color var(--dur-base) var(--ease-standard),
+              box-shadow var(--dur-base) var(--ease-standard);
+}
+button:not(:disabled):active { transform: scale(0.985); }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img { image-rendering: auto; }
