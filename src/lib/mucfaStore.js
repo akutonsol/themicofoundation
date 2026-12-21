@@ -45,6 +45,7 @@ export async function saveMucfaDocs(docs) {
 
   const toCreate = []
   const toUpdate = []
+  const changedDocs = []
   let unchanged = 0
   for (const doc of docs) {
     if (doc._type !== 'mucfaDonation' || !doc._id.startsWith('private.mucfa-')) throw new Error('Refusing to write a non-Mucfa record')
@@ -57,16 +58,30 @@ export async function saveMucfaDocs(docs) {
     const unset = []
     FIELDS.forEach((f) => { if (doc[f] !== undefined) set[f] = doc[f]; else if (old[f] !== undefined) unset.push(f) })
     toUpdate.push({ id: doc._id, set, unset })
+    changedDocs.push(doc)
   }
 
   const ops = [
     ...toCreate.map((d) => (tx) => tx.createIfNotExists(d)),
     ...toUpdate.map((u) => (tx) => tx.patch(u.id, (p) => (u.unset.length ? p.set(u.set).unset(u.unset) : p.set(u.set)))),
   ]
-  for (let i = 0; i < ops.length; i += 100) {
-    const tx = sanity.transaction()
-    ops.slice(i, i + 100).forEach((op) => op(tx))
-    await tx.commit()
+  let done = 0
+  // What has been committed so far: new gifts are written first, then changes.
+  const committed = () => ({
+    added: toCreate.slice(0, done),
+    updated: changedDocs.slice(0, Math.max(0, done - toCreate.length)),
+  })
+  try {
+    while (done < ops.length) {
+      const chunk = ops.slice(done, done + 100)
+      const tx = sanity.transaction()
+      chunk.forEach((op) => op(tx))
+      await tx.commit()
+      done += chunk.length
+    }
+  } catch (err) {
+    err.committed = committed()
+    throw err
   }
-  return { added: toCreate.length, updated: toUpdate.length, unchanged }
+  return { added: toCreate.length, updated: toUpdate.length, unchanged, committed: committed() }
 }

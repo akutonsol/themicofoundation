@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
 import { blockBots } from '@/lib/blockBots'
 import { hasSession, sameOrigin } from '@/lib/mucfaAuth'
 import { getCampaign, saveMucfaDocs } from '@/lib/mucfaStore'
+import { sendMucfaSummary } from '@/lib/mucfaEmail'
 import { buildDocs, MAX_ROWS } from '@/sanity/lib/mucfaImport'
 
 export const dynamic = 'force-dynamic'
@@ -18,6 +19,11 @@ function validRows(rows) {
     row.every((c) => c === null || typeof c === 'number' || typeof c === 'boolean' ||
       (typeof c === 'string' && c.length <= MAX_CELL_CHARS))
   )
+}
+
+// Emails the admin after the reply has gone, so a mail problem never fails an upload.
+function notifyAdmin(summary) {
+  after(() => sendMucfaSummary(summary).catch((e) => console.error('[mucfa/import] email:', e.message)))
 }
 
 // Mucfa uploads a spreadsheet's rows. Everything is checked again here with the
@@ -47,11 +53,13 @@ export async function POST(request) {
   const failed = built.rows.length - good.length
 
   try {
-    const saved = good.length ? await saveMucfaDocs(good) : { added: 0, updated: 0, unchanged: 0 }
+    const { committed, ...saved } = good.length ? await saveMucfaDocs(good) : { added: 0, updated: 0, unchanged: 0 }
+    if (committed) notifyAdmin({ campaignName: campaign.name, ...committed })
     console.log('[mucfa/import]', campaign.id, batch, JSON.stringify({ ...saved, failed }))
     return NextResponse.json({ ...saved, failed, problems })
   } catch (err) {
     console.error('[mucfa/import]', campaign.id, batch, err.message)
+    if (err.committed) notifyAdmin({ campaignName: campaign.name, ...err.committed, stoppedEarly: true })
     return NextResponse.json({ error: 'The upload stopped part way. Rows already saved are kept; upload the same file again to add the rest (nothing is duplicated).' }, { status: 502 })
   }
 }
