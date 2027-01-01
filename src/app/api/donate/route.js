@@ -6,10 +6,15 @@ import { resolveBlockDonation } from '@/lib/blockCampaign'
 import { feedIdentity } from '@/lib/liveFeed'
 import { receiptPath } from '@/lib/receiptLink'
 import { SITE_URL } from '@/lib/siteUrl'
+import { createFailureLimiter } from '@/lib/failureLimit'
 
 const PT_ID = process.env.POWERTRANZ_ID
 const PT_PASSWORD = process.env.POWERTRANZ_PASSWORD
 const PT_BASE_URL = process.env.POWERTRANZ_BASE_URL || 'https://staging.ptranz.com'
+
+// Card testing guard: every attempt that would reach the gateway counts, whether
+// or not the card is good.
+const attempts = createFailureLimiter({ max: 5, windowMs: 10 * 60 * 1000 })
 
 export async function POST(request) {
   try {
@@ -62,6 +67,11 @@ export async function POST(request) {
     if (!amount || !cardPan || !cardCvv || !cardExpiration || !cardholderName) {
       return NextResponse.json({ error: 'Missing required payment fields' }, { status: 400 })
     }
+
+    if (attempts.blocked(request)) {
+      return NextResponse.json({ error: 'Too many attempts. Please wait 10 minutes and try again.' }, { status: 429 })
+    }
+    attempts.fail(request)
 
     const transactionId = uuidv4()
     const orderId = `MICO-${uuidv4().split('-')[0].toUpperCase()}`

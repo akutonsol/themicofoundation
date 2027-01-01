@@ -50,7 +50,9 @@ This is a Vercel Firewall rule ("Limit form submissions"), not code:
 - covers the seven form and donate paths above
 - the form shows a "please wait" message when it is hit
 
-On the Hobby plan only one rate-limit rule is allowed. After upgrading to Pro, add a tighter rule for `/api/donate` alone (for example 3 per 10 minutes) to make card testing harder. Firewall changes are made in the Vercel dashboard and take effect when published there.
+On the Hobby plan only one rate-limit rule is allowed. After upgrading to Pro, add a tighter firewall rule for `/api/donate` alone (for example 5 per 10 minutes), which holds across server instances. Firewall changes are made in the Vercel dashboard and take effect when published there.
+
+`/api/donate` also has its own limit in code, to slow card testing: 5 payment attempts per 10 minutes from one IP address, counted whether or not the card is accepted. Requests that fail validation are not counted. It uses the same in-memory limiter as below, so the count is per server instance and resets on a new deployment.
 
 ## Passcode attempts
 
